@@ -1,7 +1,7 @@
 # Halon fixtures
 
 The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms`, `firefox`, `vscode`, `tilix` and `base16` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+`lmms`, `firefox`, `vscode`, `tilix`, `base16` and `cinnamon` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -33,7 +33,14 @@ comment, and are named `themes/light-color-theme.json` and `themes/dark-color-th
 in its name, its description, the publisher it leaves out and those two paths. The `tilix` template, before its comments were
 made neutral, wrote Halon's `tilix/Halon.json` and `tilix/Halon-Dark.json` byte for byte at Halon commit
 `8e820cd319165613833046d5653dc5b6b55c4c68`. The snapshot differs from Halon's only in each file's `comment`.
-Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
+The `cinnamon` template, before its comments and banner were made neutral (and with Halon's own `index.theme`
+lines and its four GTK entry files of the dark theme in a proof-only copy), wrote every file Halon commits
+for Cinnamon byte for byte: `gtk/Halon/cinnamon/` and `gtk/Halon-Dark/cinnamon/` (`cinnamon.css` and fourteen
+images each), `gtk/Halon/index.theme`, and `gtk/Halon-Dark/index.theme` and `gtk-3.0/` and `gtk-4.0/` entry
+files, at Halon commit `f05e1edd41d6f80ea8dc7bba5651b8375fd81f32`, whose sheet equals `halon.otheme.json` byte
+for byte. The snapshot differs from Halon's files in the banner and comments of `cinnamon.css`, and in
+`index.theme`, which has a comment made from the style's name and no icon theme, cursor theme or button layout;
+the GTK entry files are left to the GTK target. Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
 generator's own output for this sheet, built from the sheet at the commit named above.
 The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
@@ -50,3 +57,6 @@ its version, its screenshots), not the theme.
 
 These files are under Halon's licence, the GNU General Public License version 3, not under this repository's
 licence. They are test data and are not part of the generator.
+
+The `cinnamon` snapshots also hold Cinnamon's stripped stock sheet, Cinnamon's own text under the GNU General
+Public License version 2 or later, at the start of each `cinnamon.css`.

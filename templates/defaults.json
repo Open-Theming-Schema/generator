@@ -11,6 +11,7 @@
     "metrics.space.7": { "value": 24, "unit": "px" },
     "metrics.space.8": { "value": 32, "unit": "px" },
     "metrics.icon-button.size": { "value": 32, "unit": "px" },
+    "metrics.icon.small": { "value": 16, "unit": "px" },
     "metrics.border.width": { "value": 1, "unit": "px" },
     "metrics.control.height": { "value": 32, "unit": "px" },
     "metrics.control.padding-x": { "value": 14, "unit": "px" },

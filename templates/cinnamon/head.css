@@ -1,0 +1,14 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }}, {{ $scheme }} scheme, for Cinnamon. Written by the Open Theming Schema generator from the
+ * style's token sheet; do not edit, rebuild it.
+ *
+ * Cinnamon uses a theme's sheet in place of its own, so a widget the theme does not style would be drawn
+ * unstyled. This file therefore starts with Cinnamon 6.8.6's own style sheet with its colours, shadows and
+ * gradients taken out: every widget keeps Cinnamon's geometry and no stock colour. The style's own rules
+ * follow it.
+ *
+ * That first part is Cinnamon's, under the GNU General Public License, version 2 or later
+ * (https://github.com/linuxmint/cinnamon), and so is this file as a whole.
+ */
+

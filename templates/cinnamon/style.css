@@ -1,0 +1,1214 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+
+
+/* ==========================================================================
+   The style's own rules, laid over the stock sheet above.
+   ========================================================================== */
+
+/* ==========================================================================
+   Stage and panel — the panel is shell chrome, on the shell colours.
+   ========================================================================== */
+
+stage {
+    font-size: {{ font.size.control }};
+    color: {{ text.body }};
+}
+
+#panel {
+    background-color: {{ shell.default? }};
+    color: {{ text.on-navigation }};
+    border: none;
+    font-size: {{ font.size.control }};
+}
+
+#panel.panel-top {
+    border-bottom: {{ metrics.border.width }} solid {{ shell.default? }};
+}
+
+#panel.panel-bottom {
+    border-top: {{ metrics.border.width }} solid {{ shell.default? }};
+}
+
+#panel:highlight {
+    background-color: {{ shell.hover? }};
+}
+
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+    background-color: {{ shell.default? }};
+}
+
+/* ==========================================================================
+   Applets — ghost by default, hover is a frame-coloured fill.
+   ========================================================================== */
+
+.applet-box {
+    color: {{ text.on-navigation }};
+    padding: 0 6px;
+    border-radius: {{ metrics.radius.small }};
+    transition-duration: {{ metrics.duration.fast }};
+}
+
+.applet-box:hover,
+.applet-box:checked {
+    background-color: {{ shell.hover? }};
+    color: {{ text.heading }};
+}
+
+.applet-label {
+    color: inherit;
+    font-weight: normal;
+}
+
+.applet-icon {
+    color: inherit;
+    icon-size: {{ metrics.icon.small }};
+}
+
+.panel-status-button {
+    border: none;
+    color: {{ text.on-navigation }};
+}
+
+/* ==========================================================================
+   Window list — the active window is a raised card on the frame,
+   as an active tab is.
+   ========================================================================== */
+
+.window-list-box {
+    spacing: 2px;
+    padding: 0 2px;
+}
+
+.grouped-window-list-item-box,
+.window-list-item-box {
+    color: {{ text.on-navigation }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 1px 8px;
+    margin: 2px 1px;
+    transition-duration: {{ metrics.duration.fast }};
+}
+
+.grouped-window-list-item-box:hover,
+.window-list-item-box:hover {
+    background-color: {{ shell.hover? }};
+    color: {{ text.heading }};
+}
+
+.grouped-window-list-item-box:active,
+.grouped-window-list-item-box:checked,
+.grouped-window-list-item-box:focus,
+.window-list-item-box:active,
+.window-list-item-box:focus {
+    background-color: {{ shell.card? }};
+    color: {{ text.heading }};
+    box-shadow: 0 1px 3px {{ shadow.tab }};
+}
+
+.grouped-window-list-item-box:hover:active,
+.grouped-window-list-item-box:hover:checked {
+    background-color: {{ shell.card? }};
+    color: {{ text.heading }};
+}
+
+.grouped-window-list-badge {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+    border-radius: {{ metrics.radius.small }};
+}
+
+.grouped-window-list-number-label {
+    color: {{ text.on-fill }};
+    font-size: {{ font.size.label }};
+}
+
+.window-list-preview {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 8px;
+}
+
+/* ==========================================================================
+   Popup menus — the content surface, not the frame.
+   ========================================================================== */
+
+.popup-menu-boxpointer {
+    -arrow-border-radius: {{ metrics.radius.default }};
+    -arrow-background-color: {{ surface.default }};
+    -arrow-border-color: {{ border.default }};
+    -arrow-border-width: {{ metrics.border.width }};
+    -arrow-base: 16px;
+    -arrow-rise: 8px;
+    -boxpointer-gap: 4px;
+}
+
+.popup-menu {
+    color: {{ text.body }};
+    padding: 4px 0;
+}
+
+.popup-menu-content {
+    background-color: {{ surface.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 5px;
+}
+
+.popup-menu-item {
+    padding: 6px 9px;
+    spacing: 9px;
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.body }};
+    transition-duration: {{ metrics.duration.fast }};
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:active,
+.popup-menu-item.selected {
+    background-color: {{ surface.navigation-hover }};
+    color: {{ text.heading }};
+}
+
+/* A disabled item or control is the whole thing at half opacity. */
+.popup-menu-item:insensitive {
+    opacity: 0.5;
+}
+
+.popup-inactive-menu-item {
+    color: {{ text.body }};
+}
+
+.popup-inactive-menu-item:insensitive {
+    opacity: 0.5;
+}
+
+.popup-menu-icon {
+    color: {{ text.secondary }};
+    icon-size: {{ metrics.icon.small }};
+}
+
+.popup-separator-menu-item {
+    height: 1px;
+    margin: 4px 6px;
+    background-color: {{ border.default }};
+}
+
+/* A submenu is more content, not a recessed footer — it stays on the sheet
+   surface and reads as part of the same menu. */
+.popup-sub-menu {
+    background-color: {{ surface.default }};
+    border-radius: {{ metrics.radius.small }};
+}
+
+.popup-menu-arrow {
+    color: {{ text.secondary }};
+}
+
+.popup-menu-item-label {
+    color: inherit;
+}
+
+/* Toggles inside menus */
+.toggle-switch {
+    width: 38px;
+    height: 21px;
+}
+
+/* The sound applet's volume bar reads these custom properties. */
+.popup-slider-menu-item,
+.slider {
+    -barlevel-height: 6px;
+    -barlevel-background-color: {{ surface.secondary }};
+    -barlevel-border-color: {{ border.default }};
+    -barlevel-active-background-color: {{ accent.default }};
+    -barlevel-active-border-color: {{ accent.default }};
+    -barlevel-overdrive-color: {{ status.warning }};
+    -barlevel-amplify-color: {{ status.warning }};
+}
+
+.popup-slider-menu-item {
+    height: 6px;
+    -slider-height: 6px;
+    -slider-background-color: {{ surface.secondary }};
+    -slider-border-color: transparent;
+    -slider-active-background-color: {{ accent.default }};
+    -slider-active-border-color: transparent;
+    -slider-border-width: 0;
+    -slider-handle-radius: 8px;
+}
+
+/* ==========================================================================
+   Main menu applet
+   ========================================================================== */
+
+.menu {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    color: {{ text.body }};
+}
+
+.menu-categories-box {
+    padding: 8px;
+}
+
+.menu-favorites-box {
+    background-color: {{ surface.secondary }};
+    padding: 8px;
+    border-radius: {{ metrics.radius.default }};
+    margin: 8px;
+}
+
+.menu-application-button,
+.menu-category-button {
+    padding: 5px 8px;
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.body }};
+    spacing: 8px;
+}
+
+.menu-application-button-selected,
+.menu-category-button-selected,
+.menu-application-button:hover,
+.menu-category-button:hover {
+    background-color: {{ surface.navigation-hover }};
+    color: {{ text.heading }};
+}
+
+.menu-application-button-label,
+.menu-category-button-label {
+    color: inherit;
+    padding-left: 6px;
+}
+
+.menu-favorites-button {
+    padding: 6px;
+    border-radius: {{ metrics.radius.small }};
+}
+
+.menu-favorites-button:hover {
+    background-color: {{ border.default }};
+}
+
+.menu-search-box {
+    padding: 8px;
+}
+
+/* The stock stylesheet targets these by ID, and in St an ID outranks any
+   class rule — the override must reuse the same selectors or the stock
+   rule wins inside the menu. */
+#menu-search-entry,
+#appmenu-search-entry,
+.menu-search-entry,
+.expo-workspaces-name-entry,
+.prompt-dialog-password-entry,
+.run-dialog-entry {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 7px 11px;
+    caret-color: {{ accent.default }};
+    selection-background-color: {{ accent.default }};
+    selected-color: {{ text.on-fill }};
+}
+
+/* Stock's :focus block re-darkens the field — a pseudo-class outranks the
+   base rule, so the focus override must restate the surface, not only the
+   border. */
+#menu-search-entry:focus,
+#appmenu-search-entry:focus,
+.menu-search-entry:focus,
+.expo-workspaces-name-entry:focus,
+.prompt-dialog-password-entry:focus,
+.run-dialog-entry:focus {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+#menu-search-entry:insensitive,
+#appmenu-search-entry:insensitive,
+.run-dialog-entry:insensitive {
+    opacity: 0.5;
+}
+
+#menu-search-entry StLabel.hint-text,
+#appmenu-search-entry StLabel.hint-text,
+.prompt-dialog-password-entry StLabel.hint-text,
+.run-dialog-entry StLabel.hint-text {
+    color: {{ text.tertiary }};
+}
+
+.menu-search-entry-icon {
+    color: {{ text.secondary }};
+}
+
+.menu-selected-app-box {
+    padding: 8px;
+    color: {{ text.secondary }};
+}
+
+.menu-selected-app-title {
+    color: {{ text.heading }};
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   Tooltips and OSD — frame colours.
+   ========================================================================== */
+
+#Tooltip {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.small }};
+    padding: 5px 9px;
+    font-size: {{ font.size.caption }};
+}
+
+.osd-window {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 12px;
+    spacing: 8px;
+}
+
+.osd-window .level {
+    height: 6px;
+    border-radius: 3px;
+    background-color: {{ shell.hover? }};
+    color: {{ accent.default }};
+}
+
+/* ==========================================================================
+   Notifications — a banner is a toast, and toasts belong to the frame:
+   the shell colours, in both schemes. The banner node is the #notification
+   ID; styling only .notification misses it entirely.
+   ========================================================================== */
+
+#notification {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.default }};
+    padding: 12px;
+    spacing-rows: 6px;
+    spacing-columns: 10px;
+}
+
+#notification-body,
+#notification .notification-body {
+    color: {{ text.heading }};
+}
+
+#notification-scrollview {
+    background-color: transparent;
+}
+
+.notification,
+.notification-with-image {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.default }};
+    padding: 12px;
+    spacing: 8px;
+}
+
+/* Action chips on the notification card, matching the demo toast's close button:
+   quiet frame-hover fills, accent only when pressed. */
+#notification .notification-button,
+#notification .notification-icon-button,
+.notification-button,
+.notification-icon-button {
+    background-color: {{ shell.hover? }};
+    background-gradient-direction: none;
+    border: none;
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.heading }};
+    padding: 6px 12px;
+    font-size: {{ font.size.control }};
+    font-weight: 500;
+}
+
+#notification .notification-button:hover,
+#notification .notification-icon-button:hover,
+.notification-button:hover,
+.notification-icon-button:hover {
+    background-color: {{ shell.hover? }};
+    color: {{ text.heading }};
+}
+
+#notification .notification-button:active,
+.notification-button:active {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+#notification .notification-button:focus,
+.notification-button:focus {
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+/* ==========================================================================
+   Modal dialogs
+   ========================================================================== */
+
+.modal-dialog {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 16px;
+}
+
+.modal-dialog-button-box {
+    spacing: 8px;
+    padding-top: 12px;
+}
+
+.modal-dialog-button,
+.dialog-button {
+    background-color: transparent;
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    border-radius: {{ metrics.radius.small }};
+    color: {{ accent.default }};
+    padding: 7px {{ metrics.control.padding-x }};
+    font-weight: 500;
+}
+
+.modal-dialog-button:hover,
+.dialog-button:hover {
+    background-color: transparent;
+    color: {{ accent.default }};
+}
+
+/* Focus is the focus-ring ring around the accent border, drawn as a
+   spread shadow since St has no outline. */
+.modal-dialog-button:focus,
+.dialog-button:focus {
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    background-color: transparent;
+    box-shadow: 0 0 0 {{ metrics.focus-ring.width }} {{ accent.focus-ring }};
+}
+
+.modal-dialog-button:active {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+/* ==========================================================================
+   Alt-tab switcher and Expo
+   ========================================================================== */
+
+.switcher-list {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 12px;
+    color: {{ text.body }};
+}
+
+.switcher-list-item-container {
+    spacing: 8px;
+}
+
+.switcher-list .item-box {
+    padding: 8px;
+    border-radius: {{ metrics.radius.small }};
+}
+
+.switcher-list .item-box:outlined,
+.switcher-list .item-box:selected {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+.switcher-arrow {
+    border-color: transparent;
+    color: {{ text.secondary }};
+}
+
+.expo-workspaces-name-entry,
+.expo-background {
+    color: {{ text.body }};
+}
+
+.workspace-thumbnail {
+    background-color: {{ surface.secondary }};
+    border-radius: {{ metrics.radius.small }};
+}
+
+.workspace-thumbnail:active,
+.workspace-thumbnail:hover {
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+/* ==========================================================================
+   Workspace switcher applet
+   ========================================================================== */
+
+.workspace-switcher {
+    spacing: 2px;
+}
+
+.workspace-button {
+    color: {{ text.on-navigation }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 2px 6px;
+}
+
+.workspace-button:outlined,
+.workspace-button:checked {
+    background-color: {{ shell.hover? }};
+    color: {{ text.heading }};
+}
+
+.workspace-graph .workspace {
+    background-color: {{ shell.hover? }};
+    border: {{ metrics.border.width }} solid {{ shell.default? }};
+}
+
+.workspace-graph .workspace:active {
+    background-color: {{ accent.default }};
+}
+
+/* ==========================================================================
+   Calendar applet
+   ========================================================================== */
+
+.calendar {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 8px;
+    color: {{ text.body }};
+    spacing-rows: 2px;
+    spacing-columns: 2px;
+}
+
+.calendar-month-label {
+    color: {{ text.heading }};
+    font-weight: bold;
+    padding: 4px 0;
+}
+
+.calendar-change-month-back,
+.calendar-change-month-forward {
+    color: {{ text.secondary }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 4px;
+}
+
+.calendar-change-month-back:hover,
+.calendar-change-month-forward:hover {
+    background-color: {{ surface.secondary }};
+    color: {{ text.heading }};
+}
+
+.calendar-day-base {
+    border-radius: {{ metrics.radius.small }};
+    padding: 4px;
+    color: {{ text.body }};
+    font-size: {{ font.size.caption }};
+}
+
+.calendar-day-base:hover {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+.calendar-day-heading {
+    color: {{ text.secondary }};
+    font-size: {{ font.size.label }};
+    font-weight: bold;
+}
+
+.calendar-nonwork-day {
+    color: {{ text.secondary }};
+}
+
+.calendar-other-month-day {
+    color: {{ text.tertiary }};
+}
+
+/* Stock gives today a fill and an inset glow; both are restated, not just
+   the border. Today is the accent fill. */
+.calendar-today {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+    border: none;
+    box-shadow: none;
+    font-weight: bold;
+}
+
+.calendar-today:hover {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+.calendar-not-today:selected,
+.calendar-day-base:selected {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+/* ==========================================================================
+   Desklets and the run dialog
+   ========================================================================== */
+
+.desklet {
+    color: {{ text.body }};
+}
+
+.desklet-with-borders {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    color: {{ text.body }};
+}
+
+.desklet-header-label {
+    color: {{ text.heading }};
+    font-weight: bold;
+}
+
+.run-dialog {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 16px;
+    color: {{ text.body }};
+}
+
+.run-dialog-entry {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 7px 11px;
+    color: {{ text.body }};
+    caret-color: {{ accent.default }};
+}
+
+.run-dialog-error-label {
+    color: {{ status.danger }};
+}
+
+/* ==========================================================================
+   Scrollbars
+   ========================================================================== */
+
+StScrollBar {
+    padding: 2px;
+}
+
+StScrollView StScrollBar StBin#trough {
+    background-color: transparent;
+}
+
+StScrollView StScrollBar StButton#vhandle,
+StScrollView StScrollBar StButton#hhandle {
+    background-color: {{ border.hover }};
+    border-radius: 3px;
+    border: none;
+    margin: 2px;
+}
+
+StScrollView StScrollBar StButton#vhandle:hover,
+StScrollView StScrollBar StButton#hhandle:hover {
+    background-color: {{ text.tertiary }};
+}
+
+StScrollView StScrollBar StButton#vhandle:active,
+StScrollView StScrollBar StButton#hhandle:active {
+    background-color: {{ accent.default }};
+}
+
+/* ==========================================================================
+   Status colours
+   ========================================================================== */
+
+.error {
+    color: {{ status.danger }};
+}
+
+.warning {
+    color: {{ status.warning-text }};
+}
+
+.success {
+    color: {{ status.success }};
+}
+
+/* ==========================================================================
+   Modern menu applet (appmenu-*) — Cinnamon 6's default menu. The base
+   stylesheet covers its geometry; these are the colours.
+   ========================================================================== */
+
+.appmenu-background,
+.appmenu-main-box {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    color: {{ text.body }};
+}
+
+/* Only a true sidebar is the secondary surface; the two-pane content area is
+   a primary sheet and stays on the default one. */
+.appmenu-sidebar {
+    background-color: {{ surface.secondary }};
+    border-radius: {{ metrics.radius.default }};
+}
+
+.appmenu-categories-applications-box,
+.appmenu-system-box {
+    background-color: {{ surface.default }};
+}
+
+.appmenu-right-box,
+.appmenu-applications-box {
+    background-color: {{ surface.default }};
+}
+
+/* Session and power controls. Stock paints these through the bare class and
+   per-action variants, so the override mirrors that exactly. The power button
+   is the one danger fill in the menu; lock and logout stay quiet. */
+.appmenu-system-button {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.secondary }};
+}
+
+.appmenu-system-button:hover {
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    color: {{ text.heading }};
+}
+
+.appmenu-system-button-lock:hover,
+.appmenu-system-button-logout:hover {
+    background-color: {{ border.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    color: {{ text.heading }};
+}
+
+.appmenu-system-button-shutdown {
+    background-color: {{ status.danger }};
+    border: {{ metrics.border.width }} solid {{ status.danger }};
+    color: {{ text.on-fill }};
+}
+
+.appmenu-system-button-shutdown:hover {
+    background-color: {{ status.danger }};
+    border: {{ metrics.border.width }} solid {{ status.danger }};
+    color: {{ text.on-fill }};
+}
+
+.appmenu-application-button,
+.appmenu-category-button,
+.appmenu-sidebar-button,
+.appmenu-system-button {
+    color: {{ text.body }};
+    border-radius: {{ metrics.radius.small }};
+    padding: 5px 8px;
+}
+
+.appmenu-application-button:hover,
+.appmenu-category-button:hover,
+.appmenu-sidebar-button:hover,
+.appmenu-system-button:hover,
+.appmenu-application-button-selected,
+.appmenu-category-button-selected {
+    background-color: {{ surface.secondary }};
+    color: {{ text.heading }};
+}
+
+.appmenu-application-button-label,
+.appmenu-category-button-label {
+    color: inherit;
+}
+
+.appmenu-application-button-description {
+    color: {{ text.secondary }};
+    font-size: {{ font.size.caption }};
+}
+
+.appmenu-category-button-greyed {
+    color: {{ text.tertiary }};
+}
+
+.appmenu-search-box .menu-search-entry,
+.appmenu-search-box StEntry {
+    background-color: {{ surface.default }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.body }};
+    padding: 7px 11px;
+}
+
+.appmenu-search-entry-icon {
+    color: {{ text.secondary }};
+}
+
+/* ==========================================================================
+   Calendar events pane
+   ========================================================================== */
+
+.calendar-main-box,
+.calendar-events-main-box {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+}
+
+.calendar-today-day-label,
+.calendar-today-date-label {
+    color: {{ text.heading }};
+}
+
+.calendar-today-home-button-enabled {
+    color: {{ accent.default }};
+}
+
+.calendar-week-number {
+    color: {{ text.tertiary }};
+    font-size: {{ font.size.label }};
+}
+
+.calendar-not-today {
+    color: {{ text.body }};
+}
+
+.calendar-day-event-dot {
+    background-color: {{ accent.default }};
+    border-radius: 9999px;
+}
+
+.calendar-event-button {
+    border-radius: {{ metrics.radius.small }};
+    padding: 6px 8px;
+    color: {{ text.body }};
+}
+
+.calendar-event-button:hover {
+    background-color: {{ surface.secondary }};
+    color: {{ text.heading }};
+}
+
+.calendar-event-color-strip {
+    background-color: {{ accent.default }};
+    border-radius: 2px;
+}
+
+.calendar-events-date-label {
+    color: {{ text.secondary }};
+    font-weight: bold;
+}
+
+.calendar-events-no-events-label,
+.calendar-events-no-events-icon {
+    color: {{ text.tertiary }};
+}
+
+/* ==========================================================================
+   Applet separators and the corner bar
+   ========================================================================== */
+
+.applet-separator {
+    padding: 0 4px;
+}
+
+.applet-separator-line {
+    background-color: {{ shell.hover? }};
+    width: 1px;
+}
+
+.applet-cornerbar,
+.applet-cornerbar-box {
+    background-color: transparent;
+}
+
+#altTabPopup {
+    padding: 8px;
+}
+
+/* ==========================================================================
+   Stock widgets — everything below is styled by the stock sheet before this
+   one and given its colours here. Ordered by visibility.
+   ========================================================================== */
+
+/* The global St button family: end-session and polkit dialogs, the sound
+   player, anything with .button, at the default weight. */
+.button,
+.icon-button,
+.sound-player StButton {
+    background-color: transparent;
+    background-gradient-direction: none;
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.small }};
+    color: {{ text.body }};
+    padding: 6px {{ metrics.control.padding-x }};
+    font-weight: 500;
+}
+
+.button:hover,
+.icon-button:hover,
+.sound-player StButton:hover {
+    background-color: transparent;
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    color: {{ text.body }};
+}
+
+.button:active,
+.icon-button:active,
+.sound-player StButton:active {
+    background-color: {{ accent.default }};
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+.button:focus,
+.icon-button:focus,
+.sound-player StButton:focus {
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    box-shadow: none;
+}
+
+.button:insensitive,
+.icon-button:insensitive {
+    opacity: 0.5;
+}
+
+/* St dialogs beyond .modal-dialog: session end, polkit, autorun, prompts. */
+.dialog,
+.prompt-dialog,
+.end-session-dialog,
+.autorun-dialog {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 16px;
+}
+
+.message-dialog-content {
+    spacing: 10px;
+}
+
+.dialog-list {
+    spacing: 10px;
+    max-height: 300px;
+}
+
+.run-dialog-description {
+    color: {{ text.secondary }};
+    font-size: {{ font.size.caption }};
+}
+
+.caps-lock-warning-label {
+    color: {{ status.warning-text }};
+}
+
+.polkit-dialog-user-layout {
+    spacing: 8px;
+    padding: 8px;
+}
+
+/* Sound player applet: a content card. */
+.sound-player {
+    padding: 4px 0;
+}
+
+.sound-player-overlay {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: none;
+    padding: 12px;
+    spacing: 8px;
+}
+
+.sound-player-generic-coverart {
+    background-color: {{ surface.secondary }};
+    color: {{ text.tertiary }};
+    border-radius: {{ metrics.radius.small }};
+}
+
+/* Transient OSDs are toasts and take the frame colours. */
+.media-keys-osd,
+.info-osd,
+.workspace-switch-osd,
+.resize-popup {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.default }};
+    padding: 12px 18px;
+    font-weight: 500;
+}
+
+/* Window snapping and tiling previews use the translucent accent, the same
+   role as focus and selection. */
+.tile-preview,
+.window-close-area {
+    background-color: {{ accent.focus-ring }};
+    border: {{ metrics.border.width }} solid {{ accent.default }};
+    border-radius: {{ metrics.radius.default }};
+}
+
+/* Window list extras. */
+.grouped-window-list-item-label,
+.grouped-window-list-button-label {
+    color: inherit;
+}
+
+.grouped-window-list-thumbnail-menu {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 8px;
+}
+
+.grouped-window-list-thumbnail-label {
+    color: {{ text.body }};
+}
+
+.grouped-window-list-item-demands-attention,
+.window-list-item-demands-attention {
+    background-color: {{ status.warning }};
+    color: {{ text.on-light }};
+}
+
+.grouped-window-list-notifications-badge {
+    background-color: {{ accent.default }};
+    border-radius: {{ metrics.radius.small }};
+}
+
+.grouped-window-list-notifications-badge-label {
+    color: {{ text.on-fill }};
+    font-size: 10px;
+}
+
+/* Expo and Scale overlays. */
+.window-caption {
+    background-color: {{ shell.default? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.small }};
+    padding: 3px 9px;
+    font-size: {{ font.size.caption }};
+}
+
+.window-border,
+.expo-workspace-thumbnail-frame {
+    border: 2px solid {{ accent.default }};
+    border-radius: {{ metrics.radius.default }};
+}
+
+.workspace-overview-background-shade {
+    background-color: {{ surface.overlay }};
+}
+
+/* On-screen keyboard: frame chrome, tabs-like keys. */
+#virtual-keyboard {
+    background-color: {{ shell.default? }};
+}
+
+.vkeyboard-key {
+    background-color: {{ shell.hover? }};
+    color: {{ text.heading }};
+    border: none;
+    border-radius: {{ metrics.radius.small }};
+    font-size: 14px;
+}
+
+.vkeyboard-key:hover,
+.vkeyboard-key:focus {
+    background-color: {{ accent.default }};
+    color: {{ text.on-fill }};
+}
+
+.vkeyboard-subkeys {
+    background-color: {{ shell.default? }};
+    border-radius: {{ metrics.radius.default }};
+    -boxpointer-gap: 4px;
+}
+
+/* Popup menu variants the base styles separately. */
+.popup-combo-menu {
+    background-color: {{ surface.default }};
+    color: {{ text.body }};
+    border: {{ metrics.border.width }} solid {{ border.default }};
+    border-radius: {{ metrics.radius.default }};
+    padding: 5px;
+}
+
+.popup-combobox-item {
+    spacing: 8px;
+}
+
+.popup-subtitle-menu-item {
+    color: {{ text.secondary }};
+    font-weight: normal;
+}
+
+.popup-device-menu-item,
+.popup-printer-menu-item,
+.popup-inhibitor-menu-item {
+    color: {{ text.body }};
+}
+
+.popup-alternating-menu-item:alternate {
+    font-weight: normal;
+    color: {{ text.secondary }};
+}
+
+/* St toggles draw from the generated SVG assets; the box only needs a size. */
+.toggle-switch,
+.toggle-switch-us,
+.toggle-switch-intl {
+    width: 44px;
+    height: 22px;
+    background-size: contain;
+}
+
+.check-box StBin,
+.radiobutton StBin {
+    width: 16px;
+    height: 16px;
+}
+
+.check-box StLabel,
+.radiobutton StLabel {
+    color: {{ text.body }};
+}
+
+/* Old-menu odds and ends. */
+.menu-selected-app-description {
+    color: {{ text.secondary }};
+    font-size: {{ font.size.caption }};
+}
+
+.menu-category-button-greyed {
+    color: {{ text.tertiary }};
+}
+
+/* Miscellany. */
+.cinnamon-link {
+    color: {{ accent.default }};
+}
+
+.separator {
+    background-color: {{ border.default }};
+    height: 1px;
+}
+
+.screen-shield {
+    background-color: {{ shell.default? }};
+}
+
+.system-status-icon {
+    icon-size: {{ metrics.icon.small }};
+}

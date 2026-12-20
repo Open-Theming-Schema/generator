@@ -1,0 +1,11 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name={{ $style }}{{#scheme dark}}-Dark{{/scheme}}
+Comment={{ $style }}, {{ $scheme }} scheme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme={{ $style }}{{#scheme dark}}-Dark{{/scheme}}
+MetacityTheme={{ $style }}{{#scheme dark}}-Dark{{/scheme}}

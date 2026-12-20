@@ -62,20 +62,27 @@ There is one set of defaults for every target, so two targets cannot disagree ab
 defaults cover sizes, text sizes and font lists. No colour has a default: a colour the sheet does not give and
 that has no fallback is left out, and a line that needs it is written with the optional form `{{ path? }}`.
 
-## A program's stock sheet is an input, not a file kept here
+## A program's stripped stock sheet is kept in its target
 
-Some themes are a program's own stock sheet with rules laid over it. Such a target names the stock sheet in its
-manifest under `needs`, and the generator is given the path when it runs.
+Some themes are a program's own stock sheet with rules laid over it. Such a target keeps the stock sheet in its
+folder, stripped of its paint (colours, shadows, gradients), with its selectors and geometry left. There is
+one stripped sheet per version of the program the target supports, named after the version, and the manifest
+names it as the first part of the output. Each stays under the program's own licence, stated in its header
+and in a notice file beside it, and the target's `outputLicense` is that licence.
 
-- This repository holds only its own templates.
-- The output of such a target is a changed copy of the stock sheet and keeps that sheet's licence. The manifest
-  states it in `outputLicense`.
-- The theme follows the installed version of the program.
+A maintainers' tool outside the targets, `tools/strip-stock-css.mjs`, makes the stripped sheet from the
+program's file, with a list of what to strip kept beside the target. It is re-run when the program changes
+its sheet. The engine does no stripping, and a target still runs no code.
 
-Turned down: keeping copies of stock sheets here, because the repository would mix licences and the copies go
-stale. Writing those themes from nothing, because each is thousands of rules.
+- Nobody building a theme has to find a stock file, and the engine stays small.
+- The built theme carries the stock sheet's text either way, so its licence is the same as it would be with
+  the sheet given as an input.
+- The stripped sheet is a changed copy of the whole file, its selectors and geometry values unchanged, so it
+  keeps the upstream licence. Its placeholder-free text is a template part like any other.
 
-This is decided but not built yet. A target with a non-empty `needs` is refused for now.
+Turned down: the stock sheet as an input to the engine, with a stripping step built in, so each user would
+build against the version they have installed; it is the largest addition the engine would have had. No
+stripping, because the stock colours then show wherever the style's rules do not reach.
 
 ## A target is proven once, then kept as a snapshot
 
@@ -98,12 +105,15 @@ keeps the program's names and sets them from roles.
 
 The engine is under MPL-2.0. The templates are under MIT, because their text ends up inside the themes the
 generator writes. The starting templates were the Halon style's own themes; their author contributed that text
-under MIT. Halon's sheet, used here as a test fixture, stays under Halon's licence, and its folder says so.
-Third-party files, such as fonts, icons and a program's stock sheet, are not copied into this repository.
+under MIT. The exception is the stripped stock sheets: each is a program's own text and stays under the
+program's licence, as its notice file says, and so do the themes built from it. Halon's sheet, used here as a
+test fixture, stays under Halon's licence, and its folder says so. No other third-party file, such as a font
+or an icon, is copied into this repository.
 
 ## Order of targets
 
 Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` (a terminal colour scheme),
-`base16` (written from the base16 styling guidelines, as Halon has no base16 port to prove it against).
-Next: the two targets that need a stock sheet (Cinnamon and GTK). The
-simple targets came first so the stock sheet input is designed after the engine has seen more targets.
+`base16` (written from the base16 styling guidelines, as Halon has no base16 port to prove it against),
+`cinnamon` (the first target with a stripped stock sheet). Next: GTK, the other target that starts from a
+stock sheet; it reuses the stripping tool with a list of its own. The simple targets came first so the way
+stock sheets are handled was settled after the engine had seen more targets.

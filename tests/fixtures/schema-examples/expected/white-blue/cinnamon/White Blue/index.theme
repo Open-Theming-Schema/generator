@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=White Blue
+Comment=White Blue, light scheme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=White Blue
+MetacityTheme=White Blue
