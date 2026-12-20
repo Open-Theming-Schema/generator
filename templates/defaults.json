@@ -1,0 +1,21 @@
+{
+  "description": "The generator's one set of defaults, shared by every target: a value for each optional role with no fallback that a template uses, for a sheet that leaves the role out. The values are those of the Halon example in the schema repository. No colour role has a default.",
+  "schema": "0.1",
+  "defaults": {
+    "metrics.border.width": { "value": 1, "unit": "px" },
+    "metrics.control.height": { "value": 32, "unit": "px" },
+    "metrics.control.padding-x": { "value": 14, "unit": "px" },
+    "metrics.row.height": { "value": 28, "unit": "px" },
+    "metrics.radius.small": { "value": 4, "unit": "px" },
+    "metrics.radius.default": { "value": 8, "unit": "px" },
+    "metrics.title-bar.height": { "value": 34, "unit": "px" },
+    "metrics.focus-ring.width": { "value": 3, "unit": "px" },
+    "metrics.duration.fast": { "value": 120, "unit": "ms" },
+    "font.size.label": { "value": 11, "unit": "px" },
+    "font.size.caption": { "value": 12, "unit": "px" },
+    "font.size.control": { "value": 13, "unit": "px" },
+    "font.size.h3": { "value": 15, "unit": "px" },
+    "font.size.h2": { "value": 19, "unit": "px" },
+    "font.line-height.interface": { "value": 16, "unit": "px" }
+  }
+}

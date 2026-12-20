@@ -1,0 +1,666 @@
+{
+  "schema": "0.1",
+  "description": "Every role of the Open Theming Schema, version 0.1 (DRAFT). core: a sheet must give the role. Not core: a sheet may leave it out. fallback: on an optional role, another role that a reader uses when a sheet leaves the role out.",
+  "roles": [
+    {
+      "path": "surface.root",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "The colour behind everything."
+    },
+    {
+      "path": "surface.default",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "Cards, panels, editors and dialogs."
+    },
+    {
+      "path": "surface.secondary",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "Sidebars, the frame, footers and fills."
+    },
+    {
+      "path": "surface.navigation",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "Rails, tab bars and toolbars."
+    },
+    {
+      "path": "surface.navigation-hover",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "Hover on the frame and in sidebars."
+    },
+    {
+      "path": "surface.overlay",
+      "$type": "color",
+      "core": true,
+      "group": "surface",
+      "description": "The backdrop behind a dialog."
+    },
+    {
+      "path": "surface.selected",
+      "$type": "color",
+      "core": false,
+      "group": "surface",
+      "description": "The tint of a selected row of data.",
+      "fallback": "surface.navigation-hover"
+    },
+    {
+      "path": "text.heading",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Headings, and active and selected labels."
+    },
+    {
+      "path": "text.body",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Body text."
+    },
+    {
+      "path": "text.secondary",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Secondary text, icons and section labels."
+    },
+    {
+      "path": "text.tertiary",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Placeholders and shortcut hints."
+    },
+    {
+      "path": "text.on-navigation",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Text and icons on the frame at rest."
+    },
+    {
+      "path": "text.on-fill",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Text on a solid accent or status fill."
+    },
+    {
+      "path": "text.on-light",
+      "$type": "color",
+      "core": true,
+      "group": "text",
+      "description": "Text on a fill that is light in both schemes."
+    },
+    {
+      "path": "border.default",
+      "$type": "color",
+      "core": true,
+      "group": "border",
+      "description": "Decorative hairlines."
+    },
+    {
+      "path": "border.hover",
+      "$type": "color",
+      "core": true,
+      "group": "border",
+      "description": "Hover borders and the scrollbar thumb."
+    },
+    {
+      "path": "border.control",
+      "$type": "color",
+      "core": true,
+      "group": "border",
+      "description": "The edge of inputs, checks and switches."
+    },
+    {
+      "path": "border.focus",
+      "$type": "color",
+      "core": true,
+      "group": "border",
+      "description": "A focused field's border."
+    },
+    {
+      "path": "accent.default",
+      "$type": "color",
+      "core": true,
+      "group": "accent",
+      "description": "Links, buttons and focus."
+    },
+    {
+      "path": "accent.focus-ring",
+      "$type": "color",
+      "core": true,
+      "group": "accent",
+      "description": "The focus outline and text selection."
+    },
+    {
+      "path": "accent.visited",
+      "$type": "color",
+      "core": false,
+      "group": "accent",
+      "description": "The colour of a visited link.",
+      "fallback": "accent.default"
+    },
+    {
+      "path": "status.success",
+      "$type": "color",
+      "core": true,
+      "group": "status",
+      "description": "Success."
+    },
+    {
+      "path": "status.warning",
+      "$type": "color",
+      "core": true,
+      "group": "status",
+      "description": "Caution fills."
+    },
+    {
+      "path": "status.warning-text",
+      "$type": "color",
+      "core": true,
+      "group": "status",
+      "description": "Caution as an icon, dot, bar or word."
+    },
+    {
+      "path": "status.danger",
+      "$type": "color",
+      "core": true,
+      "group": "status",
+      "description": "Danger and errors."
+    },
+    {
+      "path": "status.info",
+      "$type": "color",
+      "core": true,
+      "group": "status",
+      "description": "Information. OPEN QUESTION: whether info is a core role is not settled."
+    },
+    {
+      "path": "shadow.base",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The hue every shadow is drawn in."
+    },
+    {
+      "path": "shadow.card",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The colour of the shadow under a card."
+    },
+    {
+      "path": "shadow.item",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The colour of the shadow under an item."
+    },
+    {
+      "path": "shadow.tab",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The colour of the shadow under a tab."
+    },
+    {
+      "path": "shadow.floating",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The colour of the shadow under a floating element."
+    },
+    {
+      "path": "shadow.modal",
+      "$type": "color",
+      "core": true,
+      "group": "shadow",
+      "description": "The colour of the shadow under a modal dialog."
+    },
+    {
+      "path": "shell.default",
+      "$type": "color",
+      "core": false,
+      "group": "shell",
+      "description": "A desktop panel."
+    },
+    {
+      "path": "shell.hover",
+      "$type": "color",
+      "core": false,
+      "group": "shell",
+      "description": "Hover on a desktop panel."
+    },
+    {
+      "path": "shell.card",
+      "$type": "color",
+      "core": false,
+      "group": "shell",
+      "description": "A raised item or overlay on a desktop panel."
+    },
+    {
+      "path": "syntax.type",
+      "$type": "color",
+      "core": false,
+      "group": "syntax",
+      "description": "Type names in code."
+    },
+    {
+      "path": "syntax.string",
+      "$type": "color",
+      "core": false,
+      "group": "syntax",
+      "description": "String literals in code."
+    },
+    {
+      "path": "syntax.number",
+      "$type": "color",
+      "core": false,
+      "group": "syntax",
+      "description": "Number literals in code."
+    },
+    {
+      "path": "chart.series.1",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 1 in a chart."
+    },
+    {
+      "path": "chart.series.2",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 2 in a chart."
+    },
+    {
+      "path": "chart.series.3",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 3 in a chart."
+    },
+    {
+      "path": "chart.series.4",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 4 in a chart."
+    },
+    {
+      "path": "chart.series.5",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 5 in a chart."
+    },
+    {
+      "path": "chart.series.6",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 6 in a chart."
+    },
+    {
+      "path": "chart.series.7",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 7 in a chart."
+    },
+    {
+      "path": "chart.series.8",
+      "$type": "color",
+      "core": false,
+      "group": "chart",
+      "description": "The colour of series 8 in a chart."
+    },
+    {
+      "path": "terminal.black",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour black."
+    },
+    {
+      "path": "terminal.red",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour red."
+    },
+    {
+      "path": "terminal.green",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour green."
+    },
+    {
+      "path": "terminal.yellow",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour yellow."
+    },
+    {
+      "path": "terminal.blue",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour blue."
+    },
+    {
+      "path": "terminal.magenta",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour magenta."
+    },
+    {
+      "path": "terminal.cyan",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour cyan."
+    },
+    {
+      "path": "terminal.white",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour white."
+    },
+    {
+      "path": "terminal.bright-black",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright black."
+    },
+    {
+      "path": "terminal.bright-red",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright red."
+    },
+    {
+      "path": "terminal.bright-green",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright green."
+    },
+    {
+      "path": "terminal.bright-yellow",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright yellow."
+    },
+    {
+      "path": "terminal.bright-blue",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright blue."
+    },
+    {
+      "path": "terminal.bright-magenta",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright magenta."
+    },
+    {
+      "path": "terminal.bright-cyan",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright cyan."
+    },
+    {
+      "path": "terminal.bright-white",
+      "$type": "color",
+      "core": false,
+      "group": "terminal",
+      "description": "The ANSI colour bright white."
+    },
+    {
+      "path": "metrics.space.1",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 1 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.2",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 2 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.3",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 3 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.4",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 4 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.5",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 5 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.6",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 6 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.7",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 7 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.space.8",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "Step 8 of the spacing scale, from the smallest (1) to the largest (8)."
+    },
+    {
+      "path": "metrics.control.height",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The height of a control."
+    },
+    {
+      "path": "metrics.control.padding-x",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The horizontal padding inside a control."
+    },
+    {
+      "path": "metrics.row.height",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The height of a list row."
+    },
+    {
+      "path": "metrics.icon.small",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The small icon size."
+    },
+    {
+      "path": "metrics.icon.large",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The large icon size."
+    },
+    {
+      "path": "metrics.radius.small",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The small corner radius."
+    },
+    {
+      "path": "metrics.radius.default",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The default corner radius."
+    },
+    {
+      "path": "metrics.icon-button.size",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width and height of a button that holds only an icon."
+    },
+    {
+      "path": "metrics.title-bar.height",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The height of the window title bar that a desktop draws."
+    },
+    {
+      "path": "metrics.border.width",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width of a border."
+    },
+    {
+      "path": "metrics.focus-ring.width",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width of the focus ring."
+    },
+    {
+      "path": "metrics.duration.fast",
+      "$type": "duration",
+      "core": false,
+      "group": "metrics",
+      "description": "The short duration: a state that changes under the pointer."
+    },
+    {
+      "path": "metrics.duration.slow",
+      "$type": "duration",
+      "core": false,
+      "group": "metrics",
+      "description": "The long duration: something that was not there and now is."
+    },
+    {
+      "path": "font.interface",
+      "$type": "fontFamily",
+      "core": false,
+      "group": "font",
+      "description": "The font of the interface."
+    },
+    {
+      "path": "font.monospace",
+      "$type": "fontFamily",
+      "core": false,
+      "group": "font",
+      "description": "The font for code and terminals."
+    },
+    {
+      "path": "font.size.label",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for uppercase section labels."
+    },
+    {
+      "path": "font.size.caption",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for captions, footers and shortcut hints."
+    },
+    {
+      "path": "font.size.control",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for buttons, inputs, menus, list rows and tabs."
+    },
+    {
+      "path": "font.size.prose",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for running prose."
+    },
+    {
+      "path": "font.size.h3",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 3 heading."
+    },
+    {
+      "path": "font.size.h2",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 2 heading."
+    },
+    {
+      "path": "font.size.h1",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 1 heading."
+    },
+    {
+      "path": "font.line-height.interface",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The line height of interface text, as a length."
+    },
+    {
+      "path": "font.line-height.body",
+      "$type": "number",
+      "core": false,
+      "group": "font",
+      "description": "The line height of body text, as a ratio of the text size."
+    }
+  ]
+}

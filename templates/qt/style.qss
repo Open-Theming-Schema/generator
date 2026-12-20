@@ -399,7 +399,7 @@ QRadioButton:disabled {
 QAbstractItemView {
     alternate-background-color: {{ surface.secondary }};
     outline: none;
-    selection-background-color: {{#scheme light}}{{ surface.navigation-hover }}{{/scheme}}{{#scheme dark}}{{ border.default }}{{/scheme}};
+    selection-background-color: {{ surface.selected }};
     selection-color: {{ text.heading }};
 }
 
@@ -416,7 +416,7 @@ QAbstractItemView::item:hover {
 
 /* A selected row of data is tinted, §6.5, never the accent fill. */
 QAbstractItemView::item:selected {
-    background-color: {{#scheme light}}{{ surface.navigation-hover }}{{/scheme}}{{#scheme dark}}{{ border.default }}{{/scheme}};
+    background-color: {{ surface.selected }};
     color: {{ text.heading }};
 }
 
@@ -516,7 +516,7 @@ QTreeView::branch:open:has-children:!has-siblings:selected,
 QTreeView::branch:closed:has-children:selected,
 QTreeView::branch:closed:has-children:has-siblings:selected,
 QTreeView::branch:has-children:!has-siblings:closed:selected {
-    background-color: {{#scheme light}}{{ surface.navigation-hover }}{{/scheme}}{{#scheme dark}}{{ border.default }}{{/scheme}};
+    background-color: {{ surface.selected }};
 }
 
 QHeaderView {

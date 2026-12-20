@@ -52,3 +52,18 @@ export const sample = () =>
       'own-token': { $type: 'color', $value: rgb('#7c3aed') },
     },
   });
+
+// A sheet that gives only the core roles of schema 0.1, every one a colour of its own, the same in both
+// schemes.
+export function coreOnly(roles) {
+  const base = {};
+  let n = 0;
+  for (const role of Object.values(roles).filter((r) => r.core)) {
+    const [group, ...rest] = role.path.split('.');
+    base[group] ??= { $type: role.$type };
+    n++;
+    const hex = '#' + [n * 5, 255 - n * 3, (n * 37) % 256].map((v) => v.toString(16).padStart(2, '0')).join('');
+    base[group][rest.join('.')] = { $value: rgb(hex) };
+  }
+  return makeSheet({ base, name: 'Core Only' });
+}

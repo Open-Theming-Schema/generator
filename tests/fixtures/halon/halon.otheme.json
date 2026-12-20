@@ -145,6 +145,7 @@
               "default": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } },
               "secondary": { "$value": { "colorSpace": "srgb", "components": [0.9451, 0.9608, 0.9765], "hex": "#f1f5f9" } },
               "navigation-hover": { "$value": { "colorSpace": "srgb", "components": [0.8863, 0.9098, 0.9412], "hex": "#e2e8f0" } },
+              "selected": { "$value": "{surface.navigation-hover}" },
               "overlay": { "$value": { "colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.4, "hex": "#0f172a" } }
             },
             "text": {
@@ -165,7 +166,8 @@
             "accent": {
               "$type": "color",
               "default": { "$value": { "colorSpace": "srgb", "components": [0.1451, 0.3882, 0.9216], "hex": "#2563eb" } },
-              "focus-ring": { "$value": { "colorSpace": "srgb", "components": [0.1451, 0.3882, 0.9216], "alpha": 0.15, "hex": "#2563eb" } }
+              "focus-ring": { "$value": { "colorSpace": "srgb", "components": [0.1451, 0.3882, 0.9216], "alpha": 0.15, "hex": "#2563eb" } },
+              "visited": { "$value": "{badge-experimental}" }
             },
             "status": {
               "$type": "color",
@@ -232,6 +234,7 @@
               "default": { "$value": { "colorSpace": "srgb", "components": [0.0863, 0.1294, 0.2275], "hex": "#16213a" } },
               "secondary": { "$value": { "colorSpace": "srgb", "components": [0.0235, 0.0431, 0.0784], "hex": "#060b14" } },
               "navigation-hover": { "$value": { "colorSpace": "srgb", "components": [0.0627, 0.1059, 0.1765], "hex": "#101b2d" } },
+              "selected": { "$value": "{border.default}" },
               "overlay": { "$value": { "colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.4, "hex": "#0f172a" } }
             },
             "text": {
@@ -252,7 +255,8 @@
             "accent": {
               "$type": "color",
               "default": { "$value": { "colorSpace": "srgb", "components": [0.3765, 0.6471, 0.9804], "hex": "#60a5fa" } },
-              "focus-ring": { "$value": { "colorSpace": "srgb", "components": [0.3765, 0.6471, 0.9804], "alpha": 0.28, "hex": "#60a5fa" } }
+              "focus-ring": { "$value": { "colorSpace": "srgb", "components": [0.3765, 0.6471, 0.9804], "alpha": 0.28, "hex": "#60a5fa" } },
+              "visited": { "$value": "{badge-experimental}" }
             },
             "status": {
               "$type": "color",

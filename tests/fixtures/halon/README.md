@@ -6,7 +6,11 @@ compares the result with the files Halon's own build scripts wrote.
 ## Where the files come from
 
 All files are copies from the Halon repository, <https://github.com/x-tech-laboratories/Halon>, at commit
-`c7495f76479f3cb01db509f935d64f24a48590b3`. They are unchanged.
+`c7495f76479f3cb01db509f935d64f24a48590b3`. They are unchanged, but for one thing: `halon.otheme.json` also
+states the optional roles `surface.selected` and `accent.visited`, exactly as the schema repository's Halon
+example does (`surface.selected` is `{surface.navigation-hover}` in the light scheme and `{border.default}` in the
+dark scheme; `accent.visited` is `{badge-experimental}`). Halon's own sheet gains the same two roles in a change
+of its own. No build of Halon's reads them, so the expected files are the same.
 
 | Here | In Halon |
 | --- | --- |

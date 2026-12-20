@@ -113,3 +113,16 @@ test('plain errors for bad arguments, an unknown target and a sheet of another v
   assert.match(res.stderr, /written to schema "9\.9"; this generator reads schema 0\.1/);
   assert.equal(run('--help').status, 0);
 });
+
+test('--explain lists each token a target used and where its value came from', (t) => {
+  const out = scratch(t);
+  const whiteBlue = join(here, 'fixtures', 'schema-examples', 'white-blue.otheme.json');
+  const res = run('build', '--sheet', whiteBlue, '--target', 'qt', '--out', out, '--explain');
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /^qt: the tokens it used, and where each value came from$/m);
+  assert.match(res.stdout, /^ {2}accent\.default +sheet$/m);
+  assert.match(res.stdout, /^ {2}surface\.selected +fallback surface\.navigation-hover$/m);
+  assert.match(res.stdout, /^ {2}metrics\.title-bar\.height +default$/m);
+  const halonRes = run('build', '--sheet', halon, '--target', 'steam', '--out', out, '--explain', '--check');
+  assert.match(halonRes.stdout, /^ {2}accent\.visited +sheet$/m);
+});
