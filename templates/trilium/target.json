@@ -1,0 +1,9 @@
+{
+  "name": "trilium",
+  "description": "A theme for Trilium Notes, on Trilium's \"next\" theme base: one style sheet, holding both schemes, to paste into a CSS code note labelled #appThemeBase=next and #appTheme=<the style's name>.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "theme.css", "output": "{{ $style }}.css", "per": "build" }
+  ]
+}

@@ -71,6 +71,27 @@ test('filter light-dark', () => {
   assert.equal(r('{{ accent.default | rgba 0.5 | light-dark }}', null), 'light-dark(rgba(37, 99, 235, 0.50), rgba(96, 165, 250, 0.50))');
 });
 
+test('filter in', () => {
+  assert.equal(r('{{ surface.default | in dark }}', null), '#16213a');
+  assert.equal(r('{{ surface.default | in dark }}', 'light'), '#16213a');
+  assert.equal(r('{{ surface.default | in light }}', 'dark'), '#ffffff');
+  // An alias, and the path an at filter names, resolve in the named scheme too.
+  assert.equal(r('{{ surface.navigation | in dark }}', null), '#060b14');
+  assert.equal(r('{{ accent.default | in dark | at 0.5 over surface.default }}', null), r('{{ accent.default | at 0.5 over surface.default }}', 'dark'));
+});
+
+test('filter alpha', () => {
+  assert.equal(r('{{ accent.focus-ring | alpha }}'), '0.15');
+  assert.equal(r('{{ accent.focus-ring | alpha }}', 'dark'), '0.28');
+  assert.equal(r('{{ accent.default | alpha }}'), '1.00');
+});
+
+test('filter uri', () => {
+  assert.equal(r('{{ accent.default | hex | uri }}'), '%232563eb');
+  assert.equal(r('{{ accent.focus-ring | uri }}'), 'rgba(37%2C%2099%2C%20235%2C%200.15)');
+  assert.equal(r('{{ metrics.radius.small | uri }}'), '4px');
+});
+
 test('a file written once reads plain tokens in the default scheme', () => {
   assert.equal(r('{{ surface.default }}', null), '#ffffff');
 });
@@ -100,6 +121,13 @@ test('errors name the template, the line and the placeholder', () => {
   fails('{{ accent.default | hex 2 }}', /filter hex takes no arguments/);
   fails('{{ accent.default | rgba 0.5 0.5 }}', /at most one opacity/);
   fails('{{ accent.default | light-dark | hex }}', /light-dark must be the last filter/);
+  fails('{{ accent.default | hex | in dark }}', /in must be the first filter/);
+  fails('{{ accent.default | in dark | light-dark }}', /in and light-dark cannot be used together/);
+  fails('{{ accent.default | in }}', /filter in is written: in <scheme>/);
+  fails('{{ accent.default | in sepia }}', /the sheet has no sepia scheme/);
+  fails('{{ $style | in dark }}', /in reads a token path, not a variable/);
+  fails('{{ metrics.radius.small | alpha }}', /filter alpha takes a colour, not a dimension/);
+  fails('{{ accent.default | uri x }}', /filter uri takes no arguments/);
   fails('{{ }}', /the placeholder is empty/);
   fails('{{ accent.default | }}', /a filter is empty/);
   fails('{{ not a path }}', /is not a token path or a variable/);

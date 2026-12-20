@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has two targets, `qt` and
-`steam`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has four targets, `qt`,
+`steam`, `lightdm` and `trilium`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -33,7 +33,7 @@ Or, after `npm link`, `otheme build ...`. The options:
 | Option | Meaning |
 | --- | --- |
 | `--sheet <file>` | The token sheet to read. |
-| `--target <name or folder>` | A target under [`templates/`](templates/), such as `qt` or `steam`, or the path to a target folder. |
+| `--target <name or folder>` | A target under [`templates/`](templates/), such as `qt` or `lightdm`, or the path to a target folder. |
 | `--scheme <light, dark or all>` | The scheme to write. `all`, the default, writes every scheme the sheet has. |
 | `--out <dir>` | The folder to write into. |
 | `--check` | Write nothing. Fail if a file in `--out` differs from what would be written, or is missing. |
@@ -150,6 +150,9 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `value` | dimension, duration or number | The number without its unit. |
 | `at <opacity> over <path>` | colour | The colour drawn at that opacity over the opaque colour at `<path>`, as an opaque colour. The colour's own alpha is multiplied in. The result is a colour, so more filters can follow. |
 | `argb [<opacity>]` | colour | `#aarrggbb`, alpha first and always present, as Qt colour scheme files want it. The optional opacity multiplies the alpha. PROVISIONAL. |
+| `in <scheme>` | anything | The token read in the named scheme, such as `in dark`, whatever scheme is being written, so one file can hold both schemes without CSS `light-dark()`. It must be the first filter, and cannot be used with `light-dark`. PROVISIONAL. |
+| `alpha` | colour | The colour's alpha to two places, such as `0.20`. PROVISIONAL. |
+| `uri` | anything | The value's text, percent-encoded for use inside a URL, such as `%232563eb` from `hex \| uri` in a `data:` URI. PROVISIONAL. |
 | `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
 
 An opacity is a number from 0 to 1. The `at` filter takes the colours at the precision a written colour has
@@ -165,14 +168,28 @@ errors. Each names the template, the line and the placeholder, such as
 | --- | --- |
 | [`qt`](templates/qt/) | Per scheme: a Qt style sheet to load over the Fusion style, colour schemes for qt5ct and qt6ct (`colors/qt5ct/`, `colors/qt6ct/`), and the indicator images the style sheet names (`assets/<scheme>/`). |
 | [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
+| [`lightdm`](templates/lightdm/) | A login screen theme for [web-greeter](https://github.com/JezerM/web-greeter), a LightDM greeter that draws with a web engine: a theme folder holding `index.yml`, `index.html`, `greeter.js`, `style.css` and `tokens.css`, which holds both schemes. |
+| [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
-Both targets started as the build of the Halon style: their templates are Halon's Qt and Steam builds, with
+Every target started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
-what each rule does, and the Steam variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
+what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
 
 The `steam` target declares one CSS variable per role it uses, named `--theme-` and the role path with dots as
 dashes, such as `--theme-surface-default` or `--theme-text-on-navigation-hover`, and `--theme-color-scheme`,
 which `scheme-light.css` and `scheme-dark.css` set to pin one scheme.
+
+The `lightdm` target names its variables the same way, and adds `--theme-select-arrow`, the select's arrow as
+an image in the accent colour. The web engine of some greeter builds is too old for CSS `light-dark()`, so
+`tokens.css` states each scheme in a block of its own: the light scheme on `:root`, the dark scheme in a
+`prefers-color-scheme` media query, and both again on a `data-scheme` attribute that the greeter's scheme button
+sets. The page's icons are inline SVG, so the theme needs no font or image file. PROVISIONAL: the greeter keeps
+the scheme button's choice in `localStorage` under the key `greeter-scheme`.
+
+The `trilium` target sets the variables Trilium defines for a theme, under Trilium's own names, from variables
+named after the roles the same way, and writes rules by selector where Trilium has no variable. The dark scheme
+is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. PROVISIONAL: the
+schema has no role for a second, distinct badge colour, so the "execute" badge reads `accent.visited`.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
@@ -186,7 +203,7 @@ npm test
 runs `node --test`. The tests cover the reader, each filter, the error cases, the command, fallbacks and
 defaults, a build of each target from a sheet that gives only the core roles, and snapshots.
 
-The snapshot tests build both targets from two fixture sheets, the Halon style's
+The snapshot tests build every target from two fixture sheets, the Halon style's
 ([`tests/fixtures/halon/`](tests/fixtures/halon/)) and the schema's white-blue example
 ([`tests/fixtures/schema-examples/`](tests/fixtures/schema-examples/)), and fail on any difference from the
 files kept under each fixture's `expected/` folder. When a change is meant to change what a target writes,

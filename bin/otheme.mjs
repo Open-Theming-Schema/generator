@@ -13,7 +13,7 @@ const USAGE = `Usage:
                [--scheme light|dark|all] [--check] [--explain]
 
   --sheet   the token sheet to read
-  --target  a target name under templates/ (such as qt or steam), or the path to a target folder
+  --target  a target name under templates/ (such as qt or lightdm), or the path to a target folder
   --scheme  the scheme to write; all (the default) writes every scheme the sheet has
   --out     the folder to write into
   --check   write nothing; fail if a file in --out differs from what would be written
