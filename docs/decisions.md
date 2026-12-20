@@ -103,6 +103,6 @@ Third-party files, such as fonts, icons and a program's stock sheet, are not cop
 
 ## Order of targets
 
-Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`. Next, in this order: Firefox, VS Code, a terminal colour
+Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`, `firefox`. Next, in this order: VS Code, a terminal colour
 scheme, then the two targets that need a stock sheet (Cinnamon and GTK), then a base16 scheme. The simple
 targets come first so the stock sheet input is designed after the engine has seen more targets.

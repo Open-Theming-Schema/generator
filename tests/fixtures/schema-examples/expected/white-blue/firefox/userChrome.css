@@ -1,0 +1,143 @@
+/* White Blue for Firefox: the sizes. GENERATED FILE, do not edit.
+ * Built from the White Blue token sheet by the otheme firefox target.
+ *
+ * A Firefox theme (manifest.json) can set colours and nothing else: no
+ * height, no radius, no padding. This sheet carries the sizes and names no
+ * colour. It is optional: without it, the theme keeps Firefox's own sizes.
+ *
+ * To use it, copy it into the chrome/ folder of the Firefox profile (the
+ * profile folder is shown in about:support) and set
+ * toolkit.legacyUserProfileCustomizations.stylesheets to true in
+ * about:config, then restart Firefox.
+ */
+
+:root {
+    /* The sizes from the token sheet that the rules below use. */
+    --theme-metrics-control-height: 32px;
+    --theme-metrics-icon-button-size: 32px;
+    --theme-metrics-row-height: 35px;
+    --theme-metrics-title-bar-height: 34px;
+    --theme-metrics-space-2: 4px;
+    --theme-metrics-space-4: 8px;
+    --theme-metrics-space-5: 12px;
+    --theme-metrics-radius-small: 4px;
+    --theme-metrics-radius-default: 8px;
+    --theme-metrics-focus-ring-width: 3px;
+    --theme-font-size-control: 13px;
+    --theme-font-interface: "Noto Sans", sans-serif;
+
+    /* Firefox's own size variables: tabs at the row height, the address bar
+       at the control height, controls on the small radius and panels on the
+       default one. */
+    --tab-min-height: var(--theme-metrics-row-height) !important;
+    --toolbarbutton-inner-padding: var(--theme-metrics-space-4) !important;
+    --toolbarbutton-border-radius: var(--theme-metrics-radius-small) !important;
+    --urlbar-min-height: var(--theme-metrics-control-height) !important;
+    --urlbar-icon-padding: var(--theme-metrics-space-4);
+    --arrowpanel-border-radius: var(--theme-metrics-radius-default) !important;
+    --arrowpanel-menuitem-border-radius: var(--theme-metrics-radius-small) !important;
+    --panel-border-radius: var(--theme-metrics-radius-default) !important;
+
+    /* One focus ring width everywhere. */
+    --focus-outline-width: var(--theme-metrics-focus-ring-width);
+
+    /* The interface font. */
+    font-family: var(--theme-font-interface) !important;
+}
+
+/* The tab strip is the window's title bar, so it takes the title bar height. */
+#TabsToolbar,
+#TabsToolbar > .toolbar-items {
+    min-height: var(--theme-metrics-title-bar-height) !important;
+    max-height: var(--theme-metrics-title-bar-height) !important;
+}
+
+#nav-bar {
+    padding-block: var(--theme-metrics-space-2) !important;
+}
+
+/* Tabs: control text, the small radius. */
+.tabbrowser-tab {
+    font-size: var(--theme-font-size-control) !important;
+}
+
+.tab-background {
+    border-radius: var(--theme-metrics-radius-small) !important;
+    margin-block: 2px !important;
+}
+
+.tab-content {
+    padding-inline: var(--theme-metrics-space-4) !important;
+}
+
+.tab-close-button {
+    border-radius: var(--theme-metrics-radius-small) !important;
+}
+
+/* The address and search bars: control text, the small radius. */
+#urlbar,
+#searchbar {
+    font-size: var(--theme-font-size-control) !important;
+}
+
+#urlbar-background,
+#searchbar {
+    border-radius: var(--theme-metrics-radius-small) !important;
+}
+
+/* The open results list keeps the address bar's radius, so the field and
+   its list read as one object. */
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    border-radius: var(--theme-metrics-radius-small) !important;
+}
+
+/* Toolbar buttons: square at the icon button size, on the small radius. */
+#nav-bar toolbarbutton:not(.titlebar-button) > .toolbarbutton-icon,
+#nav-bar toolbarbutton:not(.titlebar-button) > .toolbarbutton-badge-stack {
+    min-width: var(--theme-metrics-icon-button-size) !important;
+    height: var(--theme-metrics-icon-button-size) !important;
+    border-radius: var(--theme-metrics-radius-small) !important;
+}
+
+/* The bookmarks bar: its items are rows, so the small radius and row padding. */
+#PersonalToolbar {
+    --toolbarbutton-border-radius: var(--theme-metrics-radius-small) !important;
+    padding-inline: var(--theme-metrics-space-4) !important;
+}
+
+#PersonalToolbar .bookmark-item {
+    font-size: var(--theme-font-size-control) !important;
+    padding-block: var(--theme-metrics-space-2) !important;
+}
+
+/* Menus and popups: items at the row height, the default radius on the sheet. */
+menupopup {
+    --panel-border-radius: var(--theme-metrics-radius-default);
+}
+
+menupopup > menuitem,
+menupopup > menu {
+    min-height: var(--theme-metrics-row-height) !important;
+    border-radius: var(--theme-metrics-radius-small) !important;
+    font-size: var(--theme-font-size-control) !important;
+}
+
+panel .panel-subview-body,
+menupopup {
+    padding: 5px !important;
+}
+
+/* The sidebar: control text. */
+#sidebar-box {
+    font-size: var(--theme-font-size-control) !important;
+}
+
+#sidebar-header {
+    font-size: var(--theme-font-size-control) !important;
+    padding: var(--theme-metrics-space-4) var(--theme-metrics-space-5) !important;
+}
+
+/* The find bar: control text. */
+findbar {
+    font-size: var(--theme-font-size-control) !important;
+}
