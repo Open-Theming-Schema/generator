@@ -1,0 +1,9 @@
+{
+  "name": "lmms",
+  "description": "A theme for the LMMS digital audio workstation: per scheme, a folder holding the theme's style.css, to choose as the theme directory in LMMS's settings. LMMS takes every image from its default theme.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "style.css", "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/style.css" }
+  ]
+}

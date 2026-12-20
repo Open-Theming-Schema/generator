@@ -43,6 +43,15 @@ test('filter rgba', () => {
   assert.equal(r('{{ accent.focus-ring | rgba 0.5 }}'), 'rgba(37, 99, 235, 0.07)');
 });
 
+test('filter rgba-byte', () => {
+  assert.equal(r('{{ accent.default | rgba-byte }}'), 'rgba(37, 99, 235, 255)');
+  assert.equal(r('{{ accent.default | rgba-byte 0.6 }}'), 'rgba(37, 99, 235, 153)');
+  assert.equal(r('{{ accent.focus-ring | rgba-byte }}'), 'rgba(37, 99, 235, 38)');
+  assert.equal(r('{{ accent.focus-ring | rgba-byte 0.5 }}'), 'rgba(37, 99, 235, 19)');
+  fails('{{ accent.default | rgba-byte 2 }}', /filter rgba-byte needs an opacity from 0 to 1/);
+  fails('{{ metrics.radius.small | rgba-byte }}', /filter rgba-byte takes a colour, not a dimension/);
+});
+
 test('filter argb', () => {
   assert.equal(r('{{ accent.default | argb }}'), '#ff2563eb');
   assert.equal(r('{{ accent.default | argb 0.3 }}'), '#4d2563eb');
