@@ -1,7 +1,8 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
 /* ==========================================================================
-   The two panes — a list on the frame surface, chats on the content surface.
+   The two panes: the friends list on the secondary surface, chats on the
+   content surface.
    ========================================================================== */
 
 .friendsui-container,
@@ -28,7 +29,7 @@
 }
 
 /* ==========================================================================
-   The list's own header and tabs — §6.4's frame, in a second window.
+   The list's header and tabs.
    ========================================================================== */
 
 .TabPanelHeader {
@@ -39,7 +40,7 @@
 
 .FriendsListTab {
     color: var(--{{ $style | slug }}-text-on-navigation) !important;
-    border-radius: {{ metrics.radius.default }} !important;           /* --radius-default */
+    border-radius: {{ metrics.radius.default }} !important;
 }
 
 .FriendsListTab:hover {
@@ -61,7 +62,7 @@
 .AddFriendButton,
 .NewChatGroupButton,
 .FriendsInvitesButton {
-    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
+    border-radius: {{ metrics.radius.small }} !important;
     color: var(--{{ $style | slug }}-text-on-navigation) !important;
 }
 
@@ -72,7 +73,7 @@
     color: var(--{{ $style | slug }}-text-heading) !important;
 }
 
-/* Counts and unread marks are badges: a solid fill, so §6.7's on-fill text. */
+/* Counts and unread marks are badges: an accent fill with on-fill text. */
 .PendingInviteCount,
 .chatUnreadCircle,
 .chatTab .chatTabUnreadBadge,
@@ -80,13 +81,14 @@
 .ChatUnreadMessageIndicator {
     background-color: var(--{{ $style | slug }}-accent) !important;
     color: var(--{{ $style | slug }}-text-on-fill) !important;
-    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
-    font-size: {{ font.size.label }} !important;              /* --text-label */
+    border-radius: {{ metrics.radius.small }} !important;
+    font-size: {{ font.size.label }} !important;
     font-weight: 600 !important;
 }
 
 /* ==========================================================================
-   Friends — 28px rows, and presence as the only colour in them.
+   Friends. A friend's state (online, in game, offline) is the only colour in
+   a row.
    ========================================================================== */
 
 .friendGroup .groupName,
@@ -131,16 +133,16 @@
     color: var(--{{ $style | slug }}-text-secondary) !important;
 }
 
-/* Broadcasting is a fourth presence, and there is no fourth hue to give it:
-   it reads as online, and the broadcast glyph next to it says which kind. */
+/* Broadcasting is drawn as online; the broadcast icon beside the name tells
+   them apart. */
 .friend.watchingbroadcast {
     color: var(--{{ $style | slug }}-accent) !important;
 }
 
-/* Hover comes after presence on purpose: on the hover fill a green name lands
-   at 4.45 and a blue one at 4.19, both under the 4.5 a name has to clear. The
-   name goes to heading text while the pointer is on the row, and the avatar's
-   status strip and the line under the name still say who is where. */
+/* Hover comes after the state colours on purpose: on the hover fill, a name in
+   a state colour can lose contrast. While the pointer is on the row the name
+   takes the hover text colour, and the avatar's status strip and the line
+   under the name still show the state. */
 .friend:hover {
     background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
     color: var(--{{ $style | slug }}-text-heading) !important;
@@ -151,7 +153,8 @@
 }
 
 /* ==========================================================================
-   Chat — the conversation is content, the strip of tabs under it is frame.
+   Chat: the conversation on the content surface, the tab strip on the
+   secondary surface.
    ========================================================================== */
 
 .chatWindow {
@@ -173,8 +176,7 @@
     background: var(--{{ $style | slug }}-surface-default) !important;
 }
 
-/* The composer is an input on the content surface, so §6.2 applies to it as it
-   does to every other field: fill at rest, border on interaction. */
+/* The message composer: the secondary surface, with a border above it. */
 .chatWindow .chatEntry {
     background-color: var(--{{ $style | slug }}-surface-secondary) !important;
     border-top: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;

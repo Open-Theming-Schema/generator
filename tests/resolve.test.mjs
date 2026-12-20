@@ -130,11 +130,8 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   const qt = build(sheet, 'qt');
   const steam = build(sheet, 'steam');
 
-  // The sheet: its accent and its 35px rows.
-  for (const scheme of ['White Blue', 'White Blue-Dark']) {
-    assert.match(qt.file(`${scheme}.qss`), /#00acff/);
-    assert.match(qt.file(`${scheme}.qss`), /35px rows/);
-  }
+  // The sheet: its accent, and in steam its 35px rows.
+  for (const scheme of ['White Blue', 'White Blue-Dark']) assert.match(qt.file(`${scheme}.qss`), /#00acff/);
   assert.match(steam.file('libraryroot.custom.css'), /--white-blue-accent: #00acff;/);
   assert.match(steam.file('libraryroot.custom.css'), /height: 35px !important;/);
 

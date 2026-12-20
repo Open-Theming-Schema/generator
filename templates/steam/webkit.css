@@ -1,7 +1,7 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
 /* ==========================================================================
-   Ground — the page is content, so it is the raised surface, not the frame.
+   The page background and text.
    ========================================================================== */
 
 body.v6,
@@ -16,8 +16,8 @@ body.v6.responsive_page,
     color: var(--{{ $style | slug }}-text-body) !important;
 }
 
-/* A game's page paints its own artwork behind the fold; the page ground under
-   it still has to be a theme surface, or the fold ends in Steam's navy. */
+/* A game's page draws its artwork at the top. The background under it takes
+   the root surface too, or the page below the artwork stays Steam's navy. */
 .game_page_background {
     background-color: var(--{{ $style | slug }}-surface-root) !important;
     background-image: none !important;
@@ -42,7 +42,7 @@ h1, h2, h3, h4, h5,
 }
 
 /* ==========================================================================
-   The global header — §6.4's frame, in a web page.
+   The page header.
    ========================================================================== */
 
 #global_header,
@@ -59,7 +59,7 @@ h1, h2, h3, h4, h5,
 .supernav_container .menuitem,
 .pulldown.global_action_link {
     color: var(--{{ $style | slug }}-text-on-navigation) !important;
-    border-radius: {{ metrics.radius.default }} !important;           /* --radius-default */
+    border-radius: {{ metrics.radius.default }} !important;
 }
 
 #global_header .menuitem:hover,
@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5,
     text-decoration: none !important;
 }
 
-/* The current section is the one raised card in the strip (§6.4). */
+/* The current section is drawn as a card: the content surface with a shadow. */
 #global_header .menuitem.supernav_active,
 .supernav_container .menuitem.supernav_active {
     background-color: var(--{{ $style | slug }}-surface-default) !important;
@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5,
 }
 
 /* ==========================================================================
-   Panels — anything that frames or groups content on the page.
+   Panels that frame or group content on the page.
    ========================================================================== */
 
 .game_area_purchase_game,
@@ -94,9 +94,8 @@ h1, h2, h3, h4, h5,
 }
 
 /* ==========================================================================
-   Controls — §6.1's three weights, mapped onto Steam's five button classes.
-   Steam spends a fill on every one of them; here only the buying action keeps
-   one, because a page where three buttons are filled has no primary action.
+   Buttons. Steam fills all five of its button classes; here only the buying
+   action keeps a fill, so it stands out as the primary action.
    ========================================================================== */
 
 .btnv6_blue_hoverfade,
@@ -133,7 +132,7 @@ h1, h2, h3, h4, h5,
     color: inherit !important;
 }
 
-/* Add to cart and buy are the page's one primary action (§6.1's filled weight). */
+/* Add to cart and buy are the primary action, filled with the accent. */
 .btn_addtocart,
 .btn_green_steamui {
     background: var(--{{ $style | slug }}-accent) !important;
@@ -148,13 +147,12 @@ h1, h2, h3, h4, h5,
     color: var(--{{ $style | slug }}-text-on-fill) !important;
 }
 
-/* Discounts are a status, not decoration: they carry a meaning, so they keep a
-   fill — the positive one, since a discount is good news (§6.7). */
+/* Discounts keep a fill, in the success colour. */
 .discount_block,
 .discount_pct {
     background: var(--{{ $style | slug }}-status-success) !important;
     color: var(--{{ $style | slug }}-text-on-fill) !important;
-    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
+    border-radius: {{ metrics.radius.small }} !important;
 }
 
 .discount_final_price {
@@ -166,7 +164,7 @@ h1, h2, h3, h4, h5,
 }
 
 /* ==========================================================================
-   Footer — the last strip on the page, so it belongs to the frame.
+   The footer, on the secondary surface.
    ========================================================================== */
 
 #footer,

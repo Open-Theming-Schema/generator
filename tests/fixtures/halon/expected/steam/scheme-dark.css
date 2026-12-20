@@ -1,6 +1,7 @@
-/* Halon for Steam — GENERATED FILE, do not edit. */
+/* Halon for Steam. GENERATED FILE, do not edit. */
 
-/* The whole palette is light-dark() pairs, so pinning color-scheme picks a side. */
+/* Every colour is a light-dark() pair, so setting color-scheme picks one
+   scheme. */
 :root {
     --halon-color-scheme: dark;
 }

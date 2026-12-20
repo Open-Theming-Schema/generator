@@ -1,9 +1,10 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
-/* {{ $style }} for Steam — GENERATED FILE, do not edit.
+/* {{ $style }} for Steam. GENERATED FILE, do not edit.
  * Built from the {{ $style }} token sheet by the otheme steam target.
  */
-/* Layer 1 — the token set, both schemes. Nothing below this block names a colour. */
+/* The colours of both schemes, as light-dark() pairs. The rules below name
+   colours only through these variables. */
 :root {
     color-scheme: var(--{{ $style | slug }}-color-scheme, light dark);
 
