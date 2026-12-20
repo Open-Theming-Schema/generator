@@ -167,9 +167,12 @@ errors. Each names the template, the line and the placeholder, such as
 | [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
 
 Both targets started as the build of the Halon style: their templates are Halon's Qt and Steam builds, with
-every value Halon took from its sheet turned into a placeholder. Their comments still cite sections of Halon's
-design guide. The tests check that, for Halon's sheet, the generator writes what Halon's own build wrote, byte
-for byte (see [`tests/fixtures/halon/`](tests/fixtures/halon/)). Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
+every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
+what each rule does, and the Steam variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
+
+The `steam` target declares one CSS variable per role it uses, named `--theme-` and the role path with dots as
+dashes, such as `--theme-surface-default` or `--theme-text-on-navigation-hover`, and `--theme-color-scheme`,
+which `scheme-light.css` and `scheme-dark.css` set to pin one scheme.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
@@ -181,8 +184,19 @@ npm test
 ```
 
 runs `node --test`. The tests cover the reader, each filter, the error cases, the command, fallbacks and
-defaults, the byte-for-byte comparison with Halon's build, a build of each target from a sheet that gives only
-the core roles, and a build of each target from the schema's white-blue example.
+defaults, a build of each target from a sheet that gives only the core roles, and snapshots.
+
+The snapshot tests build both targets from two fixture sheets, the Halon style's
+([`tests/fixtures/halon/`](tests/fixtures/halon/)) and the schema's white-blue example
+([`tests/fixtures/schema-examples/`](tests/fixtures/schema-examples/)), and fail on any difference from the
+files kept under each fixture's `expected/` folder. When a change is meant to change what a target writes,
+rewrite the snapshots with
+
+```sh
+node tests/update-snapshots.mjs
+```
+
+and read their diff before committing it with the change.
 
 ## How this is built
 
