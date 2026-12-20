@@ -82,8 +82,7 @@ its sheet. The engine does no stripping, and a target still runs no code.
 
 Turned down: the stock sheet as an input to the engine, with a stripping step built in, so each user would
 build against the version they have installed; it is the largest addition the engine would have had. No
-stripping, because the stock colours then show wherever the style's rules do not reach. Writing those themes
-from nothing, because each is thousands of rules.
+stripping, because the stock colours then show wherever the style's rules do not reach.
 
 ## A target is proven once, then kept as a snapshot
 
