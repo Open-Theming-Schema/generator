@@ -171,7 +171,7 @@ QMenu::indicator {
 	width: 16;
 	height: 16;
 	opacity: 0;
-	border: 1px solid #ededed;
+	border: 1px solid #8792a3;
 	border-radius: 4px;
 	background-color: #ffffff;
 }
@@ -296,7 +296,7 @@ QSpinBox:focus, QDoubleSpinBox:focus {
 QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator {
 	width: 14px;
 	height: 14px;
-	border: 1px solid #ededed;
+	border: 1px solid #8792a3;
 	background: #ffffff;
 }
 
@@ -438,7 +438,7 @@ lmms--gui--AutomationEditor {
 	qproperty-crossColor: rgba(0, 172, 255, 153);
 	qproperty-lineColor: #ededed;
 	qproperty-beatLineColor: #ededed;
-	qproperty-barLineColor: #ededed;
+	qproperty-barLineColor: #8792a3;
 	qproperty-graphColor: rgba(0, 172, 255, 179);
 	qproperty-scaleColor: #ffffff;
 	qproperty-ghostNoteColor: rgba(34, 34, 34, 128);
@@ -492,7 +492,7 @@ lmms--gui--PianoRoll {
 	/* Grid lines */
 	qproperty-lineColor: #ededed;
 	qproperty-beatLineColor: #ededed;
-	qproperty-barLineColor: #ededed;
+	qproperty-barLineColor: #8792a3;
 
 	/* Text on the white piano keys */
 	qproperty-textColor: #222222;
@@ -519,7 +519,7 @@ lmms--gui--TrackContentWidget {
 	   grid lines stay visible on it. */
 	qproperty-darkerColor: #ffffff;
 	qproperty-lighterColor: #ffffff;
-	qproperty-coarseGridColor: #ededed;
+	qproperty-coarseGridColor: #8792a3;
 	qproperty-fineGridColor: #ededed;
 	qproperty-horizontalColor: #ededed;
 	qproperty-embossColor: rgba(0, 0, 0, 0);
@@ -1149,20 +1149,20 @@ lmms--gui--Fader {
 	qproperty-peakOk: #00acff;
 	qproperty-peakWarn: #00acff;
 	qproperty-peakClip: #00acff;
-	qproperty-unityMarker: #ededed;
+	qproperty-unityMarker: #8792a3;
 }
 
 /* ---------------------------------------------------------------------- instrument graphs ---------------------------------------------------------------------- */
 
 lmms--gui--EnvelopeGraph {
-	qproperty-noAmountColor: #ededed;
+	qproperty-noAmountColor: #8792a3;
 	qproperty-fullAmountColor: #00acff;
 	qproperty-markerFillColor: #00acff;
 	qproperty-markerOutlineColor: #ffffff;
 }
 
 lmms--gui--LfoGraph {
-	qproperty-noAmountColor: #ededed;
+	qproperty-noAmountColor: #8792a3;
 	qproperty-fullAmountColor: #00acff;
 }
 
@@ -1201,8 +1201,8 @@ lmms--gui--Knob {
 	/* Without these two the indicator line falls back to QPalette::WindowText and paints near-white. */
 	qproperty-lineActiveColor: #00acff;
 	qproperty-arcActiveColor: rgba(0, 172, 255, 71);
-	qproperty-lineInactiveColor: #ededed;
-	qproperty-arcInactiveColor: rgba(237, 237, 237, 71);
+	qproperty-lineInactiveColor: #8792a3;
+	qproperty-arcInactiveColor: rgba(135, 146, 163, 71);
 }
 
 lmms--gui--TripleOscillatorView lmms--gui--Knob {
