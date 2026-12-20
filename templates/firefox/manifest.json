@@ -1,0 +1,109 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+{{! A Firefox static theme: a WebExtension manifest whose "theme" key is the light scheme and whose }}
+{{! "dark_theme" key is the dark one. Firefox picks between them by its own appearance setting. }}
+{{! A theme can set colours only; the sizes are in userChrome.css. }}
+{
+    "manifest_version": 2,
+    "name": "{{ $style }}",
+    "version": "1.0",
+    "description": "{{ $style }}, a light and a dark scheme built from its token sheet.",
+    "icons": {
+        "48": "icon.svg",
+        "96": "icon.svg"
+    },
+    "theme": {
+        "colors": {
+            "frame": "{{ surface.navigation | in light }}",
+            "frame_inactive": "{{ surface.navigation | in light }}",
+            "toolbar": "{{ surface.navigation | in light }}",
+            "toolbar_text": "{{ text.on-navigation | in light }}",
+            "bookmark_text": "{{ text.on-navigation | in light }}",
+            "icons": "{{ text.on-navigation | in light }}",
+            "icons_attention": "{{ accent.default | in light }}",
+            "tab_background_text": "{{ text.on-navigation | in light }}",
+            "tab_selected": "{{ surface.default | in light }}",
+            "tab_text": "{{ text.heading | in light }}",
+            "tab_line": "{{ accent.default | in light }}",
+            "tab_loading": "{{ accent.default | in light }}",
+            "tab_background_separator": "{{ surface.navigation-hover | in light }}",
+            "toolbar_top_separator": "{{ surface.navigation | in light }}",
+            "toolbar_bottom_separator": "{{ surface.navigation | in light }}",
+            "toolbar_vertical_separator": "{{ surface.navigation-hover | in light }}",
+            "button_background_hover": "{{ surface.navigation-hover | in light }}",
+            "button_background_active": "{{ accent.default | in light | rgba 0.25 }}",
+            "toolbar_field": "{{ surface.navigation-hover | in light }}",
+            "toolbar_field_text": "{{ text.on-navigation-hover | in light }}",
+            "toolbar_field_border": "{{ surface.navigation-hover | in light }}",
+            "toolbar_field_focus": "{{ surface.navigation-hover | in light }}",
+            "toolbar_field_text_focus": "{{ text.on-navigation-hover | in light }}",
+            "toolbar_field_border_focus": "{{ accent.default | in light }}",
+            "toolbar_field_highlight": "{{ accent.default | in light }}",
+            "toolbar_field_highlight_text": "{{ text.on-light | in light }}",
+            "popup": "{{ surface.default | in light }}",
+            "popup_text": "{{ text.body | in light }}",
+            "popup_border": "{{ border.default | in light }}",
+            "popup_highlight": "{{ surface.navigation-hover | in light }}",
+            "popup_highlight_text": "{{ text.on-navigation-hover | in light }}",
+            "sidebar": "{{ surface.secondary | in light }}",
+            "sidebar_text": "{{ text.body | in light }}",
+            "sidebar_border": "{{ border.default | in light }}",
+            "sidebar_highlight": "{{ surface.default | in light }}",
+            "sidebar_highlight_text": "{{ text.heading | in light }}",
+            "ntp_background": "{{ surface.root | in light }}",
+            "ntp_card_background": "{{ surface.default | in light }}",
+            "ntp_text": "{{ text.body | in light }}"
+        },
+        "properties": {
+            "color_scheme": "light",
+            "content_color_scheme": "light"
+        }
+    },
+    "dark_theme": {
+        "colors": {
+            "frame": "{{ surface.navigation | in dark }}",
+            "frame_inactive": "{{ surface.navigation | in dark }}",
+            "toolbar": "{{ surface.navigation | in dark }}",
+            "toolbar_text": "{{ text.on-navigation | in dark }}",
+            "bookmark_text": "{{ text.on-navigation | in dark }}",
+            "icons": "{{ text.on-navigation | in dark }}",
+            "icons_attention": "{{ accent.default | in dark }}",
+            "tab_background_text": "{{ text.on-navigation | in dark }}",
+            "tab_selected": "{{ surface.default | in dark }}",
+            "tab_text": "{{ text.heading | in dark }}",
+            "tab_line": "{{ accent.default | in dark }}",
+            "tab_loading": "{{ accent.default | in dark }}",
+            "tab_background_separator": "{{ surface.navigation-hover | in dark }}",
+            "toolbar_top_separator": "{{ surface.navigation | in dark }}",
+            "toolbar_bottom_separator": "{{ surface.navigation | in dark }}",
+            "toolbar_vertical_separator": "{{ surface.navigation-hover | in dark }}",
+            "button_background_hover": "{{ surface.navigation-hover | in dark }}",
+            "button_background_active": "{{ accent.default | in dark | rgba 0.25 }}",
+            "toolbar_field": "{{ surface.navigation-hover | in dark }}",
+            "toolbar_field_text": "{{ text.on-navigation-hover | in dark }}",
+            "toolbar_field_border": "{{ surface.navigation-hover | in dark }}",
+            "toolbar_field_focus": "{{ surface.navigation-hover | in dark }}",
+            "toolbar_field_text_focus": "{{ text.on-navigation-hover | in dark }}",
+            "toolbar_field_border_focus": "{{ accent.default | in dark }}",
+            "toolbar_field_highlight": "{{ accent.default | in dark }}",
+            "toolbar_field_highlight_text": "{{ text.on-light | in dark }}",
+            "popup": "{{ surface.default | in dark }}",
+            "popup_text": "{{ text.body | in dark }}",
+            "popup_border": "{{ border.default | in dark }}",
+            "popup_highlight": "{{ surface.navigation-hover | in dark }}",
+            "popup_highlight_text": "{{ text.on-navigation-hover | in dark }}",
+            "sidebar": "{{ surface.secondary | in dark }}",
+            "sidebar_text": "{{ text.body | in dark }}",
+            "sidebar_border": "{{ border.default | in dark }}",
+            "sidebar_highlight": "{{ surface.default | in dark }}",
+            "sidebar_highlight_text": "{{ text.heading | in dark }}",
+            "ntp_background": "{{ surface.root | in dark }}",
+            "ntp_card_background": "{{ surface.default | in dark }}",
+            "ntp_text": "{{ text.body | in dark }}"
+        },
+        "properties": {
+            "color_scheme": "dark",
+            "content_color_scheme": "dark"
+        }
+    }
+}

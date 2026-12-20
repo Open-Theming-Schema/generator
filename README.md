@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has five targets, `qt`,
-`steam`, `lightdm`, `trilium` and `lmms`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has six targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms` and `firefox`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -170,6 +170,7 @@ errors. Each names the template, the line and the placeholder, such as
 | [`qt`](templates/qt/) | Per scheme: a Qt style sheet to load over the Fusion style, colour schemes for qt5ct and qt6ct (`colors/qt5ct/`, `colors/qt6ct/`), and the indicator images the style sheet names (`assets/<scheme>/`). |
 | [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
 | [`lightdm`](templates/lightdm/) | A login screen theme for [web-greeter](https://github.com/JezerM/web-greeter), a LightDM greeter that draws with a web engine: a theme folder holding `index.yml`, `index.html`, `greeter.js`, `style.css` and `tokens.css`, which holds both schemes. |
+| [`firefox`](templates/firefox/) | A theme for Firefox: a static theme add-on, `manifest.json` and its `icon.svg`, holding both schemes, and `userChrome.css`, an optional sheet for the profile's `chrome/` folder that sets the sizes a theme add-on cannot. |
 | [`lmms`](templates/lmms/) | A theme for the [LMMS](https://lmms.io) digital audio workstation: per scheme, a folder holding `style.css`, to choose as the theme directory in LMMS's settings. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
@@ -200,6 +201,14 @@ in both schemes. The four kinds of clip read `syntax.string`, `syntax.number`, `
 `syntax.type`; a sheet with no syntax colours leaves those lines out, and LMMS draws those clips in its own
 colours. The theme carries no images: LMMS takes each image from its default theme. A theme that recolours
 LMMS's images would need LMMS's stock images as an input, which waits on `needs`.
+
+The `firefox` target writes a static theme add-on: its manifest's `theme` key is the light scheme and its
+`dark_theme` key the dark one, and Firefox picks between them by its own appearance setting. A theme add-on can
+set colours only, so the sizes are in `userChrome.css`, which names no colour and declares the sizes it uses as
+`--theme-` variables. Using it needs `toolkit.legacyUserProfileCustomizations.stylesheets` set to `true`.
+The manifest's `version` is `1.0` for every style, and it has no add-on id: Firefox gives an add-on loaded for
+testing one of its own, and addons.mozilla.org gives one when it signs it. The style's name is written into the
+manifest as it is, so a name holding a double quote makes it invalid JSON.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.

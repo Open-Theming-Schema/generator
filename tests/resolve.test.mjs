@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -293,4 +293,40 @@ test('lmms: piano keys read the light scheme for white keys and the dark scheme 
   const band = (scheme) => render(parse('{{ surface.navigation | at 0.55 over surface.default }}', 't'), sheet, scheme);
   assert.match(lmms.file('Halon/style.css'), new RegExp(`qproperty-darkerColor: ${band('light')};`));
   assert.match(lmms.file('Halon-Dark/style.css'), new RegExp(`qproperty-darkerColor: ${band('dark')};`));
+});
+
+test('white-blue: firefox writes one add-on holding both schemes, with the sheet\'s values, its fallbacks and the defaults', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const firefox = build(sheet, 'firefox');
+  assert.deepEqual(firefox.files.map((f) => f.path).sort(), ['icon.svg', 'manifest.json', 'userChrome.css']);
+  const manifest = JSON.parse(firefox.file('manifest.json'));
+  assert.equal(manifest.name, 'White Blue');
+  assert.equal(manifest.theme.properties.color_scheme, 'light');
+  assert.equal(manifest.dark_theme.properties.color_scheme, 'dark');
+  assert.equal(manifest.theme.colors.icons_attention, '#00acff');
+  assert.equal(manifest.theme.colors.button_background_active, 'rgba(0, 172, 255, 0.25)');
+  // Text on the address bar and on a highlighted popup row is the hover text role: white on white-blue's blue.
+  assert.equal(sources(firefox.used)['text.on-navigation-hover'], 'sheet');
+  for (const key of ['toolbar_field_text', 'toolbar_field_text_focus', 'popup_highlight_text']) {
+    assert.equal(manifest.theme.colors[key], '#ffffff', key);
+  }
+  // The icon is drawn from the light scheme.
+  assert.match(firefox.file('icon.svg'), /<rect width="64" height="64" rx="10" fill="#00acff"\/>/);
+  // userChrome.css: the sheet's row height, and the shared default for the title bar it does not give.
+  const css = firefox.file('userChrome.css');
+  assert.match(css, /--theme-metrics-row-height: 35px;/);
+  assert.equal(sources(firefox.used)['metrics.title-bar.height'], 'default');
+  assert.match(css, /--theme-metrics-title-bar-height: 34px;/);
+  assert.doesNotMatch(css, /#[0-9a-f]{6}|rgba?\(/, 'userChrome.css names no colour');
+});
+
+test('firefox: "theme" reads the light scheme and "dark_theme" the dark one, whatever scheme is built', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const [light, dark] = ['light', 'dark'].map((s) => text(sheet, s, 'surface.navigation'));
+  assert.notEqual(light, dark);
+  for (const schemes of [['light'], ['dark'], ['light', 'dark']]) {
+    const manifest = JSON.parse(build(sheet, 'firefox', schemes).file('manifest.json'));
+    assert.equal(manifest.theme.colors.frame, light, schemes.join());
+    assert.equal(manifest.dark_theme.colors.frame, dark, schemes.join());
+  }
 });
