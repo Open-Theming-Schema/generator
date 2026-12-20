@@ -1,0 +1,163 @@
+// SPDX-FileCopyrightText: Open Theming Schema contributors
+// SPDX-License-Identifier: MPL-2.0
+
+// Resolving a role: the sheet's own value, then the role's fallback chain (spec section 3.3), then the
+// generator's shared default in templates/defaults.json. Also: every target builds from a sheet that gives
+// only the core roles, and from the schema's white-blue example.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readSheet, loadSheet, roleList, SCHEMA_VERSIONS } from '../src/sheet.mjs';
+import { findTarget, loadTarget, buildTarget, sheetView, loadDefaults, DEFAULTS } from '../src/target.mjs';
+import { parse, render } from '../src/template.mjs';
+import { makeSheet, coreOnly, rgb } from './helpers.mjs';
+
+const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
+const TARGETS = ['qt', 'steam'];
+const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
+
+const build = (sheet, name, schemes = ['light', 'dark']) => {
+  const view = sheetView(sheet);
+  const files = buildTarget(loadTarget(findTarget(name)), sheet, schemes, view);
+  return { files, used: view.explain(), file: (p) => files.find((f) => f.path === p).contents };
+};
+// Where each used token's value came from, when it is the same in both schemes.
+const sources = (used) => Object.fromEntries(used.map((u) => [u.path, [...new Set(Object.values(u.from))].join(' | ')]));
+
+test('every schema version the generator reads has a role list', () => {
+  for (const version of SCHEMA_VERSIONS) {
+    let roles;
+    assert.doesNotThrow(() => {
+      roles = roleList(version);
+    }, `the generator reads schema ${version} but has no role list for it at roles/${version}.json`);
+    assert.ok(Object.keys(roles).length > 0, `roles/${version}.json lists no roles`);
+  }
+  assert.throws(() => roleList('9.9'), /has no role list for it at roles\/9\.9\.json/);
+});
+
+test('each fallback chain ends at a core role of the same type', () => {
+  for (const version of SCHEMA_VERSIONS) {
+    const roles = roleList(version);
+    for (const role of Object.values(roles).filter((r) => r.fallback)) {
+      assert.equal(role.core, false, `${role.path}: a core role has no fallback`);
+      const seen = [role.path];
+      let at = role;
+      while (at.fallback) {
+        assert.ok(!seen.includes(at.fallback), `${role.path}: fallback cycle`);
+        seen.push(at.fallback);
+        at = roles[at.fallback];
+        assert.ok(at, `${role.path}: fallback ${seen.at(-1)} is not a role`);
+        assert.equal(at.$type, role.$type, `${role.path}: fallback ${at.path} has another type`);
+      }
+      assert.equal(at.core, true, `${role.path}: chain ends at ${at.path}, not a core role`);
+    }
+  }
+});
+
+test('an optional role the sheet leaves out takes its fallback; the sheet\'s own value wins', () => {
+  const light = {
+    surface: { $type: 'color', 'navigation-hover': { $value: rgb('#e2e8f0') } },
+    accent: { $type: 'color', default: { $value: rgb('#2563eb') }, visited: { $value: rgb('#7c3aed') } },
+  };
+  const s = readSheet(makeSheet({ light, dark: light }));
+  assert.deepEqual(s.lookup('light', 'surface.selected'), { ...s.get('light', 'surface.navigation-hover'), from: 'fallback', via: 'surface.navigation-hover' });
+  assert.equal(s.lookup('light', 'accent.visited').from, 'sheet');
+  assert.equal(s.get('light', 'surface.selected'), undefined, 'get reads only what the sheet gives');
+  assert.equal(s.lookup('light', 'metrics.row.height'), undefined, 'no fallback and not given');
+});
+
+test('the shared defaults: only optional roles with no fallback, no colours, values of the role\'s type', () => {
+  const defaults = loadDefaults('0.1');
+  const roles = roleList('0.1');
+  assert.ok(Object.keys(defaults).length > 0);
+  for (const [path, d] of Object.entries(defaults)) {
+    assert.equal(roles[path].core, false, path);
+    assert.equal(roles[path].fallback, undefined, path);
+    assert.notEqual(d.type, 'color', path);
+    assert.equal(d.type, roles[path].$type, path);
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'otheme-test-'));
+  try {
+    const bad = (defaults, pattern) => {
+      const file = join(dir, 'defaults.json');
+      writeFileSync(file, JSON.stringify({ schema: '0.1', defaults }));
+      assert.throws(() => loadDefaults('0.1', file), pattern);
+    };
+    bad({ 'surface.root': rgb('#ffffff') }, /surface\.root: a core role/);
+    bad({ 'surface.selected': rgb('#ffffff') }, /has the fallback surface\.navigation-hover/);
+    bad({ 'syntax.type': rgb('#ffffff') }, /a colour role; colours get no default/);
+    bad({ 'metrics.nope': { value: 1, unit: 'px' } }, /not a role of schema 0\.1/);
+    bad({ 'metrics.row.height': { value: 1, unit: 'em' } }, /metrics\.row\.height: .*a dimension/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  assert.ok(DEFAULTS.endsWith(join('templates', 'defaults.json')));
+});
+
+test('an optional placeholder leaves out its line when the sheet has no value', () => {
+  const s = readSheet(makeSheet({ light: { a: { $type: 'color', b: { $value: rgb('#000000') } } } }));
+  const r = (src) => render(parse(src, 't.css'), s, 'light');
+  assert.equal(r('x\n  --b: {{ a.b? }};\n  --c: {{ a.c? }};\ny\n'), 'x\n  --b: #000000;\ny\n');
+  assert.equal(r('{{ a.c? | hex }} first\nsecond'), 'second');
+  assert.throws(() => r('{{ $style? }}'), /only a token path can be optional/);
+  assert.throws(() => r('{{ a.c }}'), /unknown token path a\.c/);
+});
+
+for (const name of TARGETS) {
+  test(`${name}: every token it uses is a schema role, and each resolves for a sheet that gives only the core roles`, () => {
+    const sheet = readSheet(coreOnly(roleList('0.1')), 'core-only');
+    const { used } = build(sheet, name);
+    const roles = roleList('0.1');
+    for (const u of used) {
+      assert.ok(u.role, `${name} reads ${u.path}, which is not a schema role`);
+      assert.ok(!u.path.startsWith('vendor.'), `${name} reads the vendor token ${u.path}`);
+      for (const [scheme, how] of Object.entries(u.from)) {
+        if (how.startsWith('absent')) {
+          assert.ok(COLOUR_GROUPS_WITHOUT_DEFAULTS.includes(roles[u.path].group), `${scheme}: ${u.path} is absent`);
+        } else if (roles[u.path].core) assert.equal(how, 'sheet', `${scheme}: ${u.path}`);
+        else assert.ok(how === 'default' || how.startsWith('fallback '), `${scheme}: ${u.path} came from ${how}`);
+      }
+    }
+  });
+}
+
+test('white-blue: both targets build in both schemes from the sheet, its fallbacks and the defaults', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const qt = build(sheet, 'qt');
+  const steam = build(sheet, 'steam');
+
+  // The sheet: its accent and its 35px rows.
+  for (const scheme of ['White Blue', 'White Blue-Dark']) {
+    assert.match(qt.file(`${scheme}.qss`), /#00acff/);
+    assert.match(qt.file(`${scheme}.qss`), /35px rows/);
+  }
+  assert.match(steam.file('libraryroot.custom.css'), /--white-blue-accent: #00acff;/);
+  assert.match(steam.file('libraryroot.custom.css'), /height: 35px !important;/);
+
+  // The fallbacks: the selected row and the visited link.
+  for (const t of [qt, steam]) assert.equal(sources(t.used)['accent.visited'], 'fallback accent.default');
+  assert.equal(sources(qt.used)['surface.selected'], 'fallback surface.navigation-hover');
+  // White-blue's surface.navigation-hover is #00acff in both schemes.
+  assert.match(qt.file('White Blue.qss'), /selection-background-color: #00acff;/);
+
+  // The shared defaults: the title bar and the small radius, which white-blue does not give.
+  assert.equal(sources(qt.used)['metrics.title-bar.height'], 'default');
+  assert.match(qt.file('White Blue.qss'), /min-height: 34px;/);
+  assert.equal(sources(steam.used)['metrics.radius.small'], 'default');
+  assert.match(steam.file('libraryroot.custom.css'), /4px/);
+
+  // The colour groups with no default are left out, with their lines.
+  assert.doesNotMatch(steam.file('libraryroot.custom.css'), /syntax-|surface-shell/);
+});
+
+test('halon: the two roles with fallbacks come from its own sheet', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const used = sources(build(sheet, 'qt').used);
+  assert.equal(used['surface.selected'], 'sheet');
+  assert.equal(used['accent.visited'], 'sheet');
+  assert.ok(!Object.values(used).some((how) => how === 'default' || how.startsWith('fallback')), 'Halon gives every role the targets use');
+});

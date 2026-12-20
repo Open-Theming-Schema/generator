@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'no
 import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, render, TemplateError } from './template.mjs';
+import { roleList, typed } from './sheet.mjs';
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
 
@@ -67,9 +68,71 @@ export function loadTarget(dir) {
   return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, files };
 }
 
+// The shared defaults in templates/defaults.json, for one schema version: { path: { type, value } }.
+// Every entry must be an optional role of that version with no fallback, and not a colour.
+export const DEFAULTS = join(TEMPLATES, 'defaults.json');
+export function loadDefaults(version, file = DEFAULTS) {
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new TargetError(`${file}: ${e.message}`);
+  }
+  if (doc.schema !== version) return {};
+  const roles = roleList(version);
+  const out = {};
+  for (const [path, value] of Object.entries(doc.defaults ?? {})) {
+    const role = roles[path];
+    const fail = (msg) => {
+      throw new TargetError(`${file}: ${path}: ${msg}`);
+    };
+    if (!role) fail(`not a role of schema ${version}`);
+    if (role.core) fail('a core role; a sheet must give it');
+    if (role.fallback) fail(`has the fallback ${role.fallback}, so it needs no default`);
+    if (role.$type === 'color') fail('a colour role; colours get no default');
+    try {
+      out[path] = { type: role.$type, value: typed(path, role.$type, value) };
+    } catch (e) {
+      fail(e.message);
+    }
+  }
+  return out;
+}
+
+// What a target reads from a sheet: the sheet's own value, then the role's fallback chain, then the shared
+// default. Records where each value came from, for `otheme build --explain`.
+export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
+  const used = new Map();
+  const note = (path, scheme, how) => {
+    if (!used.has(path)) used.set(path, new Map());
+    used.get(path).set(scheme, how);
+  };
+  return {
+    name: sheet.name,
+    schemes: sheet.schemes,
+    defaultScheme: sheet.defaultScheme,
+    get(scheme, path) {
+      const found = sheet.lookup(scheme, path);
+      if (found) {
+        note(path, scheme, found.from === 'fallback' ? `fallback ${found.via}` : 'sheet');
+        return { type: found.type, value: found.value };
+      }
+      if (defaults[path]) {
+        note(path, scheme, 'default');
+        return defaults[path];
+      }
+      note(path, scheme, 'absent, its line left out');
+      return undefined;
+    },
+    // [{ path, role (whether it is a schema role), from: { scheme: how } }], sorted by path.
+    explain: () =>
+      [...used.keys()].sort().map((path) => ({ path, role: path in sheet.roles, from: Object.fromEntries(used.get(path)) })),
+  };
+}
+
 // Renders every file of a target for the given schemes. Returns [{ path, contents }], paths relative
-// to the output folder.
-export function buildTarget(target, sheet, schemes) {
+// to the output folder. `view` is a sheetView of the sheet; pass one to read what the build used.
+export function buildTarget(target, sheet, schemes, view = sheetView(sheet)) {
   for (const s of schemes) if (!sheet.schemes.includes(s)) throw new TargetError(`the sheet has no ${s} scheme`);
   const cache = new Map();
   const parsed = (t) => {
@@ -81,7 +144,7 @@ export function buildTarget(target, sheet, schemes) {
   for (const f of target.files) {
     const pathParts = parse(f.output, `${target.name}/target.json ${f.at}.output`);
     for (const scheme of f.per === 'scheme' ? schemes : [null]) {
-      const path = render(pathParts, sheet, scheme);
+      const path = render(pathParts, view, scheme);
       const norm = normalize(path);
       if (isAbsolute(path) || norm.startsWith('..') || norm === '.') {
         throw new TargetError(`${target.file}: ${f.at}: output ${path} is outside the output folder`);
@@ -91,7 +154,7 @@ export function buildTarget(target, sheet, schemes) {
       }
       if (seen.has(norm)) throw new TargetError(`${target.file}: ${f.at} and ${seen.get(norm)} both write ${path}`);
       seen.set(norm, f.at);
-      const contents = f.templates.map((t) => render(parsed(t), sheet, scheme)).join('');
+      const contents = f.templates.map((t) => render(parsed(t), view, scheme)).join('');
       out.push({ path: norm, contents });
     }
   }

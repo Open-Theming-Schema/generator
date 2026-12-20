@@ -8,6 +8,7 @@
 //   {{ accent.default | at 0.5 over surface.secondary | argb }}
 //   {{ $style }}  {{ $scheme }}                  the sheet's name; the scheme being written
 //   {{#scheme dark}} ... {{/scheme}}             kept only when writing that scheme
+//   {{ syntax.type? }}                           optional: when the sheet has no value, the line is left out
 //   {{! a comment }}                             writes nothing; a line holding only comments is dropped
 
 import { hexText, rgbaText, argbText, over, text } from './values.mjs';
@@ -170,8 +171,12 @@ function parseExpr(raw, where, inner) {
   const fail = (msg) => {
     throw new TemplateError(`${where}: ${msg}, in {{${inner}}}`);
   };
-  const [head, ...rest] = raw.split('|').map((s) => s.trim());
-  if (head === '') fail('the placeholder is empty');
+  const [first, ...rest] = raw.split('|').map((s) => s.trim());
+  if (first === '') fail('the placeholder is empty');
+  // A path ending in ? is optional: when the sheet has no value for it, the line is left out.
+  const optional = first.endsWith('?');
+  const head = optional ? first.slice(0, -1) : first;
+  if (optional && !PATH.test(head)) fail(`only a token path can be optional, not ${first}`);
   if (!(head === '$style' || head === '$scheme' || PATH.test(head))) fail(`${head} is not a token path or a variable`);
   const filters = rest.map((f) => {
     const [name, ...args] = f.split(/\s+/).filter(Boolean);
@@ -186,15 +191,18 @@ function parseExpr(raw, where, inner) {
   });
   const ld = filters.findIndex((f) => f.name === 'light-dark');
   if (ld !== -1 && ld !== filters.length - 1) fail('light-dark must be the last filter');
-  return { head, filters };
+  return { head, optional, filters };
 }
+
+// Thrown when an optional path has no value: render leaves out the line that holds it.
+class Absent extends Error {}
 
 // One placeholder's value in one scheme. `ctx` = { sheet, scheme (null when the file is not written per
 // scheme), where, inner }.
 function evaluate(expr, ctx, scheme) {
   const last = expr.filters.at(-1);
   if (last?.name === 'light-dark') {
-    const chain = { head: expr.head, filters: expr.filters.slice(0, -1) };
+    const chain = { ...expr, filters: expr.filters.slice(0, -1) };
     for (const s of ['light', 'dark']) {
       if (!ctx.sheet.schemes.includes(s)) throw new Error(`light-dark needs a ${s} scheme, and the sheet has none`);
     }
@@ -212,6 +220,9 @@ function evaluate(expr, ctx, scheme) {
   else if (expr.head === '$scheme') {
     if (!ctx.scheme) throw new Error('$scheme is not set: this file is not written per scheme');
     v = { type: 'text', value: ctx.scheme };
+  } else if (expr.optional) {
+    v = ctx.sheet.get(scheme, expr.head);
+    if (!v) throw new Absent();
   } else v = lookup(expr.head);
   for (const f of expr.filters) v = FILTERS[f.name].apply(v, f.args, { lookup });
   return v;
@@ -223,20 +234,32 @@ export function render(parts, sheet, scheme) {
   const reading = scheme ?? sheet.defaultScheme;
   let out = '';
   let keep = true;
+  // True from an absent optional placeholder to the end of its line: the line is left out.
+  let dropping = false;
   for (const p of parts) {
     try {
       if (p.kind === 'text') {
-        if (keep) out += p.text;
+        if (!keep) continue;
+        if (!dropping) out += p.text;
+        else if (p.text.includes('\n')) {
+          out += p.text.slice(p.text.indexOf('\n') + 1);
+          dropping = false;
+        }
       } else if (p.kind === 'open') {
         if (!scheme) throw new Error('a scheme block needs a file written per scheme');
         if (!sheet.schemes.includes(p.scheme)) throw new Error(`the sheet has no ${p.scheme} scheme`);
         keep = p.scheme === scheme;
       } else if (p.kind === 'close') {
         keep = true;
-      } else if (keep) {
+      } else if (keep && !dropping) {
         out += text(evaluate(p.expr, { sheet, scheme }, reading));
       }
     } catch (e) {
+      if (e instanceof Absent) {
+        out = out.slice(0, out.lastIndexOf('\n') + 1);
+        dropping = true;
+        continue;
+      }
       if (e instanceof TemplateError) throw e;
       throw new TemplateError(`${p.where}: ${e.message}, in {{${p.inner}}}`);
     }

@@ -2,21 +2,23 @@
 // SPDX-FileCopyrightText: Open Theming Schema contributors
 // SPDX-License-Identifier: MPL-2.0
 
-// otheme build --sheet <file.otheme.json> --target <name or folder> --scheme <light|dark|all> --out <dir> [--check]
+// otheme build --sheet <file.otheme.json> --target <name or folder> --scheme <light|dark|all> --out <dir> [--check] [--explain]
 
 import { parseArgs } from 'node:util';
 import { loadSheet, SheetError } from '../src/sheet.mjs';
-import { findTarget, loadTarget, buildTarget, writeFiles, checkFiles, TargetError, TemplateError } from '../src/target.mjs';
+import { findTarget, loadTarget, buildTarget, sheetView, writeFiles, checkFiles, TargetError, TemplateError } from '../src/target.mjs';
 
 const USAGE = `Usage:
   otheme build --sheet <file.otheme.json> --target <name or folder> --out <dir>
-               [--scheme light|dark|all] [--check]
+               [--scheme light|dark|all] [--check] [--explain]
 
   --sheet   the token sheet to read
   --target  a target name under templates/ (such as qt or steam), or the path to a target folder
   --scheme  the scheme to write; all (the default) writes every scheme the sheet has
   --out     the folder to write into
-  --check   write nothing; fail if a file in --out differs from what would be written`;
+  --check   write nothing; fail if a file in --out differs from what would be written
+  --explain also list each token the target used, and where its value came from: the sheet,
+            a fallback role, the generator's shared default, or absent (its line left out)`;
 
 export function main(argv) {
   let args;
@@ -30,6 +32,7 @@ export function main(argv) {
         scheme: { type: 'string', default: 'all' },
         out: { type: 'string' },
         check: { type: 'boolean', default: false },
+        explain: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
       },
     });
@@ -49,7 +52,9 @@ export function main(argv) {
     const sheet = loadSheet(values.sheet);
     const target = loadTarget(findTarget(values.target));
     const schemes = values.scheme === 'all' ? sheet.schemes : [values.scheme];
-    const files = buildTarget(target, sheet, schemes);
+    const view = sheetView(sheet);
+    const files = buildTarget(target, sheet, schemes, view);
+    if (values.explain) console.log(explainText(target.name, view.explain()));
     if (values.check) {
       const stale = checkFiles(values.out, files);
       for (const s of stale) console.error(`${s.path}: ${s.why}`);
@@ -64,6 +69,18 @@ export function main(argv) {
     if (e instanceof SheetError || e instanceof TargetError || e instanceof TemplateError) return fail(e.message);
     throw e;
   }
+}
+
+// One line per token: its path and where its value came from, per scheme when the schemes differ.
+// PROVISIONAL: the option's name and this format.
+export function explainText(name, used) {
+  const width = Math.max(...used.map((u) => u.path.length));
+  const lines = used.map(({ path, role, from }) => {
+    const hows = [...new Set(Object.values(from))];
+    const how = hows.length === 1 ? hows[0] : Object.entries(from).map(([s, h]) => `${s}: ${h}`).join('; ');
+    return `  ${path.padEnd(width)}  ${how}${role ? '' : ' (not a schema role)'}`;
+  });
+  return [`${name}: the tokens it used, and where each value came from`, ...lines].join('\n');
 }
 
 function fail(message) {

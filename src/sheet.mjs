@@ -5,16 +5,40 @@
 // combines its sources in resolutionOrder for one scheme, merges them token by token, gives each token
 // the $type of its nearest group, resolves every {group.token} alias, and checks each value against its
 // type. Every token is exposed by its dotted path: schema roles, the vendor group and a style's own tokens.
+// lookup() also follows an optional role's fallback chain, from the schema's role list in roles/.
 
 import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const SCHEMA_VERSIONS = ['0.1'];
 const MARKER = 'org.open-theming-schema';
+const ROLES = join(dirname(fileURLToPath(import.meta.url)), '..', 'roles');
 
 const isObject = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const isToken = (x) => isObject(x) && '$value' in x;
 
 export class SheetError extends Error {}
+
+// The schema's role list for one version, copied into roles/<version>.json: { path: role }.
+const roleLists = new Map();
+export function roleList(version) {
+  if (!roleLists.has(version)) {
+    let doc;
+    try {
+      doc = JSON.parse(readFileSync(join(ROLES, `${version}.json`), 'utf8'));
+    } catch (e) {
+      throw new SheetError(
+        `the generator reads schema ${version} but has no role list for it at roles/${version}.json (${e.code ?? e.message})`,
+      );
+    }
+    if (doc.schema !== version || !Array.isArray(doc.roles)) {
+      throw new SheetError(`roles/${version}.json is not the role list of schema ${version}`);
+    }
+    roleLists.set(version, Object.fromEntries(doc.roles.map((r) => [r.path, r])));
+  }
+  return roleLists.get(version);
+}
 
 // Merges b over a. Groups merge; a token, or anything else, is replaced whole.
 function merge(a, b) {
@@ -46,7 +70,7 @@ const unitValue = (value, unit) =>
   isObject(value) && typeof value.value === 'number' && value.unit === unit;
 
 // Checks a resolved value against its type and returns the value the engine works with.
-function typed(path, type, value) {
+export function typed(path, type, value) {
   const fail = (what) => {
     throw new SheetError(`${path}: ${what}`);
   };
@@ -122,6 +146,7 @@ export function readSheet(doc, label = 'the sheet') {
       `${label}: written to schema ${JSON.stringify(version)}; this generator reads schema ${SCHEMA_VERSIONS.join(', ')}`,
     );
   }
+  const roles = roleList(version);
   if (typeof doc.name !== 'string' || doc.name === '') throw new SheetError(`${label}: the sheet has no name`);
   const scheme = doc.modifiers?.scheme;
   if (!isObject(scheme?.contexts)) throw new SheetError(`${label}: the sheet has no modifiers.scheme.contexts`);
@@ -166,14 +191,34 @@ export function readSheet(doc, label = 'the sheet') {
     return cache.get(name);
   };
 
+  // One token in one scheme as the spec's reader sees it: the sheet's own value, or, for an optional role
+  // the sheet leaves out, the value of its fallback chain (spec section 3.3). Returns { type, value, from }
+  // with from 'sheet' or 'fallback', and for a fallback `via`, the role the value was taken from; or
+  // undefined.
+  const lookup = (name, path) => {
+    const all = tokens(name);
+    if (all[path]) return { ...all[path], from: 'sheet' };
+    for (let role = roles[path], seen = [path]; role?.fallback; role = roles[role.fallback]) {
+      if (seen.includes(role.fallback)) throw new SheetError(`roles/${version}.json: fallback cycle at ${role.fallback}`);
+      seen.push(role.fallback);
+      const tok = all[role.fallback];
+      if (tok) return { ...tok, from: 'fallback', via: role.fallback };
+    }
+    return undefined;
+  };
+
   return {
     name: doc.name,
+    version,
     schemes,
     defaultScheme,
+    // { path: role } of the schema version the sheet is written to.
+    roles,
     // { path: { type, value } } for one scheme, every alias resolved.
     tokens,
-    // One token in one scheme, or undefined.
+    // One token the sheet itself gives, in one scheme, or undefined.
     get: (scheme, path) => tokens(scheme)[path],
+    lookup,
   };
 }
 

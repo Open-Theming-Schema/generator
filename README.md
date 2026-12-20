@@ -37,6 +37,7 @@ Or, after `npm link`, `otheme build ...`. The options:
 | `--scheme <light, dark or all>` | The scheme to write. `all`, the default, writes every scheme the sheet has. |
 | `--out <dir>` | The folder to write into. |
 | `--check` | Write nothing. Fail if a file in `--out` differs from what would be written, or is missing. |
+| `--explain` | Also list each token the target used and where its value came from: the sheet, a fallback (naming the role it came from), the shared default, or absent. PROVISIONAL: the name and the format. |
 
 The generator renders every file in memory before it writes any. An error, such as an unknown token path,
 writes nothing.
@@ -52,6 +53,32 @@ each value against its type.
 
 Every token is then available by its dotted path: the schema's roles (`surface.default`), the reserved vendor
 group (`vendor.<program>.<token>`), and a style's own extra tokens.
+
+### Roles a sheet leaves out
+
+A sheet must give every core role. It may leave out an optional role. The generator carries the schema's role
+list for each version it reads, in [`roles/`](roles/), so it knows which roles are optional and which role each
+one falls back to. When a template asks for a role, the value comes from the first of these that has one:
+
+1. The sheet's own value.
+2. The role's fallback chain, as the schema's spec says (section 3.3): `surface.selected` falls back to
+   `surface.navigation-hover`, `accent.visited` to `accent.default`, and so on until the sheet has a value.
+   A chain always ends at a core role.
+3. The generator's shared default, in [`templates/defaults.json`](templates/defaults.json).
+
+If none has a value, the build fails with the usual `unknown token path` error.
+
+The shared defaults are for optional roles with no fallback, such as the metrics and the font sizes. The
+generator owns the shape of its targets, so it holds one set of defaults, used by every target, and two targets
+cannot disagree about the default row height. The file has a default for each such role that a template uses,
+and no other. Its values are those of the Halon example in the schema repository. A default may only be given
+for an optional role with no fallback, and never for a colour.
+
+The colour groups with no fallback (`shell`, `syntax`, `chart`, `terminal`) get no default: the generator does
+not invent colours. A template that can do without one marks the path optional, `{{ syntax.type? }}`, and the
+line that holds it is left out when the sheet has no value (see Placeholders).
+
+`--explain` shows, for each token a build used, which of these gave its value.
 
 ## How a target is laid out
 
@@ -99,6 +126,7 @@ Template files start with their licence in comment placeholders, which write not
 | `{{ $scheme }}` | The scheme being written: `light` or `dark`. An error in a `"build"` file. PROVISIONAL. |
 | `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
 | `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
+| `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path can be optional. PROVISIONAL. |
 
 The default text form of each type:
 
@@ -153,8 +181,9 @@ its client, those hashes move and the templates need updating.
 npm test
 ```
 
-runs `node --test`. The tests cover the reader, each filter, the error cases, the command, and the
-byte-for-byte comparison with Halon's build.
+runs `node --test`. The tests cover the reader, each filter, the error cases, the command, fallbacks and
+defaults, the byte-for-byte comparison with Halon's build, a build of each target from a sheet that gives only
+the core roles, and a build of each target from the schema's white-blue example.
 
 ## How this is built
 
@@ -165,5 +194,6 @@ by tests. Commits say so in an `Assisted-by:` trailer.
 
 The generator is under the [Mozilla Public License 2.0](LICENSE). The templates in [`templates/`](templates/),
 whose text ends up inside the themes the generator writes, are under the [MIT licence](templates/LICENSE), so a
-generated theme carries no conditions from this project. The files in `tests/fixtures/` are test data under
+generated theme carries no conditions from this project. The role lists in [`roles/`](roles/) are copies
+from the schema repository, under its MIT licence. The files in `tests/fixtures/` are test data under
 their own licences; each folder's README names it.
