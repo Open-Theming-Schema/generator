@@ -1,7 +1,7 @@
 # Halon fixtures
 
 The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms`, `firefox`, `vscode` and `tilix` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+`lmms`, `firefox`, `vscode`, `tilix` and `base16` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -33,6 +33,8 @@ comment, and are named `themes/light-color-theme.json` and `themes/dark-color-th
 in its name, its description, the publisher it leaves out and those two paths. The `tilix` template, before its comments were
 made neutral, wrote Halon's `tilix/Halon.json` and `tilix/Halon-Dark.json` byte for byte at Halon commit
 `8e820cd319165613833046d5653dc5b6b55c4c68`. The snapshot differs from Halon's only in each file's `comment`.
+Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
+generator's own output for this sheet, built from the sheet at the commit named above.
 The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh

@@ -11,7 +11,7 @@ import { findTarget, loadTarget, buildTarget } from '../src/target.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
 
-export const targets = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix'];
+export const targets = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16'];
 
 export const cases = [
   { name: 'halon', sheet: join(fixtures, 'halon', 'halon.otheme.json'), expected: join(fixtures, 'halon', 'expected') },

@@ -1,0 +1,9 @@
+{
+  "name": "base16",
+  "description": "A base16 colour scheme, in the tinted-theming scheme format: per scheme, one YAML file, for Stylix and the other tools that build themes from a base16 scheme.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "scheme.yaml", "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.yaml" }
+  ]
+}
