@@ -65,7 +65,7 @@
     --theme-text-on-fill: #ffffff;
     --theme-border-default: #ededed;
     --theme-border-hover: #ededed;
-    --theme-border-control: #ededed;
+    --theme-border-control: #8792a3;
     --theme-border-focus: #00acff;
     --theme-accent-default: #00acff;
     --theme-accent-focus-ring: #00acff;
@@ -96,7 +96,7 @@
         --theme-text-on-fill: #ffffff;
         --theme-border-default: #ededed;
         --theme-border-hover: #ededed;
-        --theme-border-control: #ededed;
+        --theme-border-control: #8792a3;
         --theme-border-focus: #00acff;
         --theme-accent-default: #00acff;
         --theme-accent-focus-ring: #00acff;

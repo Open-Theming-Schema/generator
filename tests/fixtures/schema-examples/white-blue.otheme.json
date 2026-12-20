@@ -37,7 +37,7 @@
             "$type": "color",
             "default": { "$value": { "colorSpace": "srgb", "components": [0.9294, 0.9294, 0.9294], "hex": "#ededed" } },
             "hover": { "$value": "{border.default}" },
-            "control": { "$value": "{border.default}" },
+            "control": { "$value": { "colorSpace": "srgb", "components": [0.5294, 0.5725, 0.6392], "hex": "#8792a3" } },
             "focus": { "$value": "{accent.default}" }
           },
           "accent": {

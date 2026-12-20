@@ -719,7 +719,7 @@ QSlider::sub-page:horizontal:disabled {
 
 QSlider::handle:horizontal:disabled {
     background-color: #ffffff;
-    border-color: #f6f6f6;
+    border-color: #c3c9d1;
 }
 
 QProgressBar::chunk:disabled {
@@ -728,7 +728,7 @@ QProgressBar::chunk:disabled {
 
 QSlider::handle:horizontal {
     background-color: #ffffff;
-    border: 1px solid #ededed;
+    border: 1px solid #8792a3;
     border-radius: 8px;
     height: 16px;
     margin: -6px 0px;
