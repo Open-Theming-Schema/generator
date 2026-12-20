@@ -1,0 +1,120 @@
+// SPDX-FileCopyrightText: Open Theming Schema contributors
+// SPDX-License-Identifier: MPL-2.0
+
+// Targets: a folder with a manifest, target.json, and the templates it names. See the README for the
+// manifest's fields. Building a target renders every file in memory first, so an error writes nothing.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse, render, TemplateError } from './template.mjs';
+
+export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
+
+export class TargetError extends Error {}
+
+const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'files'];
+const FILE_FIELDS = ['template', 'output', 'per'];
+
+// Finds a target by name (a folder under templates/) or by path to its folder.
+export function findTarget(nameOrPath) {
+  const byName = /^[a-z0-9][a-z0-9-]*$/.test(nameOrPath) ? join(TEMPLATES, nameOrPath) : null;
+  const dir = byName && existsSync(join(byName, 'target.json')) ? byName : resolve(nameOrPath);
+  if (!existsSync(join(dir, 'target.json'))) {
+    throw new TargetError(`no target ${nameOrPath}: no target.json under ${byName ?? dir}`);
+  }
+  return dir;
+}
+
+export function loadTarget(dir) {
+  const file = join(dir, 'target.json');
+  let m;
+  try {
+    m = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new TargetError(`${file}: ${e.message}`);
+  }
+  const fail = (msg) => {
+    throw new TargetError(`${file}: ${msg}`);
+  };
+  for (const k of Object.keys(m)) if (!FIELDS.includes(k)) fail(`unknown field ${k}`);
+  for (const k of ['name', 'description', 'outputLicense']) {
+    if (typeof m[k] !== 'string' || m[k] === '') fail(`${k} must be a non-empty string`);
+  }
+  const needs = m.needs ?? [];
+  if (!Array.isArray(needs)) fail('needs must be a list');
+  // PROVISIONAL: no target reads external inputs yet, so a target that needs one is refused.
+  if (needs.length) fail(`this target needs ${needs.join(', ')}, and this version of the generator supplies no external inputs`);
+  if (!Array.isArray(m.files) || m.files.length === 0) fail('files must be a non-empty list');
+  const files = m.files.map((f, i) => {
+    const at = `files[${i}]`;
+    if (f === null || typeof f !== 'object') fail(`${at} must be an object`);
+    for (const k of Object.keys(f)) if (!FILE_FIELDS.includes(k)) fail(`${at}: unknown field ${k}`);
+    const templates = typeof f.template === 'string' ? [f.template] : f.template;
+    if (!Array.isArray(templates) || templates.length === 0 || templates.some((t) => typeof t !== 'string' || t === '')) {
+      fail(`${at}: template must be a path or a list of paths`);
+    }
+    for (const t of templates) {
+      const full = normalize(join(dir, t));
+      if (isAbsolute(t) || !full.startsWith(normalize(dir) + sep)) fail(`${at}: template ${t} is outside the target folder`);
+      if (!existsSync(full)) fail(`${at}: template ${t} does not exist`);
+    }
+    if (typeof f.output !== 'string' || f.output === '') fail(`${at}: output must be a path`);
+    const per = f.per ?? 'scheme';
+    if (per !== 'scheme' && per !== 'build') fail(`${at}: per must be "scheme" or "build"`);
+    return { templates, output: f.output, per, at };
+  });
+  return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, files };
+}
+
+// Renders every file of a target for the given schemes. Returns [{ path, contents }], paths relative
+// to the output folder.
+export function buildTarget(target, sheet, schemes) {
+  for (const s of schemes) if (!sheet.schemes.includes(s)) throw new TargetError(`the sheet has no ${s} scheme`);
+  const cache = new Map();
+  const parsed = (t) => {
+    if (!cache.has(t)) cache.set(t, parse(readFileSync(join(target.dir, t), 'utf8'), `${target.name}/${t}`));
+    return cache.get(t);
+  };
+  const out = [];
+  const seen = new Map();
+  for (const f of target.files) {
+    const pathParts = parse(f.output, `${target.name}/target.json ${f.at}.output`);
+    for (const scheme of f.per === 'scheme' ? schemes : [null]) {
+      const path = render(pathParts, sheet, scheme);
+      const norm = normalize(path);
+      if (isAbsolute(path) || norm.startsWith('..') || norm === '.') {
+        throw new TargetError(`${target.file}: ${f.at}: output ${path} is outside the output folder`);
+      }
+      if (seen.get(norm) === f.at) {
+        throw new TargetError(`${target.file}: ${f.at} writes ${path} for more than one scheme; put {{ $scheme }} in its output, or set per to "build"`);
+      }
+      if (seen.has(norm)) throw new TargetError(`${target.file}: ${f.at} and ${seen.get(norm)} both write ${path}`);
+      seen.set(norm, f.at);
+      const contents = f.templates.map((t) => render(parsed(t), sheet, scheme)).join('');
+      out.push({ path: norm, contents });
+    }
+  }
+  return out;
+}
+
+export function writeFiles(outDir, files) {
+  for (const { path, contents } of files) {
+    const full = join(outDir, path);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, contents);
+  }
+}
+
+// The files in outDir that differ from what would be written: [{ path, why }].
+export function checkFiles(outDir, files) {
+  const stale = [];
+  for (const { path, contents } of files) {
+    const full = join(outDir, path);
+    if (!existsSync(full) || !statSync(full).isFile()) stale.push({ path, why: 'missing' });
+    else if (readFileSync(full, 'utf8') !== contents) stale.push({ path, why: 'differs' });
+  }
+  return stale;
+}
+
+export { TemplateError };

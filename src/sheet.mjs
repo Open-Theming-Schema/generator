@@ -1,0 +1,188 @@
+// SPDX-FileCopyrightText: Open Theming Schema contributors
+// SPDX-License-Identifier: MPL-2.0
+
+// The sheet reader. A sheet is one self-contained resolver document (spec 0.1, section 2). The reader
+// combines its sources in resolutionOrder for one scheme, merges them token by token, gives each token
+// the $type of its nearest group, resolves every {group.token} alias, and checks each value against its
+// type. Every token is exposed by its dotted path: schema roles, the vendor group and a style's own tokens.
+
+import { readFileSync } from 'node:fs';
+
+export const SCHEMA_VERSIONS = ['0.1'];
+const MARKER = 'org.open-theming-schema';
+
+const isObject = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const isToken = (x) => isObject(x) && '$value' in x;
+
+export class SheetError extends Error {}
+
+// Merges b over a. Groups merge; a token, or anything else, is replaced whole.
+function merge(a, b) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (isObject(v) && isObject(out[k]) && !isToken(v) && !isToken(out[k])) out[k] = merge(out[k], v);
+    else out[k] = v;
+  }
+  return out;
+}
+
+// Flattens a merged tree to { 'a.b.c': { type, value } }, with $type inherited from the nearest group.
+function flatten(tree, type, prefix, out) {
+  for (const [k, v] of Object.entries(tree)) {
+    if (k.startsWith('$') || !isObject(v)) continue;
+    const path = prefix ? `${prefix}.${k}` : k;
+    if (isToken(v)) out[path] = { type: v.$type ?? type, value: v.$value };
+    else flatten(v, v.$type ?? type, path, out);
+  }
+  return out;
+}
+
+const aliasOf = (value) => {
+  const m = typeof value === 'string' && /^\{([^{}]+)\}$/.exec(value);
+  return m ? m[1] : null;
+};
+
+const unitValue = (value, unit) =>
+  isObject(value) && typeof value.value === 'number' && value.unit === unit;
+
+// Checks a resolved value against its type and returns the value the engine works with.
+function typed(path, type, value) {
+  const fail = (what) => {
+    throw new SheetError(`${path}: ${what}`);
+  };
+  switch (type) {
+    case 'color': {
+      if (!isObject(value) || value.colorSpace !== 'srgb') fail('not an srgb colour');
+      const c = value.components;
+      if (!Array.isArray(c) || c.length !== 3 || c.some((n) => typeof n !== 'number' || n < 0 || n > 1)) {
+        fail('colour components must be three numbers from 0 to 1');
+      }
+      const alpha = value.alpha ?? 1;
+      if (typeof alpha !== 'number' || alpha < 0 || alpha > 1) fail('colour alpha must be a number from 0 to 1');
+      return { r: c[0], g: c[1], b: c[2], alpha };
+    }
+    case 'dimension':
+      if (!unitValue(value, 'px')) fail('a dimension is { "value": n, "unit": "px" }');
+      return { value: value.value, unit: 'px' };
+    case 'duration':
+      if (!unitValue(value, 'ms')) fail('a duration is { "value": n, "unit": "ms" }');
+      return { value: value.value, unit: 'ms' };
+    case 'number':
+      if (typeof value !== 'number') fail('a number is a plain JSON number');
+      return value;
+    case 'fontFamily': {
+      const list = typeof value === 'string' ? [value] : value;
+      if (!Array.isArray(list) || list.length === 0 || list.some((n) => typeof n !== 'string')) {
+        fail('a font family is a font name or an array of font names');
+      }
+      return list;
+    }
+    case undefined:
+      return fail('has no $type, on the token or on a group above it');
+    default:
+      return fail(`type ${type} is not one this reader knows`);
+  }
+}
+
+// Resolves aliases in a flat map. Throws on a missing target, a type mismatch or a cycle.
+function resolveAll(flat) {
+  const done = {};
+  const walk = (path, trail) => {
+    if (path in done) return done[path];
+    if (trail.includes(path)) throw new SheetError(`alias cycle: ${[...trail, path].join(' -> ')}`);
+    const tok = flat[path];
+    if (!tok) throw new SheetError(`${trail.at(-1)}: alias target ${path} does not exist`);
+    const target = aliasOf(tok.value);
+    let res;
+    if (target) {
+      const to = walk(target, [...trail, path]);
+      if (to.type !== tok.type) throw new SheetError(`${path} (${tok.type}) aliases ${target} (${to.type})`);
+      res = { type: tok.type, value: to.value };
+    } else {
+      res = { type: tok.type, value: typed(path, tok.type, tok.value) };
+    }
+    done[path] = res;
+    return res;
+  };
+  for (const p of Object.keys(flat)) walk(p, []);
+  return done;
+}
+
+// Reads a sheet from a parsed object. `label` names it in errors, usually the file name.
+export function readSheet(doc, label = 'the sheet') {
+  if (!isObject(doc)) throw new SheetError(`${label}: not a JSON object`);
+  const version = doc.sets?.base?.$extensions?.[MARKER]?.schema;
+  if (version === undefined) {
+    throw new SheetError(
+      `${label}: no schema version marker at sets.base.$extensions["${MARKER}"].schema; it is not a sheet this generator reads`,
+    );
+  }
+  if (!SCHEMA_VERSIONS.includes(version)) {
+    throw new SheetError(
+      `${label}: written to schema ${JSON.stringify(version)}; this generator reads schema ${SCHEMA_VERSIONS.join(', ')}`,
+    );
+  }
+  if (typeof doc.name !== 'string' || doc.name === '') throw new SheetError(`${label}: the sheet has no name`);
+  const scheme = doc.modifiers?.scheme;
+  if (!isObject(scheme?.contexts)) throw new SheetError(`${label}: the sheet has no modifiers.scheme.contexts`);
+  if (!Array.isArray(doc.resolutionOrder)) throw new SheetError(`${label}: the sheet has no resolutionOrder`);
+
+  const schemes = Object.keys(scheme.contexts);
+  const defaultScheme = scheme.default ?? 'light';
+  if (!schemes.includes(defaultScheme)) throw new SheetError(`${label}: the default scheme ${defaultScheme} has no context`);
+
+  const sourcesFor = (name) => {
+    const list = [];
+    for (const item of doc.resolutionOrder) {
+      const m = /^#\/(sets|modifiers)\/([^/]+)$/.exec(item?.$ref ?? '');
+      if (!m) throw new SheetError(`${label}: unsupported resolutionOrder item ${JSON.stringify(item)}`);
+      if (m[1] === 'sets') {
+        const set = doc.sets?.[m[2]];
+        if (!Array.isArray(set?.sources)) throw new SheetError(`${label}: set ${m[2]} has no sources`);
+        list.push(...set.sources);
+      } else {
+        const mod = doc.modifiers?.[m[2]];
+        const ctx = m[2] === 'scheme' ? name : mod?.default;
+        if (!Array.isArray(mod?.contexts?.[ctx])) throw new SheetError(`${label}: no context ${ctx} in modifier ${m[2]}`);
+        list.push(...mod.contexts[ctx]);
+      }
+    }
+    return list;
+  };
+
+  const cache = new Map();
+  const tokens = (name) => {
+    if (!schemes.includes(name)) throw new SheetError(`${label}: the sheet has no ${name} scheme`);
+    if (!cache.has(name)) {
+      let tree = {};
+      for (const src of sourcesFor(name)) tree = merge(tree, src);
+      try {
+        cache.set(name, resolveAll(flatten(tree, undefined, '', {})));
+      } catch (e) {
+        if (e instanceof SheetError) throw new SheetError(`${label} (${name}): ${e.message}`);
+        throw e;
+      }
+    }
+    return cache.get(name);
+  };
+
+  return {
+    name: doc.name,
+    schemes,
+    defaultScheme,
+    // { path: { type, value } } for one scheme, every alias resolved.
+    tokens,
+    // One token in one scheme, or undefined.
+    get: (scheme, path) => tokens(scheme)[path],
+  };
+}
+
+export function loadSheet(file) {
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new SheetError(`${file}: ${e.code === 'ENOENT' ? 'no such file' : e.message}`);
+  }
+  return readSheet(doc, file);
+}

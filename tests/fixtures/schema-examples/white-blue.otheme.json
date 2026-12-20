@@ -1,0 +1,95 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "name": "White Blue",
+  "description": "The colours of the Joplin 'White Theme' as a token sheet: white surfaces and one blue accent. A work in progress: see the README.",
+  "sets": {
+    "base": {
+      "$extensions": {
+        "org.open-theming-schema": {
+          "schema": "0.1"
+        }
+      },
+      "sources": [
+        {
+          "surface": {
+            "$type": "color",
+            "default": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } },
+            "root": { "$value": "{surface.default}" },
+            "secondary": { "$value": "{surface.default}" },
+            "navigation": { "$value": "{surface.default}" },
+            "navigation-hover": { "$value": "{accent.default}" },
+            "overlay": { "$value": "{text.body}" }
+          },
+          "text": {
+            "$type": "color",
+            "body": { "$value": { "colorSpace": "srgb", "components": [0.1333, 0.1333, 0.1333], "hex": "#222222" } },
+            "heading": { "$value": "{accent.default}" },
+            "secondary": { "$value": "{text.body}" },
+            "tertiary": { "$value": "{text.body}" },
+            "on-navigation": { "$value": "{text.body}" },
+            "on-fill": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } },
+            "on-light": { "$value": "{text.body}" }
+          },
+          "border": {
+            "$type": "color",
+            "default": { "$value": { "colorSpace": "srgb", "components": [0.9294, 0.9294, 0.9294], "hex": "#ededed" } },
+            "hover": { "$value": "{border.default}" },
+            "control": { "$value": "{border.default}" },
+            "focus": { "$value": "{accent.default}" }
+          },
+          "accent": {
+            "$type": "color",
+            "default": { "$value": { "colorSpace": "srgb", "components": [0, 0.6745, 1], "hex": "#00acff" } },
+            "focus-ring": { "$value": "{accent.default}" }
+          },
+          "status": {
+            "$type": "color",
+            "success": { "$value": "{accent.default}" },
+            "warning": { "$value": "{accent.default}" },
+            "warning-text": { "$value": "{accent.default}" },
+            "danger": { "$value": "{accent.default}" },
+            "info": { "$value": "{accent.default}" }
+          },
+          "shadow": {
+            "$type": "color",
+            "base": { "$value": "{text.body}" },
+            "card": { "$value": "{shadow.base}" },
+            "item": { "$value": "{shadow.base}" },
+            "tab": { "$value": "{shadow.base}" },
+            "floating": { "$value": "{shadow.base}" },
+            "modal": { "$value": "{shadow.base}" }
+          },
+          "metrics": {
+            "$type": "dimension",
+            "row": {
+              "height": { "$value": { "value": 35, "unit": "px" } }
+            }
+          },
+          "font": {
+            "$type": "fontFamily",
+            "interface": { "$value": ["Noto Sans","sans-serif"] }
+          }
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "scheme": {
+      "description": "The colour scheme: light or dark.",
+      "contexts": {
+        "light": [],
+        "dark": []
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/scheme"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+// SPDX-FileCopyrightText: Open Theming Schema contributors
+// SPDX-License-Identifier: MPL-2.0
+
+// Templates: text in a target's own language with placeholders. A template cannot run code. It can only
+// insert a token, pass it through a fixed set of filters, and keep or drop a block by scheme.
+//
+//   {{ surface.default }}                        a token, in its default text form
+//   {{ accent.default | at 0.5 over surface.secondary | argb }}
+//   {{ $style }}  {{ $scheme }}                  the sheet's name; the scheme being written
+//   {{#scheme dark}} ... {{/scheme}}             kept only when writing that scheme
+//   {{! a comment }}                             writes nothing; a line holding only comments is dropped
+
+import { hexText, rgbaText, argbText, over, text } from './values.mjs';
+
+export class TemplateError extends Error {}
+
+const PATH = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
+const OPACITY = /^(?:0|1|0?\.\d+|1\.0+)$/;
+
+// Splits a template into text and placeholder parts, each placeholder with its line.
+export function parse(source, label) {
+  const parts = [];
+  let i = 0;
+  let line = 1;
+  const lineAt = (from, to) => {
+    for (let k = from; k < to; k++) if (source[k] === '\n') line++;
+  };
+  while (i < source.length) {
+    const open = source.indexOf('{{', i);
+    if (open === -1) {
+      parts.push({ kind: 'text', text: source.slice(i) });
+      break;
+    }
+    const close = source.indexOf('}}', open + 2);
+    lineAt(i, open);
+    if (close === -1) throw new TemplateError(`${label}:${line}: a placeholder opens with {{ and never closes`);
+    const inner = source.slice(open + 2, close);
+    const at = line;
+    const start = i;
+    const end = close + 2;
+    if (inner.startsWith('!')) {
+      // A line that holds only comments is dropped, newline and all.
+      const lineStart = source.lastIndexOf('\n', open - 1) + 1;
+      let lineEnd = source.indexOf('\n', end);
+      if (lineEnd === -1) lineEnd = source.length;
+      const rest = source.slice(lineStart, lineEnd).replace(/\{\{![\s\S]*?\}\}/g, '');
+      if (rest.trim() === '' && !source.slice(lineStart, lineEnd).includes('\n')) {
+        if (lineStart > start) parts.push({ kind: 'text', text: source.slice(start, lineStart) });
+        lineAt(open, lineEnd);
+        i = lineEnd < source.length ? lineEnd + 1 : lineEnd;
+        if (lineEnd < source.length) line++;
+        continue;
+      }
+      parts.push({ kind: 'text', text: source.slice(start, open) });
+      lineAt(open, end);
+      i = end;
+      continue;
+    }
+    parts.push({ kind: 'text', text: source.slice(start, open) });
+    const raw = inner.trim();
+    const where = `${label}:${at}`;
+    const m = /^([#/])scheme(?:\s+(\S+))?$/.exec(raw);
+    if (m && m[1] === '#') {
+      if (!m[2]) throw new TemplateError(`${where}: {{#scheme}} needs a scheme name, in {{${inner}}}`);
+      parts.push({ kind: 'open', scheme: m[2], where, inner });
+    } else if (m && m[1] === '/') {
+      if (m[2]) throw new TemplateError(`${where}: {{/scheme}} takes no name, in {{${inner}}}`);
+      parts.push({ kind: 'close', where, inner });
+    } else if (/^[#/]/.test(raw)) {
+      throw new TemplateError(`${where}: unknown block in {{${inner}}}; the only block is {{#scheme <name>}}`);
+    } else {
+      parts.push({ kind: 'value', expr: parseExpr(raw, where, inner), where, inner });
+    }
+    lineAt(open, end);
+    i = end;
+  }
+  // Blocks pair up and do not nest.
+  let openBlock = null;
+  for (const p of parts) {
+    if (p.kind === 'open') {
+      if (openBlock) throw new TemplateError(`${p.where}: scheme blocks do not nest, in {{${p.inner}}}`);
+      openBlock = p;
+    } else if (p.kind === 'close') {
+      if (!openBlock) throw new TemplateError(`${p.where}: {{/scheme}} with no {{#scheme}} before it`);
+      openBlock = null;
+    }
+  }
+  if (openBlock) throw new TemplateError(`${openBlock.where}: {{#scheme ${openBlock.scheme}}} is never closed`);
+  return parts;
+}
+
+const opacity = (word, filter) => {
+  if (word === undefined || !OPACITY.test(word)) {
+    throw new Error(`filter ${filter} needs an opacity from 0 to 1, such as 0.5`);
+  }
+  return Number(word);
+};
+
+// The filters: name -> { parse(args) -> parsed, apply(value, parsed, ctx) -> value }.
+const FILTERS = {
+  hex: {
+    parse: (args) => none('hex', args),
+    apply: (v) => ({ type: 'text', value: hexText(colour(v, 'hex')) }),
+  },
+  rgba: {
+    parse: (args) => {
+      if (args.length > 1) throw new Error('filter rgba takes at most one opacity');
+      return args.length ? opacity(args[0], 'rgba') : 1;
+    },
+    apply: (v, o) => ({ type: 'text', value: rgbaText(colour(v, 'rgba'), o) }),
+  },
+  argb: {
+    parse: (args) => {
+      if (args.length > 1) throw new Error('filter argb takes at most one opacity');
+      return args.length ? opacity(args[0], 'argb') : 1;
+    },
+    apply: (v, o) => ({ type: 'text', value: argbText(colour(v, 'argb'), o) }),
+  },
+  value: {
+    parse: (args) => none('value', args),
+    apply: (v) => {
+      if (v.type === 'dimension' || v.type === 'duration') return { type: 'number', value: v.value.value };
+      if (v.type === 'number') return v;
+      throw new Error(`filter value takes a dimension, duration or number, not a ${v.type}`);
+    },
+  },
+  at: {
+    parse: (args) => {
+      if (args.length !== 3 || args[1] !== 'over' || !PATH.test(args[2])) {
+        throw new Error('filter at is written: at <opacity> over <token path>');
+      }
+      return { opacity: opacity(args[0], 'at'), path: args[2] };
+    },
+    apply: (v, a, ctx) => {
+      const under = ctx.lookup(a.path);
+      if (under.type !== 'color') throw new Error(`filter at: ${a.path} is a ${under.type}, not a colour`);
+      if (under.value.alpha < 1) throw new Error(`filter at: ${a.path} is translucent; the background must be opaque`);
+      return { type: 'color', value: over(colour(v, 'at'), a.opacity, under.value) };
+    },
+  },
+  slug: {
+    parse: (args) => none('slug', args),
+    apply: (v) => ({
+      type: 'text',
+      value: text(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+    }),
+  },
+  'light-dark': {
+    parse: (args) => none('light-dark', args),
+    // Applied by evaluate, which needs the whole chain before it.
+    apply: () => {
+      throw new Error('unreachable');
+    },
+  },
+};
+
+export const FILTER_NAMES = Object.keys(FILTERS);
+
+function none(name, args) {
+  if (args.length) throw new Error(`filter ${name} takes no arguments`);
+  return null;
+}
+
+function colour(v, filter) {
+  if (v.type !== 'color') throw new Error(`filter ${filter} takes a colour, not a ${v.type}`);
+  return v.value;
+}
+
+function parseExpr(raw, where, inner) {
+  const fail = (msg) => {
+    throw new TemplateError(`${where}: ${msg}, in {{${inner}}}`);
+  };
+  const [head, ...rest] = raw.split('|').map((s) => s.trim());
+  if (head === '') fail('the placeholder is empty');
+  if (!(head === '$style' || head === '$scheme' || PATH.test(head))) fail(`${head} is not a token path or a variable`);
+  const filters = rest.map((f) => {
+    const [name, ...args] = f.split(/\s+/).filter(Boolean);
+    if (!name) fail('a filter is empty');
+    const def = FILTERS[name];
+    if (!def) fail(`unknown filter ${name}`);
+    try {
+      return { name, args: def.parse(args) };
+    } catch (e) {
+      return fail(e.message);
+    }
+  });
+  const ld = filters.findIndex((f) => f.name === 'light-dark');
+  if (ld !== -1 && ld !== filters.length - 1) fail('light-dark must be the last filter');
+  return { head, filters };
+}
+
+// One placeholder's value in one scheme. `ctx` = { sheet, scheme (null when the file is not written per
+// scheme), where, inner }.
+function evaluate(expr, ctx, scheme) {
+  const last = expr.filters.at(-1);
+  if (last?.name === 'light-dark') {
+    const chain = { head: expr.head, filters: expr.filters.slice(0, -1) };
+    for (const s of ['light', 'dark']) {
+      if (!ctx.sheet.schemes.includes(s)) throw new Error(`light-dark needs a ${s} scheme, and the sheet has none`);
+    }
+    const light = text(evaluate(chain, ctx, 'light'));
+    const dark = text(evaluate(chain, ctx, 'dark'));
+    return { type: 'text', value: light === dark ? light : `light-dark(${light}, ${dark})` };
+  }
+  const lookup = (path) => {
+    const tok = ctx.sheet.get(scheme, path);
+    if (!tok) throw new Error(`unknown token path ${path}`);
+    return tok;
+  };
+  let v;
+  if (expr.head === '$style') v = { type: 'text', value: ctx.sheet.name };
+  else if (expr.head === '$scheme') {
+    if (!ctx.scheme) throw new Error('$scheme is not set: this file is not written per scheme');
+    v = { type: 'text', value: ctx.scheme };
+  } else v = lookup(expr.head);
+  for (const f of expr.filters) v = FILTERS[f.name].apply(v, f.args, { lookup });
+  return v;
+}
+
+// Renders parsed parts. `scheme` is the scheme being written, or null for a file written once.
+export function render(parts, sheet, scheme) {
+  // A file written once reads plain tokens in the sheet's default scheme.
+  const reading = scheme ?? sheet.defaultScheme;
+  let out = '';
+  let keep = true;
+  for (const p of parts) {
+    try {
+      if (p.kind === 'text') {
+        if (keep) out += p.text;
+      } else if (p.kind === 'open') {
+        if (!scheme) throw new Error('a scheme block needs a file written per scheme');
+        if (!sheet.schemes.includes(p.scheme)) throw new Error(`the sheet has no ${p.scheme} scheme`);
+        keep = p.scheme === scheme;
+      } else if (p.kind === 'close') {
+        keep = true;
+      } else if (keep) {
+        out += text(evaluate(p.expr, { sheet, scheme }, reading));
+      }
+    } catch (e) {
+      if (e instanceof TemplateError) throw e;
+      throw new TemplateError(`${p.where}: ${e.message}, in {{${p.inner}}}`);
+    }
+  }
+  return out;
+}

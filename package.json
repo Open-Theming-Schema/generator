@@ -1,0 +1,17 @@
+{
+  "name": "open-theming-schema-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "description": "Turns an Open Theming Schema token sheet into themes for desktop toolkits and programs.",
+  "bin": {
+    "otheme": "bin/otheme.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
