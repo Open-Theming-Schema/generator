@@ -1,0 +1,19 @@
+{
+    "name": "White Blue",
+    "comment": "White Blue light scheme, built from its token sheet",
+    "use-theme-colors": false,
+    "foreground-color": "#222222",
+    "background-color": "#FFFFFF",
+    "cursor-foreground-color": "#FFFFFF",
+    "cursor-background-color": "#00ACFF",
+    "use-cursor-color": true,
+    "highlight-foreground-color": "#FFFFFF",
+    "highlight-background-color": "#00ACFF",
+    "use-highlight-color": true,
+    "badge-color": "#00ACFF",
+    "use-badge-color": true,
+    "bold-color": "#00ACFF",
+    "use-bold-color": false,
+    "palette": [
+    ]
+}
