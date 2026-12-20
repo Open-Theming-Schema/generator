@@ -4,8 +4,7 @@ Turns a token sheet written to the [Open Theming Schema](https://github.com/Open
 themes for desktop toolkits and programs.
 
 **Status: first working version.** It reads sheets written to schema 0.1 and has eleven targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix`, `base16`, `cinnamon` and `gtk`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. A target
-for icon themes is planned and not started.
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix`, `base16`, `cinnamon` and `gtk`. Parts of the template language are marked PROVISIONAL below: they work, and they may change.
 
 It is one implementation of the schema, not a part of it. A program can read token sheets without this
 generator.
