@@ -9,6 +9,7 @@
 //   {{ $style }}  {{ $scheme }}                  the sheet's name; the scheme being written
 //   {{#scheme dark}} ... {{/scheme}}             kept only when writing that scheme
 //   {{ syntax.type? }}                           optional: when the sheet has no value, the line is left out
+//   {{ surface.root | in dark }}                 the token in a named scheme, whatever scheme is being written
 //   {{! a comment }}                             writes nothing; a line holding only comments is dropped
 
 import { hexText, rgbaText, argbText, over, text } from './values.mjs';
@@ -139,6 +140,26 @@ const FILTERS = {
       return { type: 'color', value: over(colour(v, 'at'), a.opacity, under.value) };
     },
   },
+  // PROVISIONAL: the colour's alpha, to two places, as text.
+  alpha: {
+    parse: (args) => none('alpha', args),
+    apply: (v) => ({ type: 'text', value: colour(v, 'alpha').alpha.toFixed(2) }),
+  },
+  // PROVISIONAL: the value's text, percent-encoded for use inside a URL, such as a data: URI.
+  uri: {
+    parse: (args) => none('uri', args),
+    apply: (v) => ({ type: 'text', value: encodeURIComponent(text(v)) }),
+  },
+  // PROVISIONAL: reads the token in the named scheme. Applied by evaluate, as the first filter.
+  in: {
+    parse: (args) => {
+      if (args.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(args[0])) throw new Error('filter in is written: in <scheme>');
+      return args[0];
+    },
+    apply: () => {
+      throw new Error('unreachable');
+    },
+  },
   'light-dark': {
     parse: (args) => none('light-dark', args),
     // Applied by evaluate, which needs the whole chain before it.
@@ -184,6 +205,10 @@ function parseExpr(raw, where, inner) {
   });
   const ld = filters.findIndex((f) => f.name === 'light-dark');
   if (ld !== -1 && ld !== filters.length - 1) fail('light-dark must be the last filter');
+  const inAt = filters.findIndex((f) => f.name === 'in');
+  if (inAt > 0) fail('in must be the first filter');
+  if (inAt === 0 && ld !== -1) fail('in and light-dark cannot be used together');
+  if (inAt === 0 && (head === '$style' || head === '$scheme')) fail('in reads a token path, not a variable');
   return { head, optional, filters };
 }
 
@@ -202,6 +227,11 @@ function evaluate(expr, ctx, scheme) {
     const light = text(evaluate(chain, ctx, 'light'));
     const dark = text(evaluate(chain, ctx, 'dark'));
     return { type: 'text', value: light === dark ? light : `light-dark(${light}, ${dark})` };
+  }
+  if (expr.filters[0]?.name === 'in') {
+    const named = expr.filters[0].args;
+    if (!ctx.sheet.schemes.includes(named)) throw new Error(`the sheet has no ${named} scheme`);
+    return evaluate({ ...expr, filters: expr.filters.slice(1) }, ctx, named);
   }
   const lookup = (path) => {
     const tok = ctx.sheet.get(scheme, path);
