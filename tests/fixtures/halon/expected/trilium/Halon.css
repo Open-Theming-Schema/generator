@@ -1,0 +1,702 @@
+/* Halon for Trilium. GENERATED FILE, do not edit.
+ * Built from the Halon token sheet by the otheme trilium target.
+ *
+ * Paste this into a CSS code note and give the note these labels:
+ *
+ *     #appThemeBase=next   #appTheme=Halon
+ *
+ * The theme follows the system's colour scheme, as the "next" base it sits
+ * on does.
+ */
+
+/* ==========================================================================
+   The values the rules below use, as variables: the light scheme on :root,
+   the dark scheme in a media query, the same query on which Trilium's "next"
+   base changes scheme.
+
+   Trilium draws three popup shadows itself, from black and the opacity in
+   --dropdown-shadow-opacity; that opacity is the floating shadow's, so the
+   popups are as deep as the floating shadow, though not its colour.
+   ========================================================================== */
+
+:root {
+    --theme-font-interface: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Cantarell, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+    --theme-metrics-space-1: 2px;
+    --theme-metrics-space-4: 8px;
+
+    --theme-metrics-control-padding-x: 14px;
+    --theme-metrics-border-width: 1px;
+    --theme-metrics-focus-ring-width: 3px;
+
+    --theme-metrics-radius-small: 4px;
+    --theme-metrics-radius-default: 8px;
+
+    --theme-font-size-control: 13px;
+
+    --theme-surface-root: #f1f5f9;
+    --theme-surface-default: #ffffff;
+    --theme-surface-secondary: #f1f5f9;
+    --theme-surface-navigation: #f1f5f9;
+    --theme-surface-navigation-hover: #e2e8f0;
+    --theme-surface-overlay: rgba(15, 23, 42, 0.40);
+    --theme-text-heading: #0f172a;
+    --theme-text-body: #1a1a2e;
+    --theme-text-secondary: #475569;
+    --theme-text-tertiary: #64748b;
+    --theme-text-on-navigation: #475569;
+    --theme-text-on-navigation-hover: #0f172a;
+    --theme-text-on-fill: #ffffff;
+    --theme-border-default: #e2e8f0;
+    --theme-border-hover: #cbd5e1;
+    --theme-border-control: #8792a3;
+    --theme-border-focus: #2563eb;
+    --theme-accent-default: #2563eb;
+    --theme-accent-focus-ring: rgba(37, 99, 235, 0.15);
+    --theme-accent-visited: #7c3aed;
+    --theme-status-success: #047857;
+    --theme-status-warning: #f59e0b;
+    --theme-status-danger: #dc2626;
+    --theme-shadow-item: rgba(15, 23, 42, 0.12);
+    --theme-shadow-card: rgba(15, 23, 42, 0.08);
+    --theme-shadow-tab: rgba(15, 23, 42, 0.15);
+    --theme-shadow-floating: rgba(15, 23, 42, 0.20);
+    --theme-shadow-modal: rgba(15, 23, 42, 0.25);
+    --dropdown-shadow-opacity: 0.20 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --theme-surface-root: #060b14;
+        --theme-surface-default: #16213a;
+        --theme-surface-secondary: #060b14;
+        --theme-surface-navigation: #060b14;
+        --theme-surface-navigation-hover: #101b2d;
+        --theme-surface-overlay: rgba(15, 23, 42, 0.40);
+        --theme-text-heading: #f8fafc;
+        --theme-text-body: #e2e8f0;
+        --theme-text-secondary: #cbd5e1;
+        --theme-text-tertiary: #94a3b8;
+        --theme-text-on-navigation: #ffffff;
+        --theme-text-on-navigation-hover: #f8fafc;
+        --theme-text-on-fill: #0b1220;
+        --theme-border-default: #334155;
+        --theme-border-hover: #475569;
+        --theme-border-control: #64748b;
+        --theme-border-focus: #60a5fa;
+        --theme-accent-default: #60a5fa;
+        --theme-accent-focus-ring: rgba(96, 165, 250, 0.28);
+        --theme-accent-visited: #a78bfa;
+        --theme-status-success: #10b981;
+        --theme-status-warning: #f59e0b;
+        --theme-status-danger: #f87171;
+        --theme-shadow-item: rgba(15, 23, 42, 0.50);
+        --theme-shadow-card: rgba(15, 23, 42, 0.27);
+        --theme-shadow-tab: rgba(15, 23, 42, 0.50);
+        --theme-shadow-floating: rgba(15, 23, 42, 0.60);
+        --theme-shadow-modal: rgba(15, 23, 42, 0.70);
+        --dropdown-shadow-opacity: 0.60 !important;
+    }
+}
+
+/* ==========================================================================
+   Trilium's own variables, set from the variables above, and the rules that
+   need real selectors.
+
+   Every declaration carries !important: with #appThemeBase=next, Trilium
+   loads its base style sheets after the theme, and they declare many of the
+   same variables on a plain :root of equal specificity.
+   ========================================================================== */
+
+/* Trilium reads --theme-style to set color-scheme and the body's
+   light-theme and dark-theme classes; --theme-style-auto tells it that the
+   system chose the scheme, which keeps the editor's syntax colours and the
+   window frame in step. The values are written as keywords, not through a
+   variable, so nothing depends on how a script trims a variable's value. */
+:root {
+    --theme-style: light !important;
+    --theme-style-auto: true !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --theme-style: dark !important;
+    }
+}
+
+:root {
+    /* ----------------------------------------------------------------------
+       Window and type
+       ---------------------------------------------------------------------- */
+
+    /* Electron's window-controls overlay belongs to the frame. Trilium
+       applies it only when both of these are set. */
+    --native-titlebar-background: var(--theme-surface-navigation) !important;
+    --native-titlebar-foreground: var(--theme-text-on-navigation) !important;
+
+    /* The sheet's interface font, in place of the one Trilium bundles. */
+    --main-font-family: var(--theme-font-interface) !important;
+    --center-pane-border-radius: var(--theme-metrics-radius-default) !important;
+
+    /* ----------------------------------------------------------------------
+       Surfaces and text
+       ---------------------------------------------------------------------- */
+
+    --root-background: var(--theme-surface-root) !important;
+    --main-background-color: var(--theme-surface-default) !important;
+    --main-text-color: var(--theme-text-body) !important;
+    --main-border-color: var(--theme-border-default) !important;
+    --subtle-border-color: var(--theme-border-default) !important;
+    --accented-background-color: var(--theme-surface-secondary) !important;
+    --muted-text-color: var(--theme-text-secondary) !important;
+
+    /* ----------------------------------------------------------------------
+       Menus and dropdowns
+       ---------------------------------------------------------------------- */
+
+    --dropdown-border-color: var(--theme-border-default) !important;
+    --dropdown-item-icon-destructive-color: var(--theme-status-danger) !important;
+    --contextual-help-icon-color: var(--theme-accent-default) !important;
+
+    --menu-text-color: var(--theme-text-body) !important;
+    --menu-background-color: var(--theme-surface-default) !important;
+    --menu-background-color-no-backdrop: var(--theme-surface-default) !important;
+    --menu-item-icon-color: var(--theme-text-secondary) !important;
+    --menu-item-disabled-opacity: 0.5 !important;
+    --menu-item-keyboard-shortcut-color: var(--theme-text-tertiary) !important;
+    --menu-item-arrow-color: var(--theme-text-secondary) !important;
+    --menu-item-delimiter-color: var(--theme-border-default) !important;
+    --menu-item-group-header-color: var(--theme-text-secondary) !important;
+    --menu-section-background-color: var(--theme-surface-secondary) !important;
+
+    /* A hovered entry takes the hover fill and its text role. The active entry
+       in a dropdown or in jump-to-note is one the user picked, so it takes
+       the solid accent fill. */
+    --hover-item-text-color: var(--theme-text-on-navigation-hover) !important;
+    --hover-item-background-color: var(--theme-surface-navigation-hover) !important;
+    --hover-item-border-color: transparent !important;
+    --active-item-text-color: var(--theme-text-on-fill) !important;
+    --active-item-background-color: var(--theme-accent-default) !important;
+    --active-item-border-color: transparent !important;
+
+    /* ----------------------------------------------------------------------
+       Buttons. These variables drive every command button at once, so they
+       carry the plain bordered button, and the filled one is set by
+       selector further down.
+       ---------------------------------------------------------------------- */
+
+    --button-text-color: var(--theme-text-body) !important;
+    --cmd-button-background-color: transparent !important;
+    --cmd-button-text-color: var(--theme-text-body) !important;
+    --cmd-button-hover-background-color: transparent !important;
+    --cmd-button-hover-text-color: var(--theme-text-body) !important;
+    --cmd-button-shadow-color: transparent !important;
+
+    /* The icon takes the label's colour, so it cannot disappear when a hover
+       repaints the background. */
+    --cmd-button-icon-color: currentColor !important;
+
+    --cmd-button-keyboard-shortcut-background: var(--theme-surface-secondary) !important;
+    --cmd-button-keyboard-shortcut-color: var(--theme-text-tertiary) !important;
+    --cmd-button-disabled-opacity: 0.5 !important;
+
+    --button-group-active-button-background-color: var(--theme-accent-default) !important;
+    --button-group-active-button-color: var(--theme-text-on-fill) !important;
+    --button-group-active-button-shadow-color: var(--theme-shadow-item) !important;
+
+    /* An icon button: secondary text at rest, the hover fill and its text
+       role on hover. */
+    --icon-button-color: var(--theme-text-secondary) !important;
+    --icon-button-hover-background: var(--theme-surface-navigation-hover) !important;
+    --icon-button-hover-color: var(--theme-text-on-navigation-hover) !important;
+
+    /* ----------------------------------------------------------------------
+       Inputs. The fill does not change on hover, so the placeholder keeps
+       its contrast while the pointer is over it.
+       ---------------------------------------------------------------------- */
+
+    --input-background-color: var(--theme-surface-default) !important;
+    --input-text-color: var(--theme-text-body) !important;
+    --input-placeholder-color: var(--theme-text-tertiary) !important;
+    --input-selection-background: var(--theme-accent-default) !important;
+    --input-selection-text-color: var(--theme-text-on-fill) !important;
+    --input-hover-background: var(--theme-surface-default) !important;
+    --input-hover-color: var(--theme-text-body) !important;
+    --input-focus-outline-color: var(--theme-accent-focus-ring) !important;
+    --input-focus-background: var(--theme-surface-default) !important;
+    --input-focus-color: var(--theme-text-body) !important;
+    --input-action-button-color: var(--theme-text-secondary) !important;
+    --input-action-button-hover: var(--theme-accent-default) !important;
+
+    /* Check boxes and radio buttons have no label inside them, so their edge
+       is the whole control and takes the control border. */
+    --radio-checkbox-background: var(--theme-surface-default) !important;
+    --radio-checkbox-hover-background: var(--theme-surface-navigation-hover) !important;
+    --radio-checkbox-indicator-color: var(--theme-accent-default) !important;
+
+    /* ----------------------------------------------------------------------
+       Selects. The closed control is drawn as a button with no fill; its
+       open list of options is an ordinary panel.
+       ---------------------------------------------------------------------- */
+
+    --select-focus-background: transparent !important;
+    --select-focus-text-color: var(--theme-accent-default) !important;
+    --select-dropdown-text-color: var(--theme-text-body) !important;
+    --select-group-heading-text-color: var(--theme-text-secondary) !important;
+
+    /* ----------------------------------------------------------------------
+       Links and selection
+       ---------------------------------------------------------------------- */
+
+    --link-color: var(--theme-accent-default) !important;
+    --link-hover-background: var(--theme-accent-focus-ring) !important;
+    --link-hover-color: var(--theme-accent-default) !important;
+    --link-selection-outline-color: var(--theme-accent-default) !important;
+    --selection-background-color: var(--theme-accent-focus-ring) !important;
+
+    /* ----------------------------------------------------------------------
+       Dialogs, toasts and tooltips
+       ---------------------------------------------------------------------- */
+
+    --modal-backdrop-color: var(--theme-surface-overlay) !important;
+    --modal-shadow-color: var(--theme-shadow-modal) !important;
+    --modal-border-color: var(--theme-border-default) !important;
+    --modal-background-color: var(--theme-surface-default) !important;
+    --modal-title-color: var(--theme-text-heading) !important;
+    --modal-footer-background: var(--theme-surface-secondary) !important;
+    --modal-footer-color: var(--theme-text-secondary) !important;
+
+    /* A dialog's control buttons take the accent fill on hover. */
+    --modal-control-button-background: var(--theme-surface-secondary) !important;
+    --modal-control-button-color: var(--theme-text-secondary) !important;
+    --modal-control-button-hover-background: var(--theme-accent-default) !important;
+    --modal-control-button-hover-color: var(--theme-text-on-fill) !important;
+
+    --tool-dialog-background-color: var(--theme-surface-default) !important;
+    --tool-dialog-shadow-color: var(--theme-shadow-floating) !important;
+
+    /* Toasts and tooltips belong to the frame and float above the page, so
+       they take the frame's surface and the floating shadow. */
+    --toast-background: var(--theme-surface-navigation) !important;
+    --toast-text-color: var(--theme-text-heading) !important;
+    --toast-close-button-background: var(--theme-surface-navigation-hover) !important;
+    --tooltip-background-color: var(--theme-surface-navigation) !important;
+    --tooltip-foreground-color: var(--theme-text-heading) !important;
+    --tooltip-shadow-color: var(--theme-shadow-floating) !important;
+
+    /* ----------------------------------------------------------------------
+       The frame: the launcher rail, the tab bar and the toolbars, on the
+       navigation surface.
+       ---------------------------------------------------------------------- */
+
+    --launcher-pane-vert-background-color: var(--theme-surface-navigation) !important;
+    --launcher-pane-vert-background-color-bgfx: var(--theme-surface-navigation) !important;
+    --launcher-pane-vert-text-color: var(--theme-text-on-navigation) !important;
+    --launcher-pane-vert-button-hover-background: var(--theme-surface-navigation-hover) !important;
+    --launcher-pane-vert-button-hover-color: var(--theme-text-on-navigation-hover) !important;
+    --launcher-pane-vert-button-hover-shadow: none !important;
+
+    --launcher-pane-horiz-background-color: var(--theme-surface-navigation) !important;
+    --launcher-pane-horiz-background-color-bgfx: var(--theme-surface-navigation) !important;
+    --launcher-pane-horiz-border-color: var(--theme-border-default) !important;
+    --launcher-pane-horiz-border-color-bgfx: var(--theme-border-default) !important;
+    --launcher-pane-horiz-text-color: var(--theme-text-on-navigation) !important;
+    --launcher-pane-horiz-button-hover-background: var(--theme-surface-navigation-hover) !important;
+    --launcher-pane-horiz-button-hover-color: var(--theme-text-on-navigation-hover) !important;
+
+    /* The active tab is drawn as a raised card. Its fill is close to the
+       frame's, so the shadow, the heading text and the accent icon mark it
+       together. */
+    --active-tab-background-color: var(--theme-surface-default) !important;
+    --active-tab-hover-background-color: var(--theme-surface-default) !important;
+    --active-tab-text-color: var(--theme-text-heading) !important;
+    --active-tab-icon-color: var(--theme-accent-default) !important;
+    --active-tab-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
+
+    --inactive-tab-background-color: transparent !important;
+    --inactive-tab-hover-background-color: var(--theme-surface-navigation-hover) !important;
+    --inactive-tab-text-color: var(--theme-text-on-navigation) !important;
+
+    --tab-close-button-hover-background: var(--theme-status-danger) !important;
+    --tab-close-button-hover-color: var(--theme-text-on-fill) !important;
+
+    --new-tab-button-background: transparent !important;
+    --new-tab-button-color: var(--theme-text-on-navigation) !important;
+    --new-tab-button-shadow: none !important;
+    --new-tab-button-hover-background: var(--theme-surface-navigation-hover) !important;
+    --new-tab-button-hover-color: var(--theme-text-on-navigation-hover) !important;
+
+    /* The application toolbars are part of the frame too. */
+    --classic-toolbar-vert-layout-background-color: var(--theme-surface-navigation) !important;
+    --classic-toolbar-horiz-layout-background-color: var(--theme-surface-navigation) !important;
+    --status-bar-border-color: var(--theme-border-default) !important;
+
+    /* ----------------------------------------------------------------------
+       Sidebars and the note tree. The selected note is a raised card on
+       the content surface, not an accent bar.
+       ---------------------------------------------------------------------- */
+
+    --left-pane-background-color: var(--theme-surface-secondary) !important;
+    --left-pane-collapsed-border-color: var(--theme-border-default) !important;
+    --left-pane-text-color: var(--theme-text-body) !important;
+    --left-pane-icon-color: var(--theme-text-secondary) !important;
+    --left-pane-item-hover-background: var(--theme-surface-navigation-hover) !important;
+    --left-pane-item-selected-background: var(--theme-surface-default) !important;
+    --left-pane-item-selected-color: var(--theme-text-heading) !important;
+    --left-pane-item-selected-shadow: 0 1px 2px var(--theme-shadow-item) !important;
+
+    /* A row's action button keeps its fill and turns its icon to the accent
+       on hover (see the rule below), with no shadow. */
+    --left-pane-item-action-button-background: var(--theme-surface-default) !important;
+    --left-pane-item-action-button-color: var(--theme-text-secondary) !important;
+    --left-pane-item-action-button-hover-background: var(--theme-surface-default) !important;
+    --left-pane-item-action-button-hover-shadow: none !important;
+    --left-pane-item-selected-action-button-hover-shadow: none !important;
+
+    --right-pane-background-color: var(--theme-surface-secondary) !important;
+    --right-pane-heading-color: var(--theme-text-secondary) !important;
+    --right-pane-item-hover-background: var(--theme-surface-navigation-hover) !important;
+    --right-pane-item-hover-color: var(--theme-text-on-navigation-hover) !important;
+
+    --bottom-panel-background-color: var(--theme-surface-default) !important;
+    --bottom-panel-title-bar-background-color: var(--theme-surface-secondary) !important;
+
+    /* Trilium converts a note's #color label to Lab and limits its
+       lightness, so it stays readable against the tree. Trilium's own limit
+       turns gold and lime into a dark olive; these keep the hue closer while
+       keeping it readable. */
+    --tree-item-light-theme-max-color-lightness: 78 !important;
+    --tree-item-dark-theme-min-color-lightness: 58 !important;
+
+    /* A field in the frame takes the frame's hover fill, not the content
+       surface, and the text role for that fill. */
+    --quick-search-background: var(--theme-surface-navigation-hover) !important;
+    --quick-search-color: var(--theme-text-on-navigation-hover) !important;
+    --quick-search-hover-background: var(--theme-surface-navigation-hover) !important;
+    --quick-search-focus-background: var(--theme-surface-navigation-hover) !important;
+    --quick-search-focus-border: var(--theme-accent-default) !important;
+    --quick-search-focus-color: var(--theme-text-on-navigation-hover) !important;
+    --quick-search-result-content-background: var(--theme-surface-secondary) !important;
+    --quick-search-result-highlight-color: var(--theme-accent-default) !important;
+
+    /* ----------------------------------------------------------------------
+       Status and badges. Text on a solid accent or status fill takes the
+       on-fill text role.
+       ---------------------------------------------------------------------- */
+
+    --badge-background-color: var(--theme-surface-secondary) !important;
+    --badge-text-color: var(--theme-text-secondary) !important;
+    --badge-temporaraily-editable-background-color: var(--theme-status-success) !important;
+    --badge-active-content-background-color: var(--theme-status-success) !important;
+    --badge-read-only-background-color: var(--theme-status-danger) !important;
+    --badge-clipped-note-background-color: var(--theme-accent-default) !important;
+    --badge-doc-url-background-color: var(--theme-accent-default) !important;
+    --badge-execute-background-color: var(--theme-accent-visited) !important;
+    --badge-share-background-color: var(--theme-text-secondary) !important;
+    --badge-snippet-background-color: var(--theme-text-secondary) !important;
+    --badge-office-preview-background-color: var(--theme-text-secondary) !important;
+
+    --global-menu-update-available-badge-background-color: var(--theme-status-success) !important;
+    --global-menu-update-available-badge-color: var(--theme-text-on-fill) !important;
+    --protected-session-active-icon-color: var(--theme-status-success) !important;
+    --sync-status-error-pulse-color: var(--theme-status-danger) !important;
+
+    /* A status bar is tinted with the warning colour, not filled with it. */
+    --alert-bar-background: color-mix(in srgb, var(--theme-status-warning) 15%, transparent) !important;
+
+    /* ----------------------------------------------------------------------
+       Content
+       ---------------------------------------------------------------------- */
+
+    --note-icon-background-color: var(--theme-accent-default) !important;
+    --note-icon-color: var(--theme-text-on-fill) !important;
+    --note-icon-hover-background-color: var(--theme-accent-default) !important;
+
+    --card-background-color: var(--theme-surface-default) !important;
+    --card-background-hover-color: var(--theme-surface-navigation-hover) !important;
+    --card-border-color: var(--theme-border-default) !important;
+    --card-box-shadow: 0 1px 3px var(--theme-shadow-card) !important;
+    --card-shadow-color: var(--theme-shadow-card) !important;
+
+    /* A code block and a promoted attribute card are drawn with a border,
+       not a shadow. */
+    --code-block-box-shadow: none !important;
+    --promoted-attribute-card-background-color: var(--theme-surface-secondary) !important;
+    --promoted-attribute-card-shadow: none !important;
+    --note-list-view-content-background: var(--theme-surface-secondary) !important;
+
+    --floating-button-background-color: var(--theme-surface-default) !important;
+    --floating-button-color: var(--theme-text-secondary) !important;
+    --floating-button-hover-background: var(--theme-surface-navigation-hover) !important;
+    --floating-button-hover-color: var(--theme-text-on-navigation-hover) !important;
+    --floating-button-hide-button-background: var(--theme-surface-secondary) !important;
+    --floating-button-hide-button-color: var(--theme-text-secondary) !important;
+    --floating-button-shadow-color: var(--theme-shadow-floating) !important;
+
+    --calendar-color: var(--theme-text-body) !important;
+    --calendar-weekday-labels-color: var(--theme-text-secondary) !important;
+    --calendar-day-hover-background: var(--theme-accent-default) !important;
+    --calendar-day-hover-color: var(--theme-text-on-fill) !important;
+    --calendar-day-highlight-background: var(--theme-accent-focus-ring) !important;
+
+    --timeline-bullet-color: var(--theme-border-hover) !important;
+    --timeline-bullet-hover-color: var(--theme-accent-default) !important;
+    --timeline-connector-color: var(--theme-border-default) !important;
+    --timeline-connector-active-color: var(--theme-accent-default) !important;
+
+    --help-background-color: var(--theme-surface-default) !important;
+    --help-card-background: var(--theme-surface-secondary) !important;
+    --help-card-shadow: none !important;
+    --help-card-heading-color: var(--theme-text-secondary) !important;
+    --help-kbd-shortcut-color: var(--theme-text-body) !important;
+    --help-kbd-shortcut-background: var(--theme-surface-secondary) !important;
+    --help-kbd-shortcut-border: var(--theme-border-default) !important;
+    --help-code-color: var(--theme-text-body) !important;
+    --help-code-background: var(--theme-surface-secondary) !important;
+
+    --ck-editor-popup-border-color: var(--theme-border-default) !important;
+    --ck-editor-toolbar-button-on-background: var(--theme-accent-default) !important;
+    --ck-editor-toolbar-button-on-color: var(--theme-text-on-fill) !important;
+    --ck-editor-toolbar-button-on-shadow: none !important;
+    --ck-editor-toolbar-dropdown-button-open-background: var(--theme-surface-navigation-hover) !important;
+
+    /* The gutter between panes shows only when the pointer is on it. */
+    --gutter-color: transparent !important;
+    --gutter-hover-color: var(--theme-accent-default) !important;
+
+    --scrollbar-background-color: transparent !important;
+    --scrollbar-thumb-color: var(--theme-border-hover) !important;
+    --scrollbar-thumb-hover-color: var(--theme-text-tertiary) !important;
+}
+
+/* ==========================================================================
+   Rules that no variable can express
+   ========================================================================== */
+
+/* Buttons. Trilium's forms.css writes border: unset, a 120px minimum width,
+   6px corners and its own padding on every command button, so the size and
+   the plain button's border are set by selector. */
+button.btn.btn-primary,
+button.btn.btn-secondary,
+button.btn.btn-sm:not(.select-button),
+button.btn.btn-success {
+    min-width: unset !important;
+    padding: var(--theme-metrics-space-4) var(--theme-metrics-control-padding-x) !important;
+    border-radius: var(--theme-metrics-radius-small) !important;
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default) !important;
+    font-size: var(--theme-font-size-control) !important;
+    font-weight: 500 !important;
+}
+
+button.btn.btn-secondary:hover,
+button.btn.btn-sm:not(.select-button):hover {
+    border-color: var(--theme-accent-default) !important;
+}
+
+/* The filled button, for the one main action of a view. A confirming
+   .btn-success is that action, so it takes the accent too. On hover only the
+   opacity changes, so the fill and the label keep their contrast. */
+button.btn.btn-primary,
+button.btn.btn-success {
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+button.btn.btn-primary:hover,
+button.btn.btn-success:hover {
+    background: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+    opacity: 0.85 !important;
+}
+
+/* Trilium sets --cmd-button-background-color again on :active with
+   !important, which would turn a filled button clear while it is pressed.
+   Its sheet loads last, so this rule needs a higher specificity to win. */
+:root button.btn.btn-primary:active,
+:root button.btn.btn-success:active {
+    background: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+/* Check boxes and radio buttons. The box is a pseudo-element with a fill and
+   no border of its own, so the control border is added here. */
+label.tn-checkbox::before,
+label.tn-radio::before {
+    box-sizing: border-box !important;
+    border: var(--theme-metrics-border-width) solid var(--theme-border-control) !important;
+}
+
+/* Inputs. Trilium writes border: unset on these, so there is no border for a
+   border-color to recolour: the resting border is declared here. */
+input:not([type]),
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+:root input.ck.ck-input-text,
+:root input.ck.ck-input-number,
+textarea.form-control,
+textarea,
+:root textarea.ck.ck-textarea,
+.tn-input-field,
+.input-group,
+select,
+select.form-select,
+select.form-control,
+.select-button.dropdown-toggle.btn {
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default) !important;
+    border-radius: var(--theme-metrics-radius-small) !important;
+}
+
+input:not([type]):hover,
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="password"]:hover,
+input[type="date"]:hover,
+input[type="time"]:hover,
+input[type="datetime-local"]:hover,
+:root input.ck.ck-input-text:not([readonly="true"]):hover,
+:root input.ck.ck-input-number:not([readonly="true"]):hover,
+textarea.form-control:hover,
+textarea:hover,
+:root textarea.ck.ck-textarea:hover,
+.tn-input-field:hover,
+.input-group:hover,
+select:hover,
+select.form-select:hover,
+select.form-control:hover,
+.select-button.dropdown-toggle.btn:hover {
+    border-color: var(--theme-border-focus) !important;
+}
+
+input:not([type]):focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+:root input.ck.ck-input-text:not([readonly="true"]):focus,
+:root input.ck.ck-input-number:not([readonly="true"]):focus,
+textarea.form-control:focus,
+textarea:focus,
+:root textarea.ck.ck-textarea:focus,
+.tn-input-field:focus,
+.tn-input-field:focus-within,
+.input-group:focus-within,
+select:focus,
+select.form-select:focus,
+select.form-control:focus,
+.select-button.dropdown-toggle.btn:focus {
+    border-color: var(--theme-border-focus) !important;
+    outline: var(--theme-metrics-focus-ring-width) solid var(--theme-accent-focus-ring) !important;
+    outline-offset: 0 !important;
+}
+
+/* A field inside an input group leaves the focus ring to the group, so one ring is drawn. */
+:root .input-group :is(input, textarea, select, .tn-input-field):focus {
+    outline: none !important;
+}
+
+/* Selects. Trilium's forms.css colours selects and text inputs from the same
+   --input-background-color and --input-text-color, so a select is set apart
+   by selector. background-color is used, not background: Trilium draws the
+   select's arrow with a background shorthand, which a shorthand here would
+   erase. */
+select,
+select.form-select,
+select.form-control,
+.select-button.dropdown-toggle.btn {
+    background-color: transparent !important;
+    color: var(--theme-accent-default) !important;
+}
+
+select:hover,
+select.form-select:hover,
+select.form-control:hover,
+.select-button.dropdown-toggle.btn:hover {
+    background-color: transparent !important;
+    color: var(--theme-accent-default) !important;
+    opacity: 0.85 !important;
+}
+
+select:focus,
+select.form-select:focus,
+select.form-control:focus,
+.select-button.dropdown-toggle.btn:focus {
+    background-color: transparent !important;
+    color: var(--theme-accent-default) !important;
+}
+
+/* Badges. Trilium's badge style sheet writes color: white, not a variable;
+   on a fill that is light in the dark scheme, white text is hard to read, so
+   badges take the on-fill text role. */
+.ext-badge {
+    color: var(--theme-text-on-fill) !important;
+}
+
+.ext-badge.outline {
+    color: var(--color) !important;
+}
+
+.ext-badge.outline.clickable:hover {
+    color: var(--theme-text-on-fill) !important;
+}
+
+/* Headings in a note take the heading text colour, not the accent. */
+.note-detail h1,
+.note-detail h2,
+.note-detail h3,
+.note-detail h4,
+.note-detail h5 {
+    color: var(--theme-text-heading) !important;
+}
+
+/* The note tree. A row takes body text, and on hover the text role for the
+   hover fill; a row's action button turns its icon to the accent. */
+span.fancytree-title {
+    color: var(--theme-text-body) !important;
+}
+
+span.fancytree-node:not(.fancytree-active):hover .fancytree-title,
+span.fancytree-node:not(.fancytree-active):hover {
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+/* The selected note stays a card on the content surface under the pointer,
+   so it keeps the heading text. */
+span.fancytree-node.fancytree-active:hover {
+    color: var(--theme-text-heading) !important;
+}
+
+#left-pane span.fancytree-node .tree-item-button:hover {
+    color: var(--theme-accent-default) !important;
+}
+
+/* A header inside a container that is already rounded takes no corners of
+   its own. */
+#right-pane .card-header {
+    border-radius: 0 !important;
+}
+
+/* The new layout draws the note pane and the right pane as separate cards,
+   which Trilium leaves square and flush. */
+body.desktop.experimental-feature-new-layout .split-note-container-widget > .note-split {
+    border-radius: var(--center-pane-border-radius) !important;
+}
+
+body.desktop.experimental-feature-new-layout .tab-row-container {
+    margin: var(--theme-metrics-space-1) !important;
+}
+
+body.experimental-feature-new-layout #right-pane .card {
+    background-color: var(--theme-surface-default) !important;
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default) !important;
+    border-radius: var(--center-pane-border-radius) !important;
+    padding: var(--theme-metrics-space-1) !important;
+    margin: var(--theme-metrics-space-1) !important;
+    margin-right: calc(5px + var(--theme-metrics-space-1)) !important;
+}

@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -197,6 +197,43 @@ test('white-blue: lightdm writes both schemes in one file, with the sheet\'s val
   for (const path of ['metrics.space.8', 'metrics.duration.fast', 'metrics.duration.slow']) assert.equal(sources(lightdm.used)[path], 'default', path);
   assert.match(tokens, /--theme-metrics-duration-slow: 300ms;/);
   assert.match(lightdm.file('index.html'), /<title>White Blue<\/title>/);
+});
+
+test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallbacks and the defaults', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const trilium = build(sheet, 'trilium');
+  const css = trilium.file('White Blue.css');
+  assert.match(css, /#appTheme=White Blue/);
+  assert.match(css, /--theme-accent-default: #00acff;/);
+  assert.match(css, /--main-background-color: var\(--theme-surface-default\) !important;/);
+
+  // Text on the hover fill takes the hover text role: white on white-blue's blue.
+  assert.equal(sources(trilium.used)['text.on-navigation-hover'], 'sheet');
+  assert.match(css, /--theme-text-on-navigation-hover: #ffffff;/);
+  for (const name of ['--hover-item-text-color', '--icon-button-hover-color', '--quick-search-color', '--floating-button-hover-color']) {
+    assert.match(css, new RegExp(`${name}: var\\(--theme-text-on-navigation-hover\\) !important;`), name);
+  }
+  // The selected note in the tree is on the content surface, so it keeps the heading text under the pointer.
+  assert.match(css, /span\.fancytree-node\.fancytree-active:hover \{\n    color: var\(--theme-text-heading\) !important;/);
+
+  // The fallback: the execute badge reads accent.visited, which white-blue leaves to accent.default.
+  assert.equal(sources(trilium.used)['accent.visited'], 'fallback accent.default');
+  assert.match(css, /--badge-execute-background-color: var\(--theme-accent-visited\) !important;/);
+  // The shared defaults: spacing and corners, which white-blue does not give.
+  for (const path of ['metrics.space.1', 'metrics.radius.small']) assert.equal(sources(trilium.used)[path], 'default', path);
+});
+
+test('trilium: the dark scheme is a media query, and the popup shadow opacity is the floating shadow\'s alpha', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const css = build(sheet, 'trilium').file('Halon.css');
+  const media = css.indexOf('@media (prefers-color-scheme: dark) {');
+  const [light, dark] = ['light', 'dark'].map((s) => text(sheet, s, 'surface.root'));
+  assert.notEqual(light, dark);
+  assert.match(css.slice(0, media), new RegExp(`--theme-surface-root: ${light};`));
+  assert.match(css.slice(media).split('}')[0], new RegExp(`--theme-surface-root: ${dark};`));
+  const alpha = (s) => render(parse('{{ shadow.floating | alpha }}', 't'), sheet, s);
+  assert.match(css.slice(0, media), new RegExp(`--dropdown-shadow-opacity: ${alpha('light')} !important;`));
+  assert.match(css.slice(media).split('}')[0], new RegExp(`--dropdown-shadow-opacity: ${alpha('dark')} !important;`));
 });
 
 test('lightdm: each block of tokens.css holds its own scheme', () => {

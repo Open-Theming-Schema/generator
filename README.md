@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has three targets, `qt`,
-`steam` and `lightdm`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has four targets, `qt`,
+`steam`, `lightdm` and `trilium`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -169,6 +169,7 @@ errors. Each names the template, the line and the placeholder, such as
 | [`qt`](templates/qt/) | Per scheme: a Qt style sheet to load over the Fusion style, colour schemes for qt5ct and qt6ct (`colors/qt5ct/`, `colors/qt6ct/`), and the indicator images the style sheet names (`assets/<scheme>/`). |
 | [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
 | [`lightdm`](templates/lightdm/) | A login screen theme for [web-greeter](https://github.com/JezerM/web-greeter), a LightDM greeter that draws with a web engine: a theme folder holding `index.yml`, `index.html`, `greeter.js`, `style.css` and `tokens.css`, which holds both schemes. |
+| [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
@@ -184,6 +185,11 @@ an image in the accent colour. The web engine of some greeter builds is too old 
 `prefers-color-scheme` media query, and both again on a `data-scheme` attribute that the greeter's scheme button
 sets. The page's icons are inline SVG, so the theme needs no font or image file. PROVISIONAL: the greeter keeps
 the scheme button's choice in `localStorage` under the key `greeter-scheme`.
+
+The `trilium` target sets the variables Trilium defines for a theme, under Trilium's own names, from variables
+named after the roles the same way, and writes rules by selector where Trilium has no variable. The dark scheme
+is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. PROVISIONAL: the
+schema has no role for a second, distinct badge colour, so the "execute" badge reads `accent.visited`.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.

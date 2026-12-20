@@ -1,7 +1,7 @@
 # Halon fixtures
 
-The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam` and `lightdm` targets built
-from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm` and `trilium`
+targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -15,9 +15,9 @@ same two roles in its own sheet: the file equals `halon/halon.otheme.json` at Ha
 byte.
 
 The `qt` and `steam` files under `expected/` equalled the Halon style's own build at Halon commit `c7495f7`
-(generator pull request #1), apart from the banner line that names the build. The `lightdm` templates, before
-their comments and variable names were made neutral, wrote Halon's `lightdm/` theme files byte for byte at Halon
-commit `61933b1`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
+(generator pull request #1), apart from the banner line that names the build. The `lightdm` and `trilium` templates,
+before their comments and variable names were made neutral, wrote Halon's `lightdm/` theme files and its
+`trilium/halon.css` byte for byte at Halon commit `61933b1`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh
 node tests/update-snapshots.mjs
