@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has seven targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms`, `firefox` and `vscode`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has eight targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode` and `tilix`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -153,6 +153,7 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `argb [<opacity>]` | colour | `#aarrggbb`, alpha first and always present, as Qt colour scheme files want it. The optional opacity multiplies the alpha. PROVISIONAL. |
 | `in <scheme>` | anything | The token read in the named scheme, such as `in dark`, whatever scheme is being written, so one file can hold both schemes without CSS `light-dark()`. It must be the first filter, and cannot be used with `light-dark`. PROVISIONAL. |
 | `alpha` | colour | The colour's alpha to two places, such as `0.20`. PROVISIONAL. |
+| `upper` | anything | The value's text in upper case, such as `#2563EB` from `hex \| upper`. PROVISIONAL. |
 | `uri` | anything | The value's text, percent-encoded for use inside a URL, such as `%232563eb` from `hex \| uri` in a `data:` URI. PROVISIONAL. |
 | `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
 
@@ -173,6 +174,7 @@ errors. Each names the template, the line and the placeholder, such as
 | [`firefox`](templates/firefox/) | A theme for Firefox: a static theme add-on, `manifest.json` and its `icon.svg`, holding both schemes, and `userChrome.css`, an optional sheet for the profile's `chrome/` folder that sets the sizes a theme add-on cannot. |
 | [`lmms`](templates/lmms/) | A theme for the [LMMS](https://lmms.io) digital audio workstation: per scheme, a folder holding `style.css`, to choose as the theme directory in LMMS's settings. |
 | [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
+| [`tilix`](templates/tilix/) | A colour scheme for the [Tilix](https://github.com/gnunn1/tilix) terminal: per scheme, `<style name>.json` (`<style name>-Dark.json` for the dark scheme), to put in `~/.config/tilix/schemes/`. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target started as the build of the Halon style: its templates are Halon's build for that program, with
@@ -221,6 +223,12 @@ comments and names still take the accent, tertiary and heading text) and keeps i
 manifest's `name` is `color-theme` and its `version` `1.0.0` for every style, and it has no publisher: VS Code
 loads a folder without one, and the marketplace needs one. The style's name is written into both files as it
 is, so a name holding a double quote makes them invalid JSON.
+
+The `tilix` target writes one colour scheme per scheme, its colours in upper-case hex. The terminal is a
+content surface: the body text on `surface.default`, the cursor and the selection `accent.default` behind
+`text.on-fill`, and the badge `accent.visited`. Its sixteen palette colours are the `terminal` roles, which are
+optional: a sheet without them writes an empty palette, and Tilix, which needs all sixteen, will not load the
+scheme.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
