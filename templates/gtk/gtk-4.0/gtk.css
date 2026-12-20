@@ -1,0 +1,15 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }}, {{ $scheme }} scheme, for GTK 4 and libadwaita. Written by the Open Theming Schema generator
+ * from the style's token sheet; do not edit, rebuild it.
+ *
+ * GTK uses a theme's sheet in place of its own. This one starts from GTK's own sheet with its colours, shadows
+ * and gradients taken out (shared/base/), so every widget keeps GTK's geometry and no stock colour, then adds
+ * the scheme's colours, libadwaita's named colours, the indicator glyphs, the widget rules and the focus ring.
+ */
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/base/default4-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_tokens-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_adwaita-map.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_icons-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_components.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_gtk4-focus.css");

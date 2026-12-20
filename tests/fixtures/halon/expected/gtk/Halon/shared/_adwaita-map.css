@@ -1,0 +1,72 @@
+/* libadwaita's named colours, each set from a role. Contains no colours: every value
+   is a colour the token file imported before this one defines.
+
+   libadwaita splits every status colour into a *_bg_color (the fill), a *_fg_color
+   (text on that fill) and a bare *_color (the same status drawn as text or an icon on
+   a surface), as the schema's status roles do, so each maps to one role. */
+
+/* Windows and views */
+@define-color window_bg_color              @theme-surface-default;
+@define-color window_fg_color              @theme-text-body;
+@define-color view_bg_color                @theme-surface-default;
+@define-color view_fg_color                @theme-text-body;
+
+/* Application chrome — the secondary surface */
+@define-color headerbar_bg_color           @theme-surface-secondary;
+@define-color headerbar_fg_color           @theme-text-body;
+@define-color headerbar_border_color       @theme-border-default;
+@define-color headerbar_backdrop_color     @theme-surface-secondary;
+@define-color headerbar_shade_color        alpha(@theme-shadow-base, 0.36);
+@define-color headerbar_darker_shade_color alpha(@theme-shadow-base, 0.9);
+
+/* Sidebars sit one step off the content surface */
+@define-color sidebar_bg_color             @theme-surface-secondary;
+@define-color sidebar_fg_color             @theme-text-body;
+@define-color sidebar_backdrop_color       @theme-surface-secondary;
+@define-color sidebar_border_color         @theme-border-default;
+@define-color sidebar_shade_color          alpha(@theme-shadow-base, 0.07);
+
+@define-color secondary_sidebar_bg_color        @theme-surface-secondary;
+@define-color secondary_sidebar_fg_color        @theme-text-body;
+@define-color secondary_sidebar_backdrop_color  @theme-surface-secondary;
+@define-color secondary_sidebar_border_color    @theme-border-default;
+@define-color secondary_sidebar_shade_color     alpha(@theme-shadow-base, 0.07);
+
+/* Raised containers */
+@define-color card_bg_color                @theme-surface-default;
+@define-color card_fg_color                @theme-text-body;
+@define-color card_shade_color             alpha(@theme-shadow-base, 0.07);
+@define-color dialog_bg_color              @theme-surface-default;
+@define-color dialog_fg_color              @theme-text-body;
+@define-color popover_bg_color             @theme-surface-default;
+@define-color popover_fg_color             @theme-text-body;
+@define-color popover_shade_color          alpha(@theme-shadow-base, 0.07);
+@define-color thumbnail_bg_color           @theme-surface-default;
+@define-color thumbnail_fg_color           @theme-text-body;
+
+@define-color shade_color                  alpha(@theme-shadow-base, 0.07);
+@define-color scrollbar_outline_color      @theme-border-default;
+
+/* Accent — bg is the fill, fg is text on that fill, bare is the accent as text */
+@define-color accent_bg_color              @theme-accent-default;
+@define-color accent_fg_color              @theme-text-on-fill;
+@define-color accent_color                 @theme-accent-default;
+
+@define-color destructive_bg_color         @theme-status-danger;
+@define-color destructive_fg_color         @theme-text-on-fill;
+@define-color destructive_color            @theme-status-danger;
+
+@define-color success_bg_color             @theme-status-success;
+@define-color success_fg_color             @theme-text-on-fill;
+@define-color success_color                @theme-status-success;
+
+/* The one triplet where fg is not the text on a fill and the bare colour is not the
+   fill: the warning fill takes the text for light fills, and its text colour is the
+   warning text role. */
+@define-color warning_bg_color             @theme-status-warning;
+@define-color warning_fg_color             @theme-text-on-light;
+@define-color warning_color                @theme-status-warning-text;
+
+@define-color error_bg_color               @theme-status-danger;
+@define-color error_fg_color               @theme-text-on-fill;
+@define-color error_color                  @theme-status-danger;

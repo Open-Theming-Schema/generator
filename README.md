@@ -3,9 +3,9 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has ten targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix`, `base16` and `cinnamon`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
-for GTK and icon themes are planned and not started.
+**Status: first working version.** It reads sheets written to schema 0.1 and has eleven targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix`, `base16`, `cinnamon` and `gtk`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. A target
+for icon themes is planned and not started.
 
 It is one implementation of the schema, not a part of it. A program can read token sheets without this
 generator.
@@ -175,13 +175,15 @@ errors. Each names the template, the line and the placeholder, such as
 | [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
 | [`tilix`](templates/tilix/) | A colour scheme for the [Tilix](https://github.com/gnunn1/tilix) terminal: per scheme, `<style name>.json` (`<style name>-Dark.json` for the dark scheme), to put in `~/.config/tilix/schemes/`. |
 | [`base16`](templates/base16/) | A [base16](https://github.com/tinted-theming/home) colour scheme, for [Stylix](https://github.com/nix-community/stylix) and the other tools that build themes from one: per scheme, `<style name>.yaml` (`<style name>-Dark.yaml` for the dark scheme). |
-| [`cinnamon`](templates/cinnamon/) | A theme for the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop: per scheme, a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), holding `index.theme` and `cinnamon/`, with `cinnamon.css` and the fourteen images it names, to put in `~/.themes/`. Its output is under GPL-2.0-or-later: see below. |
+| [`cinnamon`](templates/cinnamon/) | A theme for the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop: per scheme, `cinnamon/` in a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), with `cinnamon.css` and the fourteen images it names, to put in `~/.themes/`. The folder's `index.theme` is the `gtk` target's. Its output is under GPL-2.0-or-later: see below. |
+| [`gtk`](templates/gtk/) | A theme for [GTK](https://gitlab.gnome.org/GNOME/gtk) 3, GTK 4 and libadwaita: per scheme, a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), holding `index.theme`, `gtk-3.0/` and `gtk-4.0/` (each with `gtk.css` and `gtk-dark.css`), and in the light scheme's folder `shared/`, which the entry files of both folders import. To put in `~/.themes/`, beside the `cinnamon` target's output. Its output is under LGPL-2.1-or-later: see below. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target but `base16` started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
 what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
-The stripped stock sheet in the `cinnamon` target is not Halon's text but Cinnamon's, and keeps Cinnamon's licence.
+The stripped stock sheets in the `cinnamon` and `gtk` targets are not Halon's text but Cinnamon's and GTK's, and keep
+their programs' licences.
 
 The `steam` target declares one CSS variable per role it uses, named `--theme-` and the role path with dots as
 dashes, such as `--theme-surface-default` or `--theme-text-on-navigation-hover`, and `--theme-color-scheme`,
@@ -279,8 +281,30 @@ GPL-2.0-or-later, so every theme this target writes is under that licence too, w
 states. The panel, tooltips, notifications and OSDs read the `shell` roles, which are optional with no
 default: a sheet without them leaves those lines out, and those surfaces take no colour. The images are the
 stock sheet's own file names (`checkbox.svg`, `toggle-on.svg`, `close.svg` and so on), so the stock rules that
-name them draw the style's images. `index.theme` names the theme folder as the GTK and window manager theme,
-for the GTK target to fill.
+name them draw the style's images. The theme folder's `index.theme` is written by the `gtk` target; built
+into the same folder, the two targets write no file in common and give a whole theme.
+
+The `gtk` target writes a whole GTK theme the same way. GTK uses a named theme's sheet in place of its own,
+so each scheme's entry files (`gtk-3.0/gtk.css` and `gtk-4.0/gtk.css`) import, first, GTK's own theme sheet with
+its paint taken out, kept in the target as [`stock/`](templates/gtk/stock/): GTK 3.24.52's Adwaita sheets and
+GTK 4.22.4's Default sheets, light and dark, written to `shared/base/` as `adwaita3-<scheme>.css` and
+`default4-<scheme>.css` after a banner. The base sheets are GTK's text, under GTK's licence,
+LGPL-2.1-or-later, and the target's `outputLicense` states it for everything it writes. After the base, the
+entry files import the scheme's colours (`shared/_tokens-<scheme>.css`), the widget rules
+(`shared/_components.css`), the indicator glyphs of checks and radios (`shared/_icons-<scheme>.css` and the
+images in `shared/icons/`, drawn in `text.on-fill`), and per toolkit `shared/_gtk3-metrics.css` (GTK 3's style
+properties and focus ring width) or `shared/_adwaita-map.css` (libadwaita's named colours, each set from a
+role) and `shared/_gtk4-focus.css` (GTK 4's focus ring width). GTK has no variables, so the colours are GTK
+named colours, one per role, named `theme-` and the role path with dashes, such as `@theme-surface-default`,
+which the rules and the libadwaita map read; GTK's own named colours (`theme_bg_color`, `wm_title` and so
+on) are set from them in `_components.css`. GTK 3 CSS cannot look up a size, so the sizes that are roles are
+written into the rules as values. `gtk-dark.css`, which GTK loads when an application or the desktop asks
+for a dark theme, imports the dark scheme's files. The shared files are written once, into the light
+scheme's folder, and the dark folder's entry files import them from there, so the dark theme needs the light
+theme's folder beside it. The optional `shell` and `syntax` colours are left out when the sheet has none; no
+rule reads them. The sizes particular to one widget (scroll bar, progress bar, switch and slider handles,
+paddings, shadow offsets), the opacities of disabled and dimmed widgets and the alpha of tinted fills and of
+libadwaita's shades are literals in the templates.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
@@ -296,11 +320,27 @@ node tools/strip-stock-css.mjs --rules templates/cinnamon/stock/strip.json --ver
   --out templates/cinnamon/stock/cinnamon-6.8.6.css <path to Cinnamon's share/cinnamon/theme/cinnamon.css>
 ```
 
-The rules file names the program, the file and its licence, and lists what to strip: the properties removed
-whole (`remove`), the border shorthands reduced to their width (`borders`), and whether the `background`
-shorthand keeps only its image (`background`). The tool writes the stripped sheet after a header of template
-comments, which name the program, its version and its licence and write nothing. A new version gets a new
-file; the manifest names the one it uses.
+GTK keeps its theme sheets in its library's resources, not as files. The `gtk` target's sheets were made from
+the four that Halon extracted from GTK 3.24.52 and GTK 4.22.4, which equal byte for byte the resources
+`/org/gtk/libgtk/theme/Adwaita/gtk-contained.css` and `gtk-contained-dark.css` of GTK 3.24.52 (and that
+version's `gtk/theme/Adwaita/` files in GTK's repository) and `/org/gtk/libgtk/theme/Default/Default-light.css`
+and `Default-dark.css` of GTK 4.22.4. `--file` names the resource in the header:
+
+```sh
+node tools/strip-stock-css.mjs --rules templates/gtk/stock/strip.json --version 4.22.4 \
+  --file "resource /org/gtk/libgtk/theme/Default/Default-light.css" \
+  --out templates/gtk/stock/gtk-4.22.4-light.css <path to the extracted Default-light.css>
+```
+
+The rules file names the program, the file and its licence, and lists what to strip, in this order: whether
+comments go (`comments`), the at-rules removed whole (`atRules`, such as GTK's `@define-color`), the
+properties removed whole (`remove`), how the `background` shorthand keeps only its image (`background`, with
+the image functions it keeps in `images` and, for GTK, the functions that paint in `painted`), the
+declarations that name an image the target does not ship (`dropUrls`), the shorthands kept without their
+colour literals (`colourless`), and the border shorthands reduced to their width (`borders`). The tool fails,
+listing the values, when a colour literal survives in a declaration's value. It writes the stripped sheet
+after a header of template comments, which name the program, its version and its licence and write nothing.
+A new version gets a new file; the manifest names the one it uses.
 
 ## Tests
 
@@ -336,7 +376,7 @@ by tests. Commits say so in an `Assisted-by:` trailer.
 The generator is under the [Mozilla Public License 2.0](LICENSE). The templates in [`templates/`](templates/),
 whose text ends up inside the themes the generator writes, are under the [MIT licence](templates/LICENSE), so a
 generated theme carries no conditions from this project. The exception is the stripped stock sheets, such as
-[`templates/cinnamon/stock/`](templates/cinnamon/stock/): each is a program's own sheet, changed, and stays
+[`templates/cinnamon/stock/`](templates/cinnamon/stock/) and [`templates/gtk/stock/`](templates/gtk/stock/): each is a program's own sheet, changed, and stays
 under that program's licence, as the `NOTICE` beside it says, and so does every theme built from it. The tool
 in [`tools/`](tools/) is under the MPL-2.0 with the engine. The role lists in [`roles/`](roles/) are copies
 from the schema repository, under its MIT licence. The files in `tests/fixtures/` are test data under

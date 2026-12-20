@@ -1,0 +1,17 @@
+gtk-3.24.52-light.css and gtk-3.24.52-dark.css are GTK 3.24.52's own Adwaita theme sheets, the resources
+/org/gtk/libgtk/theme/Adwaita/gtk-contained.css and gtk-contained-dark.css, which are
+gtk/theme/Adwaita/gtk-contained.css and gtk-contained-dark.css in GTK's repository at tag 3.24.52.
+gtk-4.22.4-light.css and gtk-4.22.4-dark.css are GTK 4.22.4's own Default theme sheets, the resources
+/org/gtk/libgtk/theme/Default/Default-light.css and Default-dark.css, which GTK builds from
+gtk/theme/Default/ in its repository (https://gitlab.gnome.org/GNOME/gtk). Each has its colours, shadows and
+gradients taken out by tools/strip-stock-css.mjs and the rules in strip.json. They are not under this
+repository's licences.
+
+GTK is distributed under the terms of the GNU Lesser General Public License, version 2.1 or any later version
+(SPDX: LGPL-2.1-or-later), as the license field of its meson.build states at both versions and its README
+states at 4.22.4 (at 3.24.52 the README names the GNU LGPL); the theme's source files carry no licence header
+of their own. COPYING is GTK's COPYING, the same file at both versions, which holds the text of the GNU Library
+General Public License, version 2. The stripped sheets keep that licence, and so does every GTK theme the generator writes, since
+each holds them.
+
+strip.json, this NOTICE and the generator's own files are not part of GTK.

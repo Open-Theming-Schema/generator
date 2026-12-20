@@ -1,0 +1,14 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }}, {{ $scheme }} scheme, for GTK 3. Written by the Open Theming Schema generator from the style's
+ * token sheet; do not edit, rebuild it.
+ *
+ * GTK uses a theme's sheet in place of its own. This one starts from GTK's own sheet with its colours, shadows
+ * and gradients taken out (shared/base/), so every widget keeps GTK's geometry and no stock colour, then adds
+ * the scheme's colours, the GTK 3 metrics, the indicator glyphs and the widget rules.
+ */
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/base/adwaita3-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_tokens-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_gtk3-metrics.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_icons-{{ $scheme }}.css");
+@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_components.css");

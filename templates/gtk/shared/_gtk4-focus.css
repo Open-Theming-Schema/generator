@@ -1,0 +1,19 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* The focus ring's width for GTK 4. GTK 4 draws an outline whenever it has a
+   width, so the width is held at zero and given only to the widget showing
+   keyboard focus. GTK 3 cannot parse :focus-visible, so this file is imported
+   only by the gtk-4.0 entry points; GTK 3's width is in _gtk3-metrics.css. */
+
+* {
+    outline-width: 0;
+}
+
+*:focus-visible {
+    outline-width: {{ metrics.focus-ring.width }};
+}
+
+/* A text field draws its own ring on focus; the text node inside it does not. */
+text:focus-visible {
+    outline-width: 0;
+}

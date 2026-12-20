@@ -1,0 +1,13 @@
+/* Halon, light scheme, for GTK 4 and libadwaita. Written by the Open Theming Schema generator
+ * from the style's token sheet; do not edit, rebuild it.
+ *
+ * GTK uses a theme's sheet in place of its own. This one starts from GTK's own sheet with its colours, shadows
+ * and gradients taken out (shared/base/), so every widget keeps GTK's geometry and no stock colour, then adds
+ * the scheme's colours, libadwaita's named colours, the indicator glyphs, the widget rules and the focus ring.
+ */
+@import url("../shared/base/default4-light.css");
+@import url("../shared/_tokens-light.css");
+@import url("../shared/_adwaita-map.css");
+@import url("../shared/_icons-light.css");
+@import url("../shared/_components.css");
+@import url("../shared/_gtk4-focus.css");

@@ -1,0 +1,8 @@
+/* White Blue, dark scheme: the indicator glyphs of checks and radios, for GTK 3 and GTK 4, whose
+ * images are drawn in the text colour on a fill. Written by the Open Theming Schema generator; do not edit,
+ * rebuild it. url() icon sources work in GTK 3 and GTK 4 alike. */
+
+check:checked { -gtk-icon-source: url("icons/check-dark.svg"); }
+check:indeterminate { -gtk-icon-source: url("icons/dash-dark.svg"); }
+radio:checked { -gtk-icon-source: url("icons/dot-dark.svg"); }
+radio:indeterminate { -gtk-icon-source: url("icons/dash-dark.svg"); }

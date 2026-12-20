@@ -1,0 +1,53 @@
+/* White Blue, light scheme: the colours of the schema's roles, as GTK named colours. Written by the
+   Open Theming Schema generator from the style's token sheet; do not edit, rebuild it. GTK has no var() or
+   light-dark(), so the two schemes are two files. */
+
+/* Surfaces */
+@define-color theme-surface-root             #ffffff;
+@define-color theme-surface-default          #ffffff;
+@define-color theme-surface-secondary        #ffffff;
+@define-color theme-surface-navigation       #ffffff;
+@define-color theme-surface-navigation-hover #00acff;
+@define-color theme-surface-overlay          #222222;
+@define-color theme-surface-selected         #00acff;
+
+/* Shell chrome */
+
+/* Text on surfaces */
+@define-color theme-text-heading             #00acff;
+@define-color theme-text-body                #222222;
+@define-color theme-text-secondary           #222222;
+@define-color theme-text-tertiary            #222222;
+@define-color theme-text-on-navigation       #222222;
+
+/* Text on fills */
+@define-color theme-text-on-fill             #ffffff;
+@define-color theme-text-on-light            #222222;
+
+/* Lines */
+@define-color theme-border-default           #ededed;
+@define-color theme-border-hover             #ededed;
+@define-color theme-border-control           #8792a3;
+@define-color theme-border-focus             #00acff;
+
+/* Interaction */
+@define-color theme-accent-default           #00acff;
+@define-color theme-accent-focus-ring        #00acff;
+@define-color theme-accent-visited           #00acff;
+
+/* Syntax */
+
+/* Status */
+@define-color theme-status-success           #00acff;
+@define-color theme-status-warning           #00acff;
+@define-color theme-status-warning-text      #00acff;
+@define-color theme-status-danger            #00acff;
+@define-color theme-status-info              #00acff;
+
+/* Elevation */
+@define-color theme-shadow-base              #222222;
+@define-color theme-shadow-item              #222222;
+@define-color theme-shadow-card              #222222;
+@define-color theme-shadow-tab               #222222;
+@define-color theme-shadow-floating          #222222;
+@define-color theme-shadow-modal             #222222;

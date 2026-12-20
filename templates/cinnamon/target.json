@@ -1,6 +1,6 @@
 {
   "name": "cinnamon",
-  "description": "A theme for the Cinnamon desktop: per scheme, a theme folder holding index.theme and cinnamon/, with cinnamon.css (Cinnamon 6.8.6 stock sheet with its paint stripped, then the style rules) and the images it names.",
+  "description": "A theme for the Cinnamon desktop: per scheme, cinnamon/ in a theme folder, with cinnamon.css (Cinnamon 6.8.6 stock sheet with its paint stripped, then the style rules) and the images it names. The gtk target writes the same folder's index.theme and GTK files.",
   "outputLicense": "GPL-2.0-or-later",
   "needs": [],
   "files": [
@@ -67,10 +67,6 @@
     {
       "template": "assets/trash-icon.svg",
       "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/trash-icon.svg"
-    },
-    {
-      "template": "index.theme",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/index.theme"
     }
   ]
 }
