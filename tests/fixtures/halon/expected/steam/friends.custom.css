@@ -4,44 +4,45 @@
 /* The colours of both schemes, as light-dark() pairs. The rules below name
    colours only through these variables. */
 :root {
-    color-scheme: var(--halon-color-scheme, light dark);
+    color-scheme: var(--theme-color-scheme, light dark);
 
-    --halon-surface-root: light-dark(#f1f5f9, #060b14);
-    --halon-surface-default: light-dark(#ffffff, #16213a);
-    --halon-surface-secondary: light-dark(#f1f5f9, #060b14);
-    --halon-surface-navigation: light-dark(#f1f5f9, #060b14);
-    --halon-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
-    --halon-surface-overlay: rgba(15, 23, 42, 0.40);
-    --halon-surface-shell: light-dark(#f1f5f9, #16213a);
-    --halon-surface-shell-hover: light-dark(#e2e8f0, #1f2c4a);
-    --halon-surface-shell-card: light-dark(#ffffff, #2a3a5e);
-    --halon-text-heading: light-dark(#0f172a, #f8fafc);
-    --halon-text-body: light-dark(#1a1a2e, #e2e8f0);
-    --halon-text-secondary: light-dark(#475569, #cbd5e1);
-    --halon-text-tertiary: light-dark(#64748b, #94a3b8);
-    --halon-text-on-navigation: light-dark(#475569, #ffffff);
-    --halon-text-on-fill: light-dark(#ffffff, #0b1220);
-    --halon-text-on-light: #0f172a;
-    --halon-border-default: light-dark(#e2e8f0, #334155);
-    --halon-border-hover: light-dark(#cbd5e1, #475569);
-    --halon-border-control: light-dark(#8792a3, #64748b);
-    --halon-accent: light-dark(#2563eb, #60a5fa);
-    --halon-focus-ring: light-dark(rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.28));
-    --halon-border-focus: light-dark(#2563eb, #60a5fa);
-    --halon-syntax-type: light-dark(#0e7490, #22d3ee);
-    --halon-syntax-string: light-dark(#15803d, #4ade80);
-    --halon-syntax-number: light-dark(#a16207, #fcd34d);
-    --halon-status-success: light-dark(#047857, #10b981);
-    --halon-status-warning: #f59e0b;
-    --halon-status-warning-text: light-dark(#c2410c, #f59e0b);
-    --halon-status-danger: light-dark(#dc2626, #f87171);
-    --halon-badge-experimental: light-dark(#7c3aed, #a78bfa);
-    --halon-shadow-base: #0f172a;
-    --halon-shadow-item: light-dark(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.50));
-    --halon-shadow-card: light-dark(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.27));
-    --halon-shadow-tab: light-dark(rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.50));
-    --halon-shadow-floating: light-dark(rgba(15, 23, 42, 0.20), rgba(15, 23, 42, 0.60));
-    --halon-shadow-modal: light-dark(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.70));
+    --theme-surface-root: light-dark(#f1f5f9, #060b14);
+    --theme-surface-default: light-dark(#ffffff, #16213a);
+    --theme-surface-secondary: light-dark(#f1f5f9, #060b14);
+    --theme-surface-navigation: light-dark(#f1f5f9, #060b14);
+    --theme-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
+    --theme-surface-overlay: rgba(15, 23, 42, 0.40);
+    --theme-shell-default: light-dark(#f1f5f9, #16213a);
+    --theme-shell-hover: light-dark(#e2e8f0, #1f2c4a);
+    --theme-shell-card: light-dark(#ffffff, #2a3a5e);
+    --theme-text-heading: light-dark(#0f172a, #f8fafc);
+    --theme-text-body: light-dark(#1a1a2e, #e2e8f0);
+    --theme-text-secondary: light-dark(#475569, #cbd5e1);
+    --theme-text-tertiary: light-dark(#64748b, #94a3b8);
+    --theme-text-on-navigation: light-dark(#475569, #ffffff);
+    --theme-text-on-navigation-hover: light-dark(#0f172a, #f8fafc);
+    --theme-text-on-fill: light-dark(#ffffff, #0b1220);
+    --theme-text-on-light: #0f172a;
+    --theme-border-default: light-dark(#e2e8f0, #334155);
+    --theme-border-hover: light-dark(#cbd5e1, #475569);
+    --theme-border-control: light-dark(#8792a3, #64748b);
+    --theme-accent-default: light-dark(#2563eb, #60a5fa);
+    --theme-accent-focus-ring: light-dark(rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.28));
+    --theme-border-focus: light-dark(#2563eb, #60a5fa);
+    --theme-syntax-type: light-dark(#0e7490, #22d3ee);
+    --theme-syntax-string: light-dark(#15803d, #4ade80);
+    --theme-syntax-number: light-dark(#a16207, #fcd34d);
+    --theme-status-success: light-dark(#047857, #10b981);
+    --theme-status-warning: #f59e0b;
+    --theme-status-warning-text: light-dark(#c2410c, #f59e0b);
+    --theme-status-danger: light-dark(#dc2626, #f87171);
+    --theme-accent-visited: light-dark(#7c3aed, #a78bfa);
+    --theme-shadow-base: #0f172a;
+    --theme-shadow-item: light-dark(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.50));
+    --theme-shadow-card: light-dark(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.27));
+    --theme-shadow-tab: light-dark(rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.50));
+    --theme-shadow-floating: light-dark(rgba(15, 23, 42, 0.20), rgba(15, 23, 42, 0.60));
+    --theme-shadow-modal: light-dark(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.70));
 }
 
 /* ==========================================================================
@@ -49,7 +50,7 @@
    ========================================================================== */
 
 body {
-    color: var(--halon-text-body);
+    color: var(--theme-text-body);
 }
 
 /* A transparent track. The thumb is inset by a 3px transparent border, so it
@@ -67,18 +68,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--halon-border-hover) !important;
+    background-color: var(--theme-border-hover) !important;
     background-clip: padding-box !important;
     border: 3px solid transparent !important;
     border-radius: 3px !important;           /* half the thumb's thickness */
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--halon-text-tertiary) !important;
+    background-color: var(--theme-text-tertiary) !important;
 }
 
 ::selection {
-    background: var(--halon-focus-ring);
+    background: var(--theme-accent-focus-ring);
 }
 
 /* ==========================================================================
@@ -90,10 +91,10 @@ button.DialogButton {
     box-sizing: border-box !important;
     min-height: 32px !important;
     padding: 8px 14px !important;
-    border: 1px solid var(--halon-border-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 4px !important;
     background: transparent !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-family: inherit !important;
     font-size: 13px !important;
     font-weight: 500 !important;
@@ -112,20 +113,20 @@ button.DialogButton::before {
 
 button.DialogButton:hover,
 button.DialogButton.gpfocus {
-    border-color: var(--halon-accent) !important;
+    border-color: var(--theme-accent-default) !important;
     background: transparent !important;
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 button.DialogButton:enabled:active,
 button.DialogButton:enabled:active:hover,
 button.DialogButton:enabled:active.gpfocus {
-    background: var(--halon-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
     box-shadow: none !important;
 }
 
 button.DialogButton:focus-visible {
-    outline: 3px solid var(--halon-focus-ring) !important;
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
     outline-offset: 1px !important;
 }
 
@@ -134,8 +135,8 @@ button.DialogButton:disabled:hover,
 button.DialogButton.Disabled,
 button.DialogButton.Disabled:hover {
     background: transparent !important;
-    border-color: var(--halon-border-default) !important;
-    color: var(--halon-text-body) !important;
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-body) !important;
     opacity: .5 !important;
 }
 
@@ -146,9 +147,9 @@ button.DialogButton.Primary:hover,
 button.DialogButton.Primary.gpfocus:not(.Disabled),
 button.DialogButton.Primary:enabled:active,
 button.DialogButton.Primary:enabled:hover:active {
-    background: var(--halon-accent) !important;
-    border-color: var(--halon-accent) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 button.DialogButton.Primary:hover,
@@ -164,9 +165,9 @@ button.DialogButton.GreenPlay.gpfocus,
 button.DialogButton.GreenPlay:active,
 button.DialogButton.GreenPlay:active:hover,
 button.DialogButton.GreenPlay:active.gpfocus {
-    background: var(--halon-accent) !important;
-    border-color: var(--halon-accent) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 button.DialogButton.GreenPlay:hover,
@@ -178,14 +179,14 @@ button.DialogButton.GreenPlay.gpfocus {
 button.DialogButton.Secondary,
 button.DialogButton.Secondary.Off {
     border-color: transparent !important;
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     box-shadow: none !important;
 }
 
 button.DialogButton.Secondary:hover,
 button.DialogButton.Secondary.gpfocus {
-    border-color: var(--halon-border-default) !important;
-    color: var(--halon-text-heading) !important;
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 button.DialogButton.DialogButtonTall {
@@ -195,7 +196,7 @@ button.DialogButton.DialogButtonTall {
 button.TextButton,
 button.TextButton:hover,
 button.TextButton.gpfocus {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
     border: none !important;
     background: transparent !important;
 }
@@ -220,10 +221,10 @@ button.TextButton:hover {
 .DialogTextInputBase,
 ._DialogInputContainer {
     box-sizing: border-box !important;
-    background: var(--halon-surface-default) !important;
-    border: 1px solid var(--halon-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 4px !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-family: inherit !important;
     font-size: 13px !important;
     font-weight: 400 !important;
@@ -238,7 +239,7 @@ button.TextButton:hover {
 
 .DialogTextInputBase:hover,
 ._DialogInputContainer:hover {
-    border-color: var(--halon-border-focus) !important;
+    border-color: var(--theme-border-focus) !important;
 }
 
 .DialogTextInputBase:focus,
@@ -246,8 +247,8 @@ button.TextButton:hover {
 ._DialogInputContainer:focus,
 ._DialogInputContainer:focus-within,
 .DialogInput_Wrapper > input.DialogInput:focus {
-    border-color: var(--halon-accent) !important;
-    outline: 3px solid var(--halon-focus-ring) !important;
+    border-color: var(--theme-accent-default) !important;
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
     outline-offset: -1px !important;
 }
 
@@ -255,25 +256,25 @@ input.DialogInput,
 textarea.DialogInput {
     background: transparent !important;
     border: none !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .DialogInputPlaceholder::placeholder,
 .DialogInputPlaceholder::-webkit-input-placeholder {
-    color: var(--halon-text-tertiary) !important;
+    color: var(--theme-text-tertiary) !important;
     font-style: normal !important;
 }
 
 .DialogInput_ClearAction .SVGIcon_X_Line line {
-    stroke: var(--halon-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 .DialogInput_ClearAction:hover .SVGIcon_X_Line line {
-    stroke: var(--halon-text-heading) !important;
+    stroke: var(--theme-text-heading) !important;
 }
 
 .DialogInputRequirementLabel {
-    color: var(--halon-status-danger) !important;
+    color: var(--theme-status-danger) !important;
 }
 
 /* ==========================================================================
@@ -288,24 +289,24 @@ textarea.DialogInput {
 }
 
 .DialogDropDown:hover {
-    border-color: var(--halon-accent) !important;
+    border-color: var(--theme-accent-default) !important;
     box-shadow: none !important;
 }
 
 .DialogDropDown.Active,
 .DialogDropDown._DialogInputContainer.Active {
-    border-color: var(--halon-accent) !important;
+    border-color: var(--theme-accent-default) !important;
 }
 
 .DialogDropDown.Disabled,
 .DialogDropDown.Disabled:hover {
-    border-color: var(--halon-border-default) !important;
+    border-color: var(--theme-border-default) !important;
     opacity: .5 !important;
     box-shadow: none !important;
 }
 
 .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
-    fill: var(--halon-text-secondary) !important;
+    fill: var(--theme-text-secondary) !important;
 }
 
 /* ==========================================================================
@@ -315,37 +316,37 @@ textarea.DialogInput {
 
 .DialogCheckbox {
     box-sizing: border-box !important;
-    background-color: var(--halon-surface-default) !important;
-    border: 1px solid var(--halon-border-control) !important;
+    background-color: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-control) !important;
     border-radius: 4px !important;
     box-shadow: none !important;
 }
 
 .DialogCheckbox_Container:hover .DialogCheckbox {
-    border-color: var(--halon-accent) !important;
+    border-color: var(--theme-accent-default) !important;
 }
 
 .DialogCheckbox .SVGIcon_DialogCheck,
 .DialogCheck {
-    color: var(--halon-accent) !important;
-    fill: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
+    fill: var(--theme-accent-default) !important;
 }
 
 .DialogRoundCheckboxField_OuterCircle {
-    border-color: var(--halon-border-control) !important;
-    background: var(--halon-surface-default) !important;
+    border-color: var(--theme-border-control) !important;
+    background: var(--theme-surface-default) !important;
 }
 
 .DialogRoundCheckboxField_InnerCircle {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 /* Steam's switch is a two-cell segmented control rather than a slider. */
 .DialogToggleField_Control {
-    background: var(--halon-surface-secondary) !important;
-    border: 1px solid var(--halon-border-control) !important;
+    background: var(--theme-surface-secondary) !important;
+    border: 1px solid var(--theme-border-control) !important;
     border-radius: 4px !important;
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     font-size: 11px !important;
     overflow: hidden !important;
 }
@@ -354,23 +355,23 @@ textarea.DialogInput {
     text-transform: uppercase !important;
     letter-spacing: .04em !important;
     background: transparent !important;
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogToggleField_Option:hover:not(.Active) {
-    background: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .DialogToggleField_Option.Active {
-    background: var(--halon-accent) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 /* The active Off option takes a neutral fill, not a second accent colour. */
 .DialogToggleField_Option.Off.Active {
-    background: var(--halon-border-hover) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-border-hover) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 .Disabled .DialogToggleField_Option,
@@ -393,12 +394,12 @@ textarea.DialogInput {
     height: 6px !important;
     border: none !important;
     border-radius: 3px !important;
-    background: var(--halon-surface-secondary) !important;
-    box-shadow: inset 0 0 0 1px var(--halon-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
 }
 
 .DialogSlider_Value {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
     border-radius: 3px !important;
 }
 
@@ -407,10 +408,10 @@ textarea.DialogInput {
     height: 14px !important;
     top: -4px !important;
     bottom: auto !important;
-    background: var(--halon-accent) !important;
-    border: 2px solid var(--halon-surface-default) !important;
+    background: var(--theme-accent-default) !important;
+    border: 2px solid var(--theme-surface-default) !important;
     border-radius: 50% !important;
-    box-shadow: 0 1px 2px var(--halon-shadow-item) !important;
+    box-shadow: 0 1px 2px var(--theme-shadow-item) !important;
 }
 
 /* ==========================================================================
@@ -420,7 +421,7 @@ textarea.DialogInput {
 
 .DialogLabel,
 .DialogLabelStrong {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     letter-spacing: .04em !important;
@@ -428,7 +429,7 @@ textarea.DialogInput {
 
 .DialogLabelStrong .DialogLabel,
 .DialogLabel.DialogLabelStrong {
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     letter-spacing: normal !important;
@@ -443,18 +444,18 @@ textarea.DialogInput {
 .DialogLabelExplainer,
 .DialogToggle_Description,
 .DialogBodyText {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogHeader {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
     font-size: 19px !important;
     font-weight: 600 !important;
 }
 
 .DialogSubHeader,
 .SettingsDialogSubHeader {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     letter-spacing: normal !important;
@@ -462,25 +463,25 @@ textarea.DialogInput {
 }
 
 .DialogHeaderSubtitle {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogHighlight,
 .DialogBody a,
 .textLink,
 .inviteURLLink {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .DialogBody a:hover,
 .textLink:hover {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
     text-decoration: underline !important;
 }
 
 .DialogHBar,
 .settingsMenuSeparator {
-    background: var(--halon-border-default) !important;
+    background: var(--theme-border-default) !important;
     border: none !important;
 }
 
@@ -492,64 +493,64 @@ textarea.DialogInput {
 .ModalOverlayBackground,
 .ModalOverlayBackground.NotificationBrowserWarning,
 .FullModalOverlay.NotReadyToRender {
-    background: var(--halon-surface-overlay) !important;
+    background: var(--theme-surface-overlay) !important;
 }
 
 .ModalPosition_Content {
     border-radius: 8px !important;
-    box-shadow: 0 16px 48px var(--halon-shadow-modal) !important;
-    color: var(--halon-text-body) !important;
+    box-shadow: 0 16px 48px var(--theme-shadow-modal) !important;
+    color: var(--theme-text-body) !important;
 }
 
 /* Steam draws a gradient bar along the top of a dialog; it becomes a plain
    accent bar. */
 div.ModalPosition_TopBar,
 .Destructive .ModalPosition_TopBar {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 .Destructive .ModalPosition_TopBar {
-    background: var(--halon-status-danger) !important;
+    background: var(--theme-status-danger) !important;
 }
 
 .DialogContent,
 .DialogContentTransition {
-    background: var(--halon-surface-default) !important;
-    color: var(--halon-text-body) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .DeckVerifiedModalDialogClient .DialogContent,
 .DeckVerifiedModalDialog .DialogContent {
-    background: var(--halon-surface-default) !important;
-    border-color: var(--halon-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border-color: var(--theme-border-default) !important;
 }
 
 .DialogFooter {
-    border-top: 1px solid var(--halon-border-default) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
 }
 
 .ModalPosition_Dismiss .closeButton {
-    background: var(--halon-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
     border-radius: 4px !important;
 }
 
 .ModalPosition_Dismiss .closeButton .SVGIcon_X_Line line {
-    stroke: var(--halon-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 /* The close button fills with the accent on hover, and its icon changes to
    the on-fill colour with it, so the icon stays visible. */
 .ModalPosition_Dismiss .closeButton:hover {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 .ModalPosition_Dismiss .closeButton:hover .SVGIcon_X_Line line {
-    stroke: var(--halon-text-on-fill) !important;
+    stroke: var(--theme-text-on-fill) !important;
 }
 
 .DialogBodyNotificationBar {
-    background: color-mix(in srgb, var(--halon-status-warning) 15%, transparent) !important;
-    color: var(--halon-text-body) !important;
+    background: color-mix(in srgb, var(--theme-status-warning) 15%, transparent) !important;
+    color: var(--theme-text-body) !important;
     border-radius: 8px !important;
 }
 
@@ -559,11 +560,11 @@ div.ModalPosition_TopBar,
    ========================================================================== */
 
 :is(._2LigNhjmULtkRCXW5237ai, ._12DEITwNCR63H338pFyoji, .BaERlvVMT45z7ZQ-TZiAe, .ZmMzAFCxvwjUFR245iuLe) {
-    background: var(--halon-surface-default) !important;
-    border: 1px solid var(--halon-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 8px !important;
     padding: 5px !important;
-    box-shadow: 0 8px 24px var(--halon-shadow-floating) !important;
+    box-shadow: 0 8px 24px var(--theme-shadow-floating) !important;
 }
 
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI) {
@@ -571,24 +572,24 @@ div.ModalPosition_TopBar,
     padding: 6px 9px !important;
     border-radius: 4px !important;
     background: transparent !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-size: 13px !important;
 }
 
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):hover,
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):is(._3fVa8M_7D9Vjz28uYnahhd, ._3GBeBR4aLa-OiGBjWIGQRz, ._3enyx9xVrxt-dv1UENf-XP, ._1Rmvuh4adSSWxOVlDHISQO) {
-    background: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .IjIBR_wDDi2N77Oz4KAT4 {
-    background: var(--halon-border-default) !important;
+    background: var(--theme-border-default) !important;
     border: none !important;
 }
 
 .contextMenuCheckMark,
 .menuChecked {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 /* ==========================================================================
@@ -597,7 +598,7 @@ div.ModalPosition_TopBar,
 
 .Focusable:focus-visible,
 .gpfocus {
-    outline: 3px solid var(--halon-focus-ring) !important;
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
     outline-offset: 1px !important;
 }
 
@@ -614,18 +615,18 @@ div.ModalPosition_TopBar,
 .largeThrobber,
 .mediumThrobber,
 .smallThrobber {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .DialogProgressBar_ProgressBarContainer {
     height: 6px !important;
     border-radius: 3px !important;
-    background: var(--halon-surface-secondary) !important;
-    box-shadow: inset 0 0 0 1px var(--halon-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
 }
 
 .DialogProgressBar_Value {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
     border-radius: 3px !important;
 }
 
@@ -636,25 +637,25 @@ div.ModalPosition_TopBar,
 
 .friendsui-container,
 .friendlist {
-    background: var(--halon-surface-secondary) !important;
-    color: var(--halon-text-body) !important;
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .friendlist.collapsed {
-    background-color: var(--halon-surface-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
 }
 
 .friendlistListContainer,
 .ChatRoomList {
-    background: var(--halon-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
 }
 
 .chatDialogs {
-    background: var(--halon-surface-root) !important;
+    background: var(--theme-surface-root) !important;
 }
 
 .chatDialogs .emptyChatDialogs {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 /* ==========================================================================
@@ -662,25 +663,25 @@ div.ModalPosition_TopBar,
    ========================================================================== */
 
 .TabPanelHeader {
-    background: var(--halon-surface-secondary) !important;
-    color: var(--halon-text-on-navigation) !important;
-    border-bottom: 1px solid var(--halon-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-on-navigation) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
 }
 
 .FriendsListTab {
-    color: var(--halon-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     border-radius: 8px !important;
 }
 
 .FriendsListTab:hover {
-    background: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .FriendsListTab.Active {
-    background: var(--halon-surface-default) !important;
-    color: var(--halon-text-heading) !important;
-    box-shadow: 0 1px 3px var(--halon-shadow-tab) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
 }
 
 .FriendsListTab.Active svg,
@@ -692,14 +693,14 @@ div.ModalPosition_TopBar,
 .NewChatGroupButton,
 .FriendsInvitesButton {
     border-radius: 4px !important;
-    color: var(--halon-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
 }
 
 .AddFriendButton:hover,
 .NewChatGroupButton:hover,
 .FriendsInvitesButton:hover {
-    background-color: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* Counts and unread marks are badges: an accent fill with on-fill text. */
@@ -708,8 +709,8 @@ div.ModalPosition_TopBar,
 .chatTab .chatTabUnreadBadge,
 .FriendMessageCount,
 .ChatUnreadMessageIndicator {
-    background-color: var(--halon-accent) !important;
-    color: var(--halon-text-on-fill) !important;
+    background-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
     border-radius: 4px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
@@ -723,7 +724,7 @@ div.ModalPosition_TopBar,
 .friendGroup .groupName,
 .friendGroup.onlineFriends .groupName,
 .friendGroup.offlineFriends .groupName {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     letter-spacing: .04em !important;
@@ -733,39 +734,39 @@ div.ModalPosition_TopBar,
 .friendGroup .groupName .groupCount,
 .friendGroup.onlineFriends .groupName .groupCount,
 .friendGroup.offlineFriends .groupName .groupCount {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .friendGroup .groupName hr {
-    border-color: var(--halon-border-default) !important;
+    border-color: var(--theme-border-default) !important;
 }
 
 .friend {
     border-radius: 4px !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     box-shadow: none !important;
 }
 
 .friend.online,
 .friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName) {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .friend.ingame,
 .friend.ingame .status,
 .friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName) {
-    color: var(--halon-status-success) !important;
+    color: var(--theme-status-success) !important;
 }
 
 .friend.offline,
 .friend.editNickname .labelHolder .nickNamedAs {
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 /* Broadcasting is drawn as online; the broadcast icon beside the name tells
    them apart. */
 .friend.watchingbroadcast {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 /* Hover comes after the state colours on purpose: on the hover fill, a name in
@@ -773,12 +774,12 @@ div.ModalPosition_TopBar,
    takes the hover text colour, and the avatar's status strip and the line
    under the name still show the state. */
 .friend:hover {
-    background-color: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .friend:hover .status {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* ==========================================================================
@@ -787,14 +788,14 @@ div.ModalPosition_TopBar,
    ========================================================================== */
 
 .chatWindow {
-    background: var(--halon-surface-default) !important;
-    color: var(--halon-text-body) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .chatWindow .chatHeader,
 .chatWindow.SingleUserChat .chatHeader {
-    background: var(--halon-surface-secondary) !important;
-    border-bottom: 1px solid var(--halon-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
 }
 
 .chatWindow .chatHeaderGradient {
@@ -802,22 +803,22 @@ div.ModalPosition_TopBar,
 }
 
 .chatHistoryScroll {
-    background: var(--halon-surface-default) !important;
+    background: var(--theme-surface-default) !important;
 }
 
 /* The message composer: the secondary surface, with a border above it. */
 .chatWindow .chatEntry {
-    background-color: var(--halon-surface-secondary) !important;
-    border-top: 1px solid var(--halon-border-default) !important;
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
 }
 
 .chatWindow .InsetWindowOpen .chatEntry {
-    background-color: var(--halon-surface-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
 }
 
 .ChatTabs,
 .chatTabList {
-    background: var(--halon-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
 }
 
 .chatTab .chatTabHighlight {
@@ -825,35 +826,35 @@ div.ModalPosition_TopBar,
 }
 
 .chatTabList .chatTab.active {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 .chatTab .chatTabClose .SVGIcon_X_Line line {
-    stroke: var(--halon-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 .chatTab:hover .chatTabClose:hover .SVGIcon_X_Line line {
-    stroke: var(--halon-status-danger) !important;
+    stroke: var(--theme-status-danger) !important;
 }
 
 .chatRoomGroupHeader,
 .ChatRoomListGroupItem {
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .chatRoomTextChannel,
 .chatRoomVoiceChannel {
     border-radius: 4px !important;
-    color: var(--halon-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .chatRoomTextChannel:hover,
 .chatRoomVoiceChannel:hover {
-    background-color: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .chatRoomGroupActiveChat,
 .ActiveVoiceChannel {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }

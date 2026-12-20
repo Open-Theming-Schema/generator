@@ -65,10 +65,6 @@ test('filter at ... over', () => {
   assert.equal(r('{{ accent.default | at 0.5 over surface.secondary | argb }}'), '#ff8bacf2');
 });
 
-test('filter slug', () => {
-  assert.equal(r('--{{ $style | slug }}-x'), '--test-style-x');
-});
-
 test('filter light-dark', () => {
   assert.equal(r('{{ accent.default | light-dark }}', null), 'light-dark(#2563eb, #60a5fa)');
   assert.equal(r('{{ own-token | light-dark }}', null), '#7c3aed');

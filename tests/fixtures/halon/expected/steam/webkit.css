@@ -4,44 +4,45 @@
 /* The colours of both schemes, as light-dark() pairs. The rules below name
    colours only through these variables. */
 :root {
-    color-scheme: var(--halon-color-scheme, light dark);
+    color-scheme: var(--theme-color-scheme, light dark);
 
-    --halon-surface-root: light-dark(#f1f5f9, #060b14);
-    --halon-surface-default: light-dark(#ffffff, #16213a);
-    --halon-surface-secondary: light-dark(#f1f5f9, #060b14);
-    --halon-surface-navigation: light-dark(#f1f5f9, #060b14);
-    --halon-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
-    --halon-surface-overlay: rgba(15, 23, 42, 0.40);
-    --halon-surface-shell: light-dark(#f1f5f9, #16213a);
-    --halon-surface-shell-hover: light-dark(#e2e8f0, #1f2c4a);
-    --halon-surface-shell-card: light-dark(#ffffff, #2a3a5e);
-    --halon-text-heading: light-dark(#0f172a, #f8fafc);
-    --halon-text-body: light-dark(#1a1a2e, #e2e8f0);
-    --halon-text-secondary: light-dark(#475569, #cbd5e1);
-    --halon-text-tertiary: light-dark(#64748b, #94a3b8);
-    --halon-text-on-navigation: light-dark(#475569, #ffffff);
-    --halon-text-on-fill: light-dark(#ffffff, #0b1220);
-    --halon-text-on-light: #0f172a;
-    --halon-border-default: light-dark(#e2e8f0, #334155);
-    --halon-border-hover: light-dark(#cbd5e1, #475569);
-    --halon-border-control: light-dark(#8792a3, #64748b);
-    --halon-accent: light-dark(#2563eb, #60a5fa);
-    --halon-focus-ring: light-dark(rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.28));
-    --halon-border-focus: light-dark(#2563eb, #60a5fa);
-    --halon-syntax-type: light-dark(#0e7490, #22d3ee);
-    --halon-syntax-string: light-dark(#15803d, #4ade80);
-    --halon-syntax-number: light-dark(#a16207, #fcd34d);
-    --halon-status-success: light-dark(#047857, #10b981);
-    --halon-status-warning: #f59e0b;
-    --halon-status-warning-text: light-dark(#c2410c, #f59e0b);
-    --halon-status-danger: light-dark(#dc2626, #f87171);
-    --halon-badge-experimental: light-dark(#7c3aed, #a78bfa);
-    --halon-shadow-base: #0f172a;
-    --halon-shadow-item: light-dark(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.50));
-    --halon-shadow-card: light-dark(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.27));
-    --halon-shadow-tab: light-dark(rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.50));
-    --halon-shadow-floating: light-dark(rgba(15, 23, 42, 0.20), rgba(15, 23, 42, 0.60));
-    --halon-shadow-modal: light-dark(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.70));
+    --theme-surface-root: light-dark(#f1f5f9, #060b14);
+    --theme-surface-default: light-dark(#ffffff, #16213a);
+    --theme-surface-secondary: light-dark(#f1f5f9, #060b14);
+    --theme-surface-navigation: light-dark(#f1f5f9, #060b14);
+    --theme-surface-navigation-hover: light-dark(#e2e8f0, #101b2d);
+    --theme-surface-overlay: rgba(15, 23, 42, 0.40);
+    --theme-shell-default: light-dark(#f1f5f9, #16213a);
+    --theme-shell-hover: light-dark(#e2e8f0, #1f2c4a);
+    --theme-shell-card: light-dark(#ffffff, #2a3a5e);
+    --theme-text-heading: light-dark(#0f172a, #f8fafc);
+    --theme-text-body: light-dark(#1a1a2e, #e2e8f0);
+    --theme-text-secondary: light-dark(#475569, #cbd5e1);
+    --theme-text-tertiary: light-dark(#64748b, #94a3b8);
+    --theme-text-on-navigation: light-dark(#475569, #ffffff);
+    --theme-text-on-navigation-hover: light-dark(#0f172a, #f8fafc);
+    --theme-text-on-fill: light-dark(#ffffff, #0b1220);
+    --theme-text-on-light: #0f172a;
+    --theme-border-default: light-dark(#e2e8f0, #334155);
+    --theme-border-hover: light-dark(#cbd5e1, #475569);
+    --theme-border-control: light-dark(#8792a3, #64748b);
+    --theme-accent-default: light-dark(#2563eb, #60a5fa);
+    --theme-accent-focus-ring: light-dark(rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.28));
+    --theme-border-focus: light-dark(#2563eb, #60a5fa);
+    --theme-syntax-type: light-dark(#0e7490, #22d3ee);
+    --theme-syntax-string: light-dark(#15803d, #4ade80);
+    --theme-syntax-number: light-dark(#a16207, #fcd34d);
+    --theme-status-success: light-dark(#047857, #10b981);
+    --theme-status-warning: #f59e0b;
+    --theme-status-warning-text: light-dark(#c2410c, #f59e0b);
+    --theme-status-danger: light-dark(#dc2626, #f87171);
+    --theme-accent-visited: light-dark(#7c3aed, #a78bfa);
+    --theme-shadow-base: #0f172a;
+    --theme-shadow-item: light-dark(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.50));
+    --theme-shadow-card: light-dark(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.27));
+    --theme-shadow-tab: light-dark(rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.50));
+    --theme-shadow-floating: light-dark(rgba(15, 23, 42, 0.20), rgba(15, 23, 42, 0.60));
+    --theme-shadow-modal: light-dark(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.70));
 }
 
 /* ==========================================================================
@@ -55,20 +56,20 @@ body.v6.responsive_page,
 .responsive_page_template_content,
 .page_content,
 .home_page_content {
-    background-color: var(--halon-surface-root) !important;
+    background-color: var(--theme-surface-root) !important;
     background-image: none !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 /* A game's page draws its artwork at the top. The background under it takes
    the root surface too, or the page below the artwork stays Steam's navy. */
 .game_page_background {
-    background-color: var(--halon-surface-root) !important;
+    background-color: var(--theme-surface-root) !important;
     background-image: none !important;
 }
 
 a {
-    color: var(--halon-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 a:hover {
@@ -78,11 +79,11 @@ a:hover {
 h1, h2, h3, h4, h5,
 .home_section_title,
 .page_title {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 ::selection {
-    background: var(--halon-focus-ring);
+    background: var(--theme-accent-focus-ring);
 }
 
 /* ==========================================================================
@@ -93,33 +94,33 @@ h1, h2, h3, h4, h5,
 .responsive_header,
 .supernav_container,
 .responsive_page_menu_ctn {
-    background-color: var(--halon-surface-navigation) !important;
+    background-color: var(--theme-surface-navigation) !important;
     background-image: none !important;
-    border-bottom: 1px solid var(--halon-border-default) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
     box-shadow: none !important;
 }
 
 #global_header .menuitem,
 .supernav_container .menuitem,
 .pulldown.global_action_link {
-    color: var(--halon-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     border-radius: 8px !important;
 }
 
 #global_header .menuitem:hover,
 .supernav_container .menuitem:hover,
 .pulldown.global_action_link:hover {
-    background-color: var(--halon-surface-navigation-hover) !important;
-    color: var(--halon-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
     text-decoration: none !important;
 }
 
 /* The current section is drawn as a card: the content surface with a shadow. */
 #global_header .menuitem.supernav_active,
 .supernav_container .menuitem.supernav_active {
-    background-color: var(--halon-surface-default) !important;
-    color: var(--halon-text-heading) !important;
-    box-shadow: 0 1px 3px var(--halon-shadow-tab) !important;
+    background-color: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
 }
 
 /* ==========================================================================
@@ -130,11 +131,11 @@ h1, h2, h3, h4, h5,
 .queue_actions_ctn,
 .block,
 .home_page_content .home_ctn {
-    background-color: var(--halon-surface-default) !important;
+    background-color: var(--theme-surface-default) !important;
     background-image: none !important;
-    border: 1px solid var(--halon-border-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 8px !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 /* ==========================================================================
@@ -150,9 +151,9 @@ h1, h2, h3, h4, h5,
 .header_installsteam_btn {
     background: transparent !important;
     background-image: none !important;
-    border: 1px solid var(--halon-border-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 4px !important;
-    color: var(--halon-text-body) !important;
+    color: var(--theme-text-body) !important;
     box-shadow: none !important;
 }
 
@@ -161,8 +162,8 @@ h1, h2, h3, h4, h5,
 .btnv6_white_transparent:hover,
 .header_installsteam_btn:hover {
     background: transparent !important;
-    border-color: var(--halon-accent) !important;
-    color: var(--halon-text-heading) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-heading) !important;
     text-decoration: none !important;
 }
 
@@ -179,32 +180,32 @@ h1, h2, h3, h4, h5,
 /* Add to cart and buy are the primary action, filled with the accent. */
 .btn_addtocart,
 .btn_green_steamui {
-    background: var(--halon-accent) !important;
-    border-color: var(--halon-accent) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 .btn_addtocart:hover,
 .btn_green_steamui:hover {
-    background: var(--halon-accent) !important;
+    background: var(--theme-accent-default) !important;
     opacity: .85 !important;
-    color: var(--halon-text-on-fill) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 /* Discounts keep a fill, in the success colour. */
 .discount_block,
 .discount_pct {
-    background: var(--halon-status-success) !important;
-    color: var(--halon-text-on-fill) !important;
+    background: var(--theme-status-success) !important;
+    color: var(--theme-text-on-fill) !important;
     border-radius: 4px !important;
 }
 
 .discount_final_price {
-    color: var(--halon-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 .discount_original_price {
-    color: var(--halon-text-tertiary) !important;
+    color: var(--theme-text-tertiary) !important;
 }
 
 /* ==========================================================================
@@ -214,7 +215,7 @@ h1, h2, h3, h4, h5,
 #footer,
 #footer_text,
 .footer_content {
-    background-color: var(--halon-surface-secondary) !important;
-    border-top: 1px solid var(--halon-border-default) !important;
-    color: var(--halon-text-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
+    color: var(--theme-text-secondary) !important;
 }

@@ -69,13 +69,13 @@ test('a template error writes nothing and names the template, line and placehold
 test('output paths take the style name and the scheme', (t) => {
   const dir = scratch(t);
   const out = join(dir, 'out');
-  const tgt = target(dir, manifest([{ template: 'a.txt', output: '{{ $style | slug }}/{{ $scheme }}.txt' }]), {
+  const tgt = target(dir, manifest([{ template: 'a.txt', output: '{{ $style }}/{{ $scheme }}.txt' }]), {
     'a.txt': '{{ surface.default }}\n',
   });
   const res = run('build', '--sheet', halon, '--target', tgt, '--out', out);
   assert.equal(res.status, 0, res.stderr);
-  assert.equal(readFileSync(join(out, 'halon', 'dark.txt'), 'utf8'), '#16213a\n');
-  assert.equal(readFileSync(join(out, 'halon', 'light.txt'), 'utf8'), '#ffffff\n');
+  assert.equal(readFileSync(join(out, 'Halon', 'dark.txt'), 'utf8'), '#16213a\n');
+  assert.equal(readFileSync(join(out, 'Halon', 'light.txt'), 'utf8'), '#ffffff\n');
 });
 
 test('manifest errors', (t) => {

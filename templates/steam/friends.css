@@ -7,25 +7,25 @@
 
 .friendsui-container,
 .friendlist {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .friendlist.collapsed {
-    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
 }
 
 .friendlistListContainer,
 .ChatRoomList {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
 }
 
 .chatDialogs {
-    background: var(--{{ $style | slug }}-surface-root) !important;
+    background: var(--theme-surface-root) !important;
 }
 
 .chatDialogs .emptyChatDialogs {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 /* ==========================================================================
@@ -33,25 +33,25 @@
    ========================================================================== */
 
 .TabPanelHeader {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
-    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-on-navigation) !important;
+    border-bottom: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 
 .FriendsListTab {
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     border-radius: {{ metrics.radius.default }} !important;
 }
 
 .FriendsListTab:hover {
-    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .FriendsListTab.Active {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
-    box-shadow: 0 1px 3px var(--{{ $style | slug }}-shadow-tab) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
 }
 
 .FriendsListTab.Active svg,
@@ -63,14 +63,14 @@
 .NewChatGroupButton,
 .FriendsInvitesButton {
     border-radius: {{ metrics.radius.small }} !important;
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
 }
 
 .AddFriendButton:hover,
 .NewChatGroupButton:hover,
 .FriendsInvitesButton:hover {
-    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* Counts and unread marks are badges: an accent fill with on-fill text. */
@@ -79,8 +79,8 @@
 .chatTab .chatTabUnreadBadge,
 .FriendMessageCount,
 .ChatUnreadMessageIndicator {
-    background-color: var(--{{ $style | slug }}-accent) !important;
-    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    background-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
     border-radius: {{ metrics.radius.small }} !important;
     font-size: {{ font.size.label }} !important;
     font-weight: 600 !important;
@@ -94,7 +94,7 @@
 .friendGroup .groupName,
 .friendGroup.onlineFriends .groupName,
 .friendGroup.offlineFriends .groupName {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     font-size: {{ font.size.label }} !important;
     font-weight: 600 !important;
     letter-spacing: .04em !important;
@@ -104,39 +104,39 @@
 .friendGroup .groupName .groupCount,
 .friendGroup.onlineFriends .groupName .groupCount,
 .friendGroup.offlineFriends .groupName .groupCount {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .friendGroup .groupName hr {
-    border-color: var(--{{ $style | slug }}-border-default) !important;
+    border-color: var(--theme-border-default) !important;
 }
 
 .friend {
     border-radius: {{ metrics.radius.small }} !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     box-shadow: none !important;
 }
 
 .friend.online,
 .friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName) {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .friend.ingame,
 .friend.ingame .status,
 .friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName) {
-    color: var(--{{ $style | slug }}-status-success) !important;
+    color: var(--theme-status-success) !important;
 }
 
 .friend.offline,
 .friend.editNickname .labelHolder .nickNamedAs {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 /* Broadcasting is drawn as online; the broadcast icon beside the name tells
    them apart. */
 .friend.watchingbroadcast {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 /* Hover comes after the state colours on purpose: on the hover fill, a name in
@@ -144,12 +144,12 @@
    takes the hover text colour, and the avatar's status strip and the line
    under the name still show the state. */
 .friend:hover {
-    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .friend:hover .status {
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* ==========================================================================
@@ -158,14 +158,14 @@
    ========================================================================== */
 
 .chatWindow {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .chatWindow .chatHeader,
 .chatWindow.SingleUserChat .chatHeader {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    border-bottom: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 
 .chatWindow .chatHeaderGradient {
@@ -173,22 +173,22 @@
 }
 
 .chatHistoryScroll {
-    background: var(--{{ $style | slug }}-surface-default) !important;
+    background: var(--theme-surface-default) !important;
 }
 
 /* The message composer: the secondary surface, with a border above it. */
 .chatWindow .chatEntry {
-    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
-    border-top: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 
 .chatWindow .InsetWindowOpen .chatEntry {
-    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
 }
 
 .ChatTabs,
 .chatTabList {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
 }
 
 .chatTab .chatTabHighlight {
@@ -196,35 +196,35 @@
 }
 
 .chatTabList .chatTab.active {
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 .chatTab .chatTabClose .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 .chatTab:hover .chatTabClose:hover .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-status-danger) !important;
+    stroke: var(--theme-status-danger) !important;
 }
 
 .chatRoomGroupHeader,
 .ChatRoomListGroupItem {
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .chatRoomTextChannel,
 .chatRoomVoiceChannel {
     border-radius: {{ metrics.radius.small }} !important;
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .chatRoomTextChannel:hover,
 .chatRoomVoiceChannel:hover {
-    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .chatRoomGroupActiveChat,
 .ActiveVoiceChannel {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }

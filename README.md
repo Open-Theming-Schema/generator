@@ -151,7 +151,6 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `at <opacity> over <path>` | colour | The colour drawn at that opacity over the opaque colour at `<path>`, as an opaque colour. The colour's own alpha is multiplied in. The result is a colour, so more filters can follow. |
 | `argb [<opacity>]` | colour | `#aarrggbb`, alpha first and always present, as Qt colour scheme files want it. The optional opacity multiplies the alpha. PROVISIONAL. |
 | `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
-| `slug` | text | Lower case, every run of other characters turned into one `-`: `White Blue` becomes `white-blue`. PROVISIONAL. |
 
 An opacity is a number from 0 to 1. The `at` filter takes the colours at the precision a written colour has
 (whole bytes, alpha to two places), so its result equals blending the written colours.

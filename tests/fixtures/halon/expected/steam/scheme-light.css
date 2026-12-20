@@ -3,5 +3,5 @@
 /* Every colour is a light-dark() pair, so setting color-scheme picks one
    scheme. */
 :root {
-    --halon-color-scheme: light;
+    --theme-color-scheme: light;
 }

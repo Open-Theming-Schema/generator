@@ -132,7 +132,7 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
 
   // The sheet: its accent, and in steam its 35px rows.
   for (const scheme of ['White Blue', 'White Blue-Dark']) assert.match(qt.file(`${scheme}.qss`), /#00acff/);
-  assert.match(steam.file('libraryroot.custom.css'), /--white-blue-accent: #00acff;/);
+  assert.match(steam.file('libraryroot.custom.css'), /--theme-accent-default: #00acff;/);
   assert.match(steam.file('libraryroot.custom.css'), /height: 35px !important;/);
 
   // The fallbacks: the selected row and the visited link.
@@ -152,6 +152,11 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
     assert.match(rule('QAbstractItemView'), /selection-color: #ffffff;/);
     assert.match(rule('QMenu::item:selected'), /^    color: #ffffff;/m);
   }
+  // In steam, text on a hovered row or tab takes the same role.
+  assert.equal(sources(steam.used)['text.on-navigation-hover'], 'sheet');
+  const friends = steam.file('friends.custom.css');
+  assert.match(friends, /--theme-text-on-navigation-hover: #ffffff;/);
+  assert.match(friends.slice(friends.indexOf('\n.friend:hover {')), /^\.friend:hover \{[^}]*color: var\(--theme-text-on-navigation-hover\)/m);
   for (const s of ['light', 'dark']) {
     for (const arrow of ['branch-open-selected', 'branch-closed-selected']) {
       assert.match(qt.file(`assets/${s}/${arrow}.svg`), /stroke="#ffffff"/);
@@ -165,7 +170,7 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   assert.match(steam.file('libraryroot.custom.css'), /4px/);
 
   // The colour groups with no default are left out, with their lines.
-  assert.doesNotMatch(steam.file('libraryroot.custom.css'), /syntax-|surface-shell/);
+  assert.doesNotMatch(steam.file('libraryroot.custom.css'), /--theme-syntax-|--theme-shell-/);
 });
 
 test('halon: surface.selected and accent.visited come from its own sheet, the row text roles from heading text', () => {

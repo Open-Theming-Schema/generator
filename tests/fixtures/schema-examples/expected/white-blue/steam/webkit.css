@@ -4,38 +4,39 @@
 /* The colours of both schemes, as light-dark() pairs. The rules below name
    colours only through these variables. */
 :root {
-    color-scheme: var(--white-blue-color-scheme, light dark);
+    color-scheme: var(--theme-color-scheme, light dark);
 
-    --white-blue-surface-root: #ffffff;
-    --white-blue-surface-default: #ffffff;
-    --white-blue-surface-secondary: #ffffff;
-    --white-blue-surface-navigation: #ffffff;
-    --white-blue-surface-navigation-hover: #00acff;
-    --white-blue-surface-overlay: #222222;
-    --white-blue-text-heading: #00acff;
-    --white-blue-text-body: #222222;
-    --white-blue-text-secondary: #222222;
-    --white-blue-text-tertiary: #222222;
-    --white-blue-text-on-navigation: #222222;
-    --white-blue-text-on-fill: #ffffff;
-    --white-blue-text-on-light: #222222;
-    --white-blue-border-default: #ededed;
-    --white-blue-border-hover: #ededed;
-    --white-blue-border-control: #ededed;
-    --white-blue-accent: #00acff;
-    --white-blue-focus-ring: #00acff;
-    --white-blue-border-focus: #00acff;
-    --white-blue-status-success: #00acff;
-    --white-blue-status-warning: #00acff;
-    --white-blue-status-warning-text: #00acff;
-    --white-blue-status-danger: #00acff;
-    --white-blue-badge-experimental: #00acff;
-    --white-blue-shadow-base: #222222;
-    --white-blue-shadow-item: #222222;
-    --white-blue-shadow-card: #222222;
-    --white-blue-shadow-tab: #222222;
-    --white-blue-shadow-floating: #222222;
-    --white-blue-shadow-modal: #222222;
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-secondary: #ffffff;
+    --theme-surface-navigation: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-surface-overlay: #222222;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-navigation: #222222;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-light: #222222;
+    --theme-border-default: #ededed;
+    --theme-border-hover: #ededed;
+    --theme-border-control: #ededed;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-border-focus: #00acff;
+    --theme-status-success: #00acff;
+    --theme-status-warning: #00acff;
+    --theme-status-warning-text: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-accent-visited: #00acff;
+    --theme-shadow-base: #222222;
+    --theme-shadow-item: #222222;
+    --theme-shadow-card: #222222;
+    --theme-shadow-tab: #222222;
+    --theme-shadow-floating: #222222;
+    --theme-shadow-modal: #222222;
 }
 
 /* ==========================================================================
@@ -49,20 +50,20 @@ body.v6.responsive_page,
 .responsive_page_template_content,
 .page_content,
 .home_page_content {
-    background-color: var(--white-blue-surface-root) !important;
+    background-color: var(--theme-surface-root) !important;
     background-image: none !important;
-    color: var(--white-blue-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 /* A game's page draws its artwork at the top. The background under it takes
    the root surface too, or the page below the artwork stays Steam's navy. */
 .game_page_background {
-    background-color: var(--white-blue-surface-root) !important;
+    background-color: var(--theme-surface-root) !important;
     background-image: none !important;
 }
 
 a {
-    color: var(--white-blue-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 a:hover {
@@ -72,11 +73,11 @@ a:hover {
 h1, h2, h3, h4, h5,
 .home_section_title,
 .page_title {
-    color: var(--white-blue-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 ::selection {
-    background: var(--white-blue-focus-ring);
+    background: var(--theme-accent-focus-ring);
 }
 
 /* ==========================================================================
@@ -87,33 +88,33 @@ h1, h2, h3, h4, h5,
 .responsive_header,
 .supernav_container,
 .responsive_page_menu_ctn {
-    background-color: var(--white-blue-surface-navigation) !important;
+    background-color: var(--theme-surface-navigation) !important;
     background-image: none !important;
-    border-bottom: 1px solid var(--white-blue-border-default) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
     box-shadow: none !important;
 }
 
 #global_header .menuitem,
 .supernav_container .menuitem,
 .pulldown.global_action_link {
-    color: var(--white-blue-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     border-radius: 8px !important;
 }
 
 #global_header .menuitem:hover,
 .supernav_container .menuitem:hover,
 .pulldown.global_action_link:hover {
-    background-color: var(--white-blue-surface-navigation-hover) !important;
-    color: var(--white-blue-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
     text-decoration: none !important;
 }
 
 /* The current section is drawn as a card: the content surface with a shadow. */
 #global_header .menuitem.supernav_active,
 .supernav_container .menuitem.supernav_active {
-    background-color: var(--white-blue-surface-default) !important;
-    color: var(--white-blue-text-heading) !important;
-    box-shadow: 0 1px 3px var(--white-blue-shadow-tab) !important;
+    background-color: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
 }
 
 /* ==========================================================================
@@ -124,11 +125,11 @@ h1, h2, h3, h4, h5,
 .queue_actions_ctn,
 .block,
 .home_page_content .home_ctn {
-    background-color: var(--white-blue-surface-default) !important;
+    background-color: var(--theme-surface-default) !important;
     background-image: none !important;
-    border: 1px solid var(--white-blue-border-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 8px !important;
-    color: var(--white-blue-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 /* ==========================================================================
@@ -144,9 +145,9 @@ h1, h2, h3, h4, h5,
 .header_installsteam_btn {
     background: transparent !important;
     background-image: none !important;
-    border: 1px solid var(--white-blue-border-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
     border-radius: 4px !important;
-    color: var(--white-blue-text-body) !important;
+    color: var(--theme-text-body) !important;
     box-shadow: none !important;
 }
 
@@ -155,8 +156,8 @@ h1, h2, h3, h4, h5,
 .btnv6_white_transparent:hover,
 .header_installsteam_btn:hover {
     background: transparent !important;
-    border-color: var(--white-blue-accent) !important;
-    color: var(--white-blue-text-heading) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-heading) !important;
     text-decoration: none !important;
 }
 
@@ -173,32 +174,32 @@ h1, h2, h3, h4, h5,
 /* Add to cart and buy are the primary action, filled with the accent. */
 .btn_addtocart,
 .btn_green_steamui {
-    background: var(--white-blue-accent) !important;
-    border-color: var(--white-blue-accent) !important;
-    color: var(--white-blue-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 .btn_addtocart:hover,
 .btn_green_steamui:hover {
-    background: var(--white-blue-accent) !important;
+    background: var(--theme-accent-default) !important;
     opacity: .85 !important;
-    color: var(--white-blue-text-on-fill) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 /* Discounts keep a fill, in the success colour. */
 .discount_block,
 .discount_pct {
-    background: var(--white-blue-status-success) !important;
-    color: var(--white-blue-text-on-fill) !important;
+    background: var(--theme-status-success) !important;
+    color: var(--theme-text-on-fill) !important;
     border-radius: 4px !important;
 }
 
 .discount_final_price {
-    color: var(--white-blue-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 .discount_original_price {
-    color: var(--white-blue-text-tertiary) !important;
+    color: var(--theme-text-tertiary) !important;
 }
 
 /* ==========================================================================
@@ -208,7 +209,7 @@ h1, h2, h3, h4, h5,
 #footer,
 #footer_text,
 .footer_content {
-    background-color: var(--white-blue-surface-secondary) !important;
-    border-top: 1px solid var(--white-blue-border-default) !important;
-    color: var(--white-blue-text-secondary) !important;
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
+    color: var(--theme-text-secondary) !important;
 }

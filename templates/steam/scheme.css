@@ -5,5 +5,5 @@
 /* Every colour is a light-dark() pair, so setting color-scheme picks one
    scheme. */
 :root {
-    --{{ $style | slug }}-color-scheme: {{ $scheme }};
+    --theme-color-scheme: {{ $scheme }};
 }
