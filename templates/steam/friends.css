@@ -1,0 +1,228 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* ==========================================================================
+   The two panes — a list on the frame surface, chats on the content surface.
+   ========================================================================== */
+
+.friendsui-container,
+.friendlist {
+    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    color: var(--{{ $style | slug }}-text-body) !important;
+}
+
+.friendlist.collapsed {
+    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
+}
+
+.friendlistListContainer,
+.ChatRoomList {
+    background: var(--{{ $style | slug }}-surface-secondary) !important;
+}
+
+.chatDialogs {
+    background: var(--{{ $style | slug }}-surface-root) !important;
+}
+
+.chatDialogs .emptyChatDialogs {
+    color: var(--{{ $style | slug }}-text-secondary) !important;
+}
+
+/* ==========================================================================
+   The list's own header and tabs — §6.4's frame, in a second window.
+   ========================================================================== */
+
+.TabPanelHeader {
+    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+}
+
+.FriendsListTab {
+    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    border-radius: {{ metrics.radius.default }} !important;           /* --radius-default */
+}
+
+.FriendsListTab:hover {
+    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+.FriendsListTab.Active {
+    background: var(--{{ $style | slug }}-surface-default) !important;
+    color: var(--{{ $style | slug }}-text-heading) !important;
+    box-shadow: 0 1px 3px var(--{{ $style | slug }}-shadow-tab) !important;
+}
+
+.FriendsListTab.Active svg,
+.FriendsListTab svg {
+    color: inherit !important;
+}
+
+.AddFriendButton,
+.NewChatGroupButton,
+.FriendsInvitesButton {
+    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
+    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+}
+
+.AddFriendButton:hover,
+.NewChatGroupButton:hover,
+.FriendsInvitesButton:hover {
+    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+/* Counts and unread marks are badges: a solid fill, so §6.7's on-fill text. */
+.PendingInviteCount,
+.chatUnreadCircle,
+.chatTab .chatTabUnreadBadge,
+.FriendMessageCount,
+.ChatUnreadMessageIndicator {
+    background-color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
+    font-size: {{ font.size.label }} !important;              /* --text-label */
+    font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Friends — 28px rows, and presence as the only colour in them.
+   ========================================================================== */
+
+.friendGroup .groupName,
+.friendGroup.onlineFriends .groupName,
+.friendGroup.offlineFriends .groupName {
+    color: var(--{{ $style | slug }}-text-secondary) !important;
+    font-size: {{ font.size.label }} !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
+    text-transform: uppercase !important;
+}
+
+.friendGroup .groupName .groupCount,
+.friendGroup.onlineFriends .groupName .groupCount,
+.friendGroup.offlineFriends .groupName .groupCount {
+    color: var(--{{ $style | slug }}-text-secondary) !important;
+}
+
+.friendGroup .groupName hr {
+    border-color: var(--{{ $style | slug }}-border-default) !important;
+}
+
+.friend {
+    border-radius: {{ metrics.radius.small }} !important;
+    color: var(--{{ $style | slug }}-text-body) !important;
+    box-shadow: none !important;
+}
+
+.friend.online,
+.friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName) {
+    color: var(--{{ $style | slug }}-accent) !important;
+}
+
+.friend.ingame,
+.friend.ingame .status,
+.friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName) {
+    color: var(--{{ $style | slug }}-status-success) !important;
+}
+
+.friend.offline,
+.friend.editNickname .labelHolder .nickNamedAs {
+    color: var(--{{ $style | slug }}-text-secondary) !important;
+}
+
+/* Broadcasting is a fourth presence, and there is no fourth hue to give it:
+   it reads as online, and the broadcast glyph next to it says which kind. */
+.friend.watchingbroadcast {
+    color: var(--{{ $style | slug }}-accent) !important;
+}
+
+/* Hover comes after presence on purpose: on the hover fill a green name lands
+   at 4.45 and a blue one at 4.19, both under the 4.5 a name has to clear. The
+   name goes to heading text while the pointer is on the row, and the avatar's
+   status strip and the line under the name still say who is where. */
+.friend:hover {
+    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+.friend:hover .status {
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+/* ==========================================================================
+   Chat — the conversation is content, the strip of tabs under it is frame.
+   ========================================================================== */
+
+.chatWindow {
+    background: var(--{{ $style | slug }}-surface-default) !important;
+    color: var(--{{ $style | slug }}-text-body) !important;
+}
+
+.chatWindow .chatHeader,
+.chatWindow.SingleUserChat .chatHeader {
+    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+}
+
+.chatWindow .chatHeaderGradient {
+    display: none !important;
+}
+
+.chatHistoryScroll {
+    background: var(--{{ $style | slug }}-surface-default) !important;
+}
+
+/* The composer is an input on the content surface, so §6.2 applies to it as it
+   does to every other field: fill at rest, border on interaction. */
+.chatWindow .chatEntry {
+    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
+    border-top: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+}
+
+.chatWindow .InsetWindowOpen .chatEntry {
+    background-color: var(--{{ $style | slug }}-surface-secondary) !important;
+}
+
+.ChatTabs,
+.chatTabList {
+    background: var(--{{ $style | slug }}-surface-secondary) !important;
+}
+
+.chatTab .chatTabHighlight {
+    display: none !important;
+}
+
+.chatTabList .chatTab.active {
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+.chatTab .chatTabClose .SVGIcon_X_Line line {
+    stroke: var(--{{ $style | slug }}-text-secondary) !important;
+}
+
+.chatTab:hover .chatTabClose:hover .SVGIcon_X_Line line {
+    stroke: var(--{{ $style | slug }}-status-danger) !important;
+}
+
+.chatRoomGroupHeader,
+.ChatRoomListGroupItem {
+    color: var(--{{ $style | slug }}-text-body) !important;
+}
+
+.chatRoomTextChannel,
+.chatRoomVoiceChannel {
+    border-radius: {{ metrics.radius.small }} !important;
+    color: var(--{{ $style | slug }}-text-secondary) !important;
+}
+
+.chatRoomTextChannel:hover,
+.chatRoomVoiceChannel:hover {
+    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
+    color: var(--{{ $style | slug }}-text-heading) !important;
+}
+
+.chatRoomGroupActiveChat,
+.ActiveVoiceChannel {
+    color: var(--{{ $style | slug }}-accent) !important;
+}

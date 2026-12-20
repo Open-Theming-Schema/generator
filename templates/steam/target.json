@@ -1,0 +1,39 @@
+{
+  "name": "steam",
+  "description": "A theme for the Steam client, loaded by the Millennium theme loader: sheets for the main window, the friends window and the store and community views, holding both schemes, and one small sheet per scheme that pins it.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    {
+      "template": [
+        "head.css",
+        "widgets.css",
+        "shell.css",
+        "library.css"
+      ],
+      "output": "libraryroot.custom.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "head.css",
+        "widgets.css",
+        "friends.css"
+      ],
+      "output": "friends.custom.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "head.css",
+        "webkit.css"
+      ],
+      "output": "webkit.css",
+      "per": "build"
+    },
+    {
+      "template": "scheme.css",
+      "output": "scheme-{{ $scheme }}.css"
+    }
+  ]
+}
