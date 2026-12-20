@@ -1,0 +1,10 @@
+cinnamon-6.8.6.css is Cinnamon's own style sheet, share/cinnamon/theme/cinnamon.css from Cinnamon 6.8.6
+(https://github.com/linuxmint/cinnamon), with its colours, shadows and gradients taken out by
+tools/strip-stock-css.mjs and the rules in strip.json. It is not under this repository's licences.
+
+Cinnamon is distributed under the terms of the GNU General Public License, version 2 or later
+(SPDX: GPL-2.0-or-later), as Cinnamon's README states; its debian/copyright gives the same licence for the
+files the style sheet is built from. The licence text, as Cinnamon ships it, is in COPYING. The stripped
+sheet keeps that licence, and so does every Cinnamon theme the generator writes, since each holds it.
+
+strip.json, this NOTICE and the generator's own files are not part of Cinnamon.

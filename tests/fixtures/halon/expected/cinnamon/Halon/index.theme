@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Halon
+Comment=Halon, light scheme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Halon
+MetacityTheme=Halon

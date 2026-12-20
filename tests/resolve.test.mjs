@@ -7,7 +7,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16', 'cinnamon'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -450,4 +450,45 @@ test('white-blue: base16 writes all sixteen colours, from the sheet and its fall
   assert.equal(sources(b16.used)['surface.selected'], 'fallback surface.navigation-hover');
   assert.equal(sources(b16.used)['accent.visited'], 'fallback accent.default');
   assert.equal(base16(b16.file('White Blue-Dark.yaml')).variant, 'dark');
+});
+
+// The cinnamon target's stripped stock sheet, without the template comments that open it.
+const cinnamonStock = () =>
+  readFileSync(join(fixtures, '..', '..', 'templates', 'cinnamon', 'stock', 'cinnamon-6.8.6.css'), 'utf8').replace(/^(\{\{![^\n]*\}\}\n)+/, '');
+
+test('cinnamon: each cinnamon.css is the stripped stock sheet, unchanged, then the style\'s rules', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const cinnamon = build(sheet, 'cinnamon');
+  const stock = cinnamonStock();
+  assert.ok(stock.startsWith('stage {'));
+  for (const [path, scheme] of [['Halon/cinnamon/cinnamon.css', 'light'], ['Halon-Dark/cinnamon/cinnamon.css', 'dark']]) {
+    const css = cinnamon.file(path);
+    const at = css.indexOf(stock);
+    assert.ok(at > 0, `${path} holds the stripped stock sheet`);
+    assert.match(css.slice(0, at), /GNU General Public License, version 2 or later/);
+    // Every colour in the file is in the style's part.
+    assert.doesNotMatch(stock, /#[0-9a-f]{3,8}\b|rgba?\(|\b(color|background-color|box-shadow)\s*:/i);
+    assert.match(css.slice(at + stock.length), new RegExp(`#panel \\{\\n    background-color: ${text(sheet, scheme, 'shell.default')};`));
+  }
+  assert.equal(cinnamon.file('Halon-Dark/index.theme').match(/^Name=(.*)$/m)[1], 'Halon-Dark');
+  assert.match(cinnamon.file('Halon/cinnamon/checkbox.svg'), new RegExp(`fill="${text(sheet, 'light', 'accent.default')}"`));
+});
+
+test('white-blue: cinnamon writes a theme folder per scheme, and leaves out the shell lines it has no roles for', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const cinnamon = build(sheet, 'cinnamon');
+  const paths = cinnamon.files.map((f) => f.path);
+  for (const dir of ['White Blue', 'White Blue-Dark']) {
+    assert.ok(paths.includes(join(dir, 'index.theme')), dir);
+    assert.ok(paths.includes(join(dir, 'cinnamon', 'cinnamon.css')), dir);
+    assert.equal(paths.filter((p) => p.startsWith(join(dir, 'cinnamon')) && p.endsWith('.svg')).length, 14, dir);
+  }
+  const css = cinnamon.file(join('White Blue', 'cinnamon', 'cinnamon.css'));
+  assert.match(css, /White Blue, light scheme, for Cinnamon/);
+  assert.match(cinnamon.file(join('White Blue', 'cinnamon', 'checkbox.svg')), /fill="#00acff"/);
+  // White-blue gives no shell colours: the panel keeps no colour of its own, and no stock one either.
+  for (const path of ['shell.default', 'shell.hover', 'shell.card']) assert.equal(sources(cinnamon.used)[path], 'absent, its line left out', path);
+  assert.match(css, /#panel \{\n    color: #222222;/);
+  // The shared defaults: the small icon size and the radii, which white-blue does not give.
+  for (const path of ['metrics.icon.small', 'metrics.radius.small', 'font.size.control']) assert.equal(sources(cinnamon.used)[path], 'default', path);
 });

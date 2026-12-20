@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has nine targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` and `base16`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has ten targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix`, `base16` and `cinnamon`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes are planned and not started.
 
 It is one implementation of the schema, not a part of it. A program can read token sheets without this
@@ -175,11 +175,13 @@ errors. Each names the template, the line and the placeholder, such as
 | [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
 | [`tilix`](templates/tilix/) | A colour scheme for the [Tilix](https://github.com/gnunn1/tilix) terminal: per scheme, `<style name>.json` (`<style name>-Dark.json` for the dark scheme), to put in `~/.config/tilix/schemes/`. |
 | [`base16`](templates/base16/) | A [base16](https://github.com/tinted-theming/home) colour scheme, for [Stylix](https://github.com/nix-community/stylix) and the other tools that build themes from one: per scheme, `<style name>.yaml` (`<style name>-Dark.yaml` for the dark scheme). |
+| [`cinnamon`](templates/cinnamon/) | A theme for the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop: per scheme, a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), holding `index.theme` and `cinnamon/`, with `cinnamon.css` and the fourteen images it names, to put in `~/.themes/`. Its output is under GPL-2.0-or-later: see below. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target but `base16` started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
 what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
+The stripped stock sheet in the `cinnamon` target is not Halon's text but Cinnamon's, and keeps Cinnamon's licence.
 
 The `steam` target declares one CSS variable per role it uses, named `--theme-` and the role path with dots as
 dashes, such as `--theme-surface-default` or `--theme-text-on-navigation-hover`, and `--theme-color-scheme`,
@@ -266,8 +268,39 @@ reads no author from a sheet; the `description` is a literal around the style's 
 file has no `slug`, which is optional: a builder makes one from the name. The style's name is written as it is,
 so a name holding a double quote makes the file invalid YAML.
 
+The `cinnamon` target writes a whole Cinnamon theme. Cinnamon uses a theme's sheet in place of its own, so
+a widget the theme does not style would be drawn with no style at all. Each `cinnamon.css` therefore starts
+with Cinnamon's own stock sheet with its paint taken out, kept in the target as
+[`stock/cinnamon-6.8.6.css`](templates/cinnamon/stock/): its selectors and geometry stay, and every colour,
+shadow and gradient is gone, so a widget the style does not reach keeps Cinnamon's shape and takes no stock
+colour. The style's own rules follow it. The manifest joins the three parts, a banner, the stripped sheet and
+the rules, with its list form of `template`. The stripped sheet is Cinnamon's text, under Cinnamon's licence,
+GPL-2.0-or-later, so every theme this target writes is under that licence too, which its `outputLicense`
+states. The panel, tooltips, notifications and OSDs read the `shell` roles, which are optional with no
+default: a sheet without them leaves those lines out, and those surfaces take no colour. The images are the
+stock sheet's own file names (`checkbox.svg`, `toggle-on.svg`, `close.svg` and so on), so the stock rules that
+name them draw the style's images. `index.theme` names the theme folder as the GTK and window manager theme,
+for the GTK target to fill.
+
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
+
+## Stripped stock sheets
+
+A target that starts from a program's own sheet keeps a stripped copy of it in its folder, one per version
+of the program it supports, under the program's licence. The copy is made by a maintainers' tool, not by the
+engine, and is re-made when the program changes its sheet:
+
+```sh
+node tools/strip-stock-css.mjs --rules templates/cinnamon/stock/strip.json --version 6.8.6 \
+  --out templates/cinnamon/stock/cinnamon-6.8.6.css <path to Cinnamon's share/cinnamon/theme/cinnamon.css>
+```
+
+The rules file names the program, the file and its licence, and lists what to strip: the properties removed
+whole (`remove`), the border shorthands reduced to their width (`borders`), and whether the `background`
+shorthand keeps only its image (`background`). The tool writes the stripped sheet after a header of template
+comments, which name the program, its version and its licence and write nothing. A new version gets a new
+file; the manifest names the one it uses.
 
 ## Tests
 
@@ -276,7 +309,8 @@ npm test
 ```
 
 runs `node --test`. The tests cover the reader, each filter, the error cases, the command, fallbacks and
-defaults, a build of each target from a sheet that gives only the core roles, and snapshots.
+defaults, a build of each target from a sheet that gives only the core roles, the stock sheet tool, and
+snapshots.
 
 The snapshot tests build every target from two fixture sheets, the Halon style's
 ([`tests/fixtures/halon/`](tests/fixtures/halon/)) and the schema's white-blue example
@@ -301,6 +335,9 @@ by tests. Commits say so in an `Assisted-by:` trailer.
 
 The generator is under the [Mozilla Public License 2.0](LICENSE). The templates in [`templates/`](templates/),
 whose text ends up inside the themes the generator writes, are under the [MIT licence](templates/LICENSE), so a
-generated theme carries no conditions from this project. The role lists in [`roles/`](roles/) are copies
+generated theme carries no conditions from this project. The exception is the stripped stock sheets, such as
+[`templates/cinnamon/stock/`](templates/cinnamon/stock/): each is a program's own sheet, changed, and stays
+under that program's licence, as the `NOTICE` beside it says, and so does every theme built from it. The tool
+in [`tools/`](tools/) is under the MPL-2.0 with the engine. The role lists in [`roles/`](roles/) are copies
 from the schema repository, under its MIT licence. The files in `tests/fixtures/` are test data under
 their own licences; each folder's README names it.
