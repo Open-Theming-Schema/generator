@@ -31,6 +31,12 @@ export function rgbaText(c, opacity = 1) {
   return `rgba(${channels(c).join(', ')}, ${alphaText(c.alpha * opacity)})`;
 }
 
+// rgba(r, g, b, A), with the alpha a whole number from 0 to 255, as Qt style sheets read it; the alpha is the
+// colour's own times `opacity`.
+export function rgbaByteText(c, opacity = 1) {
+  return `rgba(${channels(c).join(', ')}, ${byte(c.alpha * opacity)})`;
+}
+
 // #aarrggbb, alpha first and always present; the alpha is the colour's own times `opacity`.
 export function argbText(c, opacity = 1) {
   return '#' + [byte(c.alpha * opacity), ...channels(c)].map(hex2).join('');

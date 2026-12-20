@@ -1,7 +1,7 @@
 # Halon fixtures
 
-The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm` and `trilium`
-targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium` and
+`lmms` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -19,7 +19,10 @@ The `qt` and `steam` files under `expected/` equalled the Halon style's own buil
 before their comments and variable names were made neutral, wrote Halon's `lightdm/` theme files and its
 `trilium/halon.css` byte for byte at Halon commit `61933b1`. The `trilium` template was later brought up to
 Halon's redrawn Trilium port: before its comments and variable names were made neutral, it wrote Halon's
-`trilium/halon.css` byte for byte at Halon commit `8e820cd`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
+`trilium/halon.css` byte for byte at Halon commit `8e820cd`. The `lmms` template, before its comments were
+made neutral, wrote Halon's `lmms/Halon/style.css` and `lmms/Halon-Light/style.css` byte for byte at Halon
+commit `8e820cd319165613833046d5653dc5b6b55c4c68`. The generator names the folders after its own `qt`
+target, so Halon's dark `Halon/` is `Halon-Dark/` here and Halon's `Halon-Light/` is `Halon/`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh
 node tests/update-snapshots.mjs

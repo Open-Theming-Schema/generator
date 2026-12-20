@@ -1,0 +1,1344 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* GENERATED FILE, do not edit.
+ * {{ $style }} for LMMS, {{ $scheme }} scheme. Built from the {{ $style }} token sheet
+ * by the otheme lmms target; change the sheet, then rebuild.
+ *
+ * Put this file in a folder of its own and choose that folder as the theme
+ * directory in LMMS's settings. LMMS takes every file the folder does not
+ * carry, such as its images, from its default theme.
+ */
+
+/* ---------------------------------------------------------------------- palette ---------------------------------------------------------------------- */
+
+/* LMMS builds its QPalette from this widget, so it is what every control with no rule below lands on. */
+lmms--gui--LmmsPalette {
+	qproperty-background: {{ surface.navigation }};
+	qproperty-windowText: {{ text.body }};
+	qproperty-base: {{ surface.default }};
+	qproperty-text: {{ text.body }};
+	qproperty-button: {{ surface.navigation-hover }};
+	qproperty-buttonText: {{ text.body }};
+	qproperty-brightText: {{ text.heading }};
+	qproperty-shadow: {{ shadow.base }};
+	qproperty-highlight: {{ accent.default }};
+	qproperty-highlightedText: {{ text.on-fill }};
+}
+
+QLabel, QTreeWidget, QListWidget, QGroupBox, QMenuBar, QCheckBox {
+	color: {{ text.body }};
+}
+
+/* The desk behind the editor windows is the outermost chrome, one step back from every canvas on it. */
+QMdiArea {
+	background-color: {{ surface.root }};
+}
+
+/* ---------------------------------------------------------------------- text and lists ---------------------------------------------------------------------- */
+
+QTreeView {
+	outline: none;
+	alternate-background-color: {{ surface.navigation }};
+}
+
+QTreeWidget::item {
+	padding: 5px 8px;
+	border: {{ metrics.border.width }} solid transparent;
+	border-radius: {{ metrics.radius.small }};
+}
+
+QTreeWidget::item:hover,
+QTreeWidget::branch:hover {
+	background-color: {{ surface.navigation-hover }};
+	color: {{ text.heading }};
+	padding-left: 0px;
+}
+
+/* A selected row in the file browser is drawn as a raised card on the content
+   surface. A style sheet cannot draw a shadow on a row, so the card has a hairline. */
+QTreeWidget::item:selected {
+	background-color: {{ surface.default }};
+	border-color: {{ border.default }};
+	color: {{ text.heading }};
+	padding-left: 0px;
+}
+
+QTreeWidget::branch:selected {
+	background-color: transparent;
+}
+
+QTreeView::branch:has-children:open {
+	border-image: url("resources:open_branch.png") 0;
+}
+
+QTreeView::branch:has-children:closed {
+	border-image: url("resources:closed_branch.png") 0;
+}
+
+lmms--gui--FileBrowser QCheckBox {
+	font-size: 8pt;
+	color: {{ text.body }};
+}
+
+/* ---------------------------------------------------------------------- inputs ---------------------------------------------------------------------- */
+
+/* A field: a hairline on the content surface at rest, a stronger border under the pointer and on focus. */
+QLineEdit {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+	padding: 4px 11px;
+	background: {{ surface.default }};
+	color: {{ text.body }};
+	selection-background-color: {{ accent.default }};
+	selection-color: {{ text.on-fill }};
+}
+
+QLineEdit:hover {
+	border: {{ metrics.border.width }} solid {{ border.focus }};
+}
+
+/* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
+   border, the padding giving back the extra pixel so nothing moves. */
+QLineEdit:focus {
+	border: 2px solid {{ accent.default }};
+	padding: 3px 10px;
+}
+
+QLineEdit:read-only {
+	border: {{ metrics.border.width }} solid transparent;
+	padding: 4px 11px;
+	background: transparent;
+}
+
+QTextEdit, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+	color: {{ text.body }};
+	selection-background-color: {{ accent.default }};
+	selection-color: {{ text.on-fill }};
+}
+
+/* ---------------------------------------------------------------------- overlays ---------------------------------------------------------------------- */
+
+/* Tooltips and floating text take the navigation surface. */
+QToolTip {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.default }};
+	padding: 4px 8px;
+	background: {{ surface.navigation }};
+	color: {{ text.heading }};
+}
+
+lmms--gui--TextFloat, lmms--gui--SimpleTextFloat {
+	background: {{ surface.navigation }};
+	color: {{ text.heading }};
+}
+
+QSplashScreen QLabel {
+	color: {{ text.heading }};
+}
+
+QMenu {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	background-color: {{ surface.default }};
+	padding: 5px;
+}
+
+QMenu::separator {
+	height: 1px;
+	background: {{ border.default }};
+	margin: 4px 0px;
+}
+
+QMenu::item {
+	color: {{ text.body }};
+	padding: 6px 32px 6px 22px;
+	margin: 1px 0px;
+	border-radius: {{ metrics.radius.small }};
+}
+
+QMenu::item:selected {
+	color: {{ text.heading }};
+	background-color: {{ surface.navigation-hover }};
+}
+
+QMenu::item:disabled {
+	color: {{ text.tertiary }};
+	background-color: transparent;
+}
+
+QMenu::icon {
+	margin: 3px;
+}
+
+QMenu::indicator {
+	width: 16;
+	height: 16;
+	opacity: 0;
+	border: {{ metrics.border.width }} solid {{ border.control }};
+	border-radius: {{ metrics.radius.small }};
+	background-color: {{ surface.default }};
+}
+
+QMenu::indicator:checked {
+	image: url("resources:apply.png");
+}
+
+QMenu::indicator:selected {
+	image: url("resources:apply-selected.png");
+	border: {{ metrics.border.width }} solid {{ border.focus }};
+	background-color: {{ surface.default }};
+}
+
+/* ---------------------------------------------------------------------- generic controls ---------------------------------------------------------------------- */
+
+/* LMMS styles its own widgets and leaves the rest to Qt, so the plain Qt controls in its dialogs are styled here. */
+QDialog, QMessageBox {
+	background: {{ surface.default }};
+}
+
+QMenuBar {
+	background: {{ surface.navigation }};
+	padding: 2px 4px;
+}
+
+QMenuBar::item {
+	background: transparent;
+	color: {{ text.on-navigation }};
+	padding: 5px 9px;
+	border-radius: {{ metrics.radius.small }};
+}
+
+QMenuBar::item:selected {
+	background: {{ surface.navigation-hover }};
+	color: {{ text.heading }};
+}
+
+QPushButton {
+	color: {{ text.body }};
+	background: transparent;
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+	padding: 5px {{ metrics.control.padding-x }};
+	font-weight: 500;
+}
+
+QPushButton:hover {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	color: {{ text.heading }};
+}
+
+QPushButton:pressed, QPushButton:default {
+	color: {{ text.on-fill }};
+	background: {{ accent.default }};
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+/* Only the dialogs' buttons: LMMS's own buttons are styled by name further down. */
+QDialog QPushButton:focus, QMessageBox QPushButton:focus {
+	border: 2px solid {{ accent.default }};
+	padding: 4px 13px;
+}
+
+QPushButton:disabled {
+	color: {{ text.tertiary }};
+	background: transparent;
+	border: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+/* A closed select has no fill, and its text takes the accent. */
+QComboBox {
+	background-color: transparent;
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+	padding: 4px 8px;
+	color: {{ accent.default }};
+	font-weight: 500;
+}
+
+QComboBox:hover {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+QComboBox:focus {
+	border: 2px solid {{ accent.default }};
+	padding: 3px 7px;
+}
+
+QComboBox::drop-down {
+	border: none;
+	width: 20px;
+}
+
+QComboBox QAbstractItemView {
+	background: {{ surface.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	color: {{ text.body }};
+	selection-background-color: {{ accent.default }};
+	selection-color: {{ text.on-fill }};
+	outline: none;
+}
+
+QSpinBox, QDoubleSpinBox {
+	background: {{ surface.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+	padding: 4px 6px;
+	color: {{ text.body }};
+}
+
+QSpinBox:hover, QDoubleSpinBox:hover {
+	border: {{ metrics.border.width }} solid {{ border.focus }};
+}
+
+QSpinBox:focus, QDoubleSpinBox:focus {
+	border: 2px solid {{ accent.default }};
+	padding: 3px 5px;
+}
+
+/* Check boxes and radio buttons take the control border, because the border is the control. */
+QCheckBox::indicator, QRadioButton::indicator, QGroupBox::indicator {
+	width: 14px;
+	height: 14px;
+	border: {{ metrics.border.width }} solid {{ border.control }};
+	background: {{ surface.default }};
+}
+
+QCheckBox::indicator, QGroupBox::indicator {
+	border-radius: {{ metrics.radius.small }};
+}
+
+QRadioButton::indicator {
+	border-radius: 8px;
+}
+
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QGroupBox::indicator:hover {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+QCheckBox::indicator:checked, QRadioButton::indicator:checked, QGroupBox::indicator:checked {
+	background: {{ accent.default }};
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+QCheckBox:disabled, QRadioButton:disabled {
+	color: {{ text.tertiary }};
+}
+
+QTabWidget::pane {
+	background: {{ surface.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.default }};
+}
+
+QTabBar::tab {
+	background: transparent;
+	color: {{ text.on-navigation }};
+	border: {{ metrics.border.width }} solid transparent;
+	border-radius: {{ metrics.radius.default }};
+	padding: 5px 10px;
+	margin: 1px;
+}
+
+QTabBar::tab:hover {
+	background: {{ surface.navigation-hover }};
+	color: {{ text.heading }};
+}
+
+/* A selected tab is a raised card: the content surface, heading text and an accent edge. */
+QTabBar::tab:selected {
+	background: {{ surface.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-bottom: 2px solid {{ accent.default }};
+	color: {{ text.heading }};
+}
+
+QHeaderView::section {
+	background: {{ surface.navigation }};
+	color: {{ text.secondary }};
+	border: none;
+	border-bottom: {{ metrics.border.width }} solid {{ border.default }};
+	padding: 5px 12px;
+}
+
+QProgressBar {
+	background: {{ surface.navigation }};
+	border: none;
+	border-radius: 3px;
+	height: 6px;
+	text-align: center;
+	color: {{ text.body }};
+}
+
+QProgressBar::chunk {
+	background: {{ accent.default }};
+	border-radius: 3px;
+}
+
+QSplitter::handle {
+	background: transparent;
+}
+
+/* LmmsPalette overrides ten QPalette roles and leaves the rest on Qt's light standard palette, so
+   AlternateBase and the Light/Midlight/Mid/Dark bevel ramp arrive white. Only the first is settable
+   from a style sheet; the rest are headed off by giving every framed widget an explicit border. */
+/* A scroll area resets itself to the application palette and has no frame, so no rule above
+   reaches its viewport and it paints with whatever Base colour the host palette carries. */
+QAbstractScrollArea {
+	background-color: {{ surface.default }};
+}
+
+QAbstractScrollArea > QWidget > QWidget {
+	background-color: {{ surface.default }};
+}
+
+QAbstractItemView {
+	alternate-background-color: {{ surface.navigation }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.default }};
+	outline: none;
+}
+
+QFrame[frameShape="1"], QFrame[frameShape="2"],
+QFrame[frameShape="3"], QFrame[frameShape="6"] {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+QFrame[frameShape="4"] {
+	background-color: {{ border.default }};
+	border: none;
+	max-height: 1px;
+}
+
+QFrame[frameShape="5"] {
+	background-color: {{ border.default }};
+	border: none;
+	max-width: 1px;
+}
+
+QStatusBar {
+	background: {{ surface.navigation }};
+	color: {{ text.secondary }};
+}
+
+QStatusBar::item {
+	border: none;
+}
+
+QSplitter::handle:hover {
+	background: {{ accent.default }};
+}
+
+/* ---------------------------------------------------------------------- editor canvases ---------------------------------------------------------------------- */
+
+lmms--gui--AutomationEditor {
+	color: {{ text.body }};
+	background-color: {{ surface.default }};
+	qproperty-backgroundShade: {{ text.heading | rgba-byte 0.04 }};
+	qproperty-outOfBoundsShade: {{ shadow.base | rgba-byte 0.6 }};
+	qproperty-nodeInValueColor: {{ accent.default | rgba-byte 0.6 }};
+	qproperty-nodeOutValueColor: {{ status.danger | rgba-byte 0.6 }};
+	qproperty-nodeTangentLineColor: {{ text.secondary }};
+	qproperty-crossColor: {{ accent.default | rgba-byte 0.6 }};
+	qproperty-lineColor: {{ border.default }};
+	qproperty-beatLineColor: {{ border.hover }};
+	qproperty-barLineColor: {{ border.control }};
+	qproperty-graphColor: {{ accent.visited | rgba-byte 0.7 }};
+	qproperty-scaleColor: {{ surface.navigation }};
+	qproperty-ghostNoteColor: {{ text.tertiary | rgba-byte 0.5 }};
+	qproperty-detuningNoteColor: {{ status.danger | rgba-byte 0.5 }};
+	qproperty-ghostSampleColor: {{ text.tertiary | rgba-byte 0.5 }};
+}
+
+/* The playhead is the one moving mark in every editor, so it takes the accent; recording keeps
+   the danger colour, which is the only state that outranks it. */
+lmms--gui--PositionLine {
+	qproperty-tailGradient: true;
+	qproperty-lineColor: {{ accent.default }};
+	qproperty-recordingColor: {{ status.danger }};
+}
+
+lmms--gui--PianoRoll {
+	background-color: {{ surface.default }};
+	qproperty-backgroundShade: {{ text.heading | rgba-byte 0.03 }};
+	qproperty-outOfBoundsShade: {{ shadow.base | rgba-byte 0.6 }};
+	qproperty-noteModeColor: {{ accent.default }};
+	qproperty-noteColor: {{ accent.default }};
+	qproperty-stepNoteColor: {{ status.danger }};
+	qproperty-currentStepNoteColor: {{ status.warning }};
+	qproperty-noteTextColor: {{ text.on-fill }};
+	qproperty-noteOpacity: 230;
+	qproperty-noteBorders: false;
+	qproperty-selectedNoteColor: {{ text.heading }};
+	qproperty-ghostNoteColor: {{ border.hover }};
+	qproperty-ghostNoteTextColor: {{ text.heading }};
+	qproperty-ghostNoteOpacity: 90;
+	qproperty-ghostNoteBorders: false;
+	qproperty-barColor: {{ accent.default }};
+	qproperty-markedSemitoneColor: {{ accent.default | rgba-byte 0.14 }};
+	qproperty-knifeCutLine: {{ status.danger }};
+
+	/* Piano keys. A white key is white and a black key is black in both schemes, so the white keys
+	   read the light scheme's colours and the black keys the dark scheme's, whatever the scheme. */
+	qproperty-whiteKeyWidth: 64;
+	qproperty-whiteKeyActiveTextColor: {{ text.on-fill }};
+	qproperty-whiteKeyActiveTextShadow: {{ surface.default | in light }};
+	qproperty-whiteKeyActiveBackground: {{ accent.default }};
+	qproperty-whiteKeyInactiveTextColor: {{ text.on-light }};
+	qproperty-whiteKeyInactiveTextShadow: {{ surface.default | in light }};
+	qproperty-whiteKeyInactiveBackground: {{ surface.default | in light }};
+	qproperty-whiteKeyDisabledBackground: {{ border.hover | in light }};
+	qproperty-blackKeyWidth: 48;
+	qproperty-blackKeyActiveBackground: {{ accent.default }};
+	qproperty-blackKeyInactiveBackground: {{ surface.root | in dark }};
+	qproperty-blackKeyDisabledBackground: {{ border.hover | in dark }};
+
+	/* Grid lines */
+	qproperty-lineColor: {{ border.default }};
+	qproperty-beatLineColor: {{ border.hover }};
+	qproperty-barLineColor: {{ border.control }};
+
+	/* Text on the white piano keys */
+	qproperty-textColor: {{ text.on-light }};
+	qproperty-textColorLight: {{ accent.default }};
+	qproperty-textShadow: {{ surface.default | in light }};
+}
+
+lmms--gui--PianoView {
+	background-color: {{ surface.default }};
+}
+
+/* Song and pattern editor canvases are content, so they are raised off the frame around them. */
+lmms--gui--TrackContainerView QFrame {
+	background-color: {{ surface.default }};
+}
+
+lmms--gui--TrackContainerView QLabel {
+	background: none;
+}
+
+lmms--gui--TrackContentWidget {
+	/* Colours */
+	/* The darker band is the content surface mixed part way to the navigation surface, so the
+	   grid lines stay visible on it. */
+	qproperty-darkerColor: {{ surface.navigation | at 0.55 over surface.default }};
+	qproperty-lighterColor: {{ surface.default }};
+	qproperty-coarseGridColor: {{ border.control }};
+	qproperty-fineGridColor: {{ border.default }};
+	qproperty-horizontalColor: {{ border.default }};
+	qproperty-embossColor: rgba(0, 0, 0, 0);
+
+	/* Line widths */
+	qproperty-coarseGridWidth: 1;
+	qproperty-fineGridWidth: 1;
+	qproperty-horizontalWidth: 1;
+	qproperty-embossWidth: 0;
+
+	/* A positive offset moves the emboss to the right. */
+	qproperty-embossOffset: 0;
+}
+
+/* TrackView auto-fills itself with a hardcoded near-black that its children leave one pixel of
+   showing, so the row separator is really this background: make it the hairline it should be. */
+lmms--gui--TrackView {
+	background-color: {{ border.default }};
+}
+
+/* Track controls frame the grid rather than carry it, so they take the recessed surface. */
+lmms--gui--TrackView > QWidget {
+	background-color: {{ surface.navigation }};
+}
+
+lmms--gui--TimeLineWidget {
+	font-size: 7pt;
+	min-height: 1.5em;
+	max-height: 1.5em;
+
+	qproperty-inactiveLoopColor: {{ border.default }};
+	qproperty-inactiveLoopBrush: {{ border.default }};
+	qproperty-inactiveLoopInnerColor: {{ border.default }};
+	qproperty-inactiveLoopHandleColor: {{ text.tertiary | rgba-byte 0.5 }};
+
+	qproperty-activeLoopColor: {{ accent.default }};
+	qproperty-activeLoopBrush: {{ accent.default }};
+	qproperty-activeLoopInnerColor: {{ accent.default }};
+	qproperty-activeLoopHandleColor: {{ text.heading | rgba-byte 0.8 }};
+
+	qproperty-loopRectangleVerticalPadding: 1;
+	qproperty-loopHandleWidth: 8;
+
+	qproperty-barLineColor: {{ text.tertiary }};
+	qproperty-barNumberColor: {{ text.secondary }};
+}
+
+/* ---------------------------------------------------------------------- clips ---------------------------------------------------------------------- */
+
+/* The four kinds of clip are categories, not states, so they take the syntax colours and the
+   visited-link accent, and leave the accent to mean selection. A sheet with no syntax colours
+   leaves those lines out, and LMMS draws those clips in its own colours. */
+lmms--gui--ClipView {
+	qproperty-mutedColor: {{ text.tertiary | rgba-byte 0.55 }};
+	qproperty-mutedBackgroundColor: {{ surface.navigation-hover }};
+	qproperty-selectedColor: {{ accent.default }};
+	qproperty-patternClipBackground: {{ surface.navigation-hover }};
+	qproperty-textColor: {{ text.on-fill }};
+	qproperty-textBackgroundColor: rgba(0, 0, 0, 0);
+	qproperty-textShadowColor: rgba(0, 0, 0, 0);
+	qproperty-gradient: false;
+	qproperty-markerColor: {{ text.on-fill | rgba-byte 0.5 }};
+	font-size: {{ font.size.label }};
+}
+
+lmms--gui--MidiClipView {
+	background-color: {{ syntax.string? }};
+	color: {{ text.on-fill }};
+
+	qproperty-noteFillColor: {{ text.on-fill | rgba-byte 0.85 }};
+	qproperty-noteBorderColor: {{ syntax.string? }};
+	qproperty-mutedNoteFillColor: {{ text.tertiary | rgba-byte 0.85 }};
+	qproperty-mutedNoteBorderColor: {{ surface.navigation-hover }};
+}
+
+lmms--gui--SampleClipView {
+	background-color: {{ syntax.number? }};
+	color: {{ text.on-fill }};
+}
+
+lmms--gui--AutomationClipView {
+	background-color: {{ accent.visited }};
+	color: {{ text.on-fill | rgba-byte 0.7 }};
+}
+
+lmms--gui--PatternClipView {
+	background-color: {{ syntax.type? }};
+	qproperty-emptyTrackHeightRatio: 0.5;
+	qproperty-verticalPadding: 0.15;
+	qproperty-noteVerticalSpacing: 0.2;
+	qproperty-noteHorizontalSpacing: 0.2;
+	qproperty-noteColor: {{ text.on-fill }};
+}
+
+/* ---------------------------------------------------------------------- scroll bars ---------------------------------------------------------------------- */
+
+/* Scroll bars: no track, and a thumb that darkens under the pointer. */
+QScrollBar:horizontal {
+	background: transparent;
+	border: none;
+	height: 10px;
+	margin: 0px 10px;
+}
+
+QScrollBar:vertical {
+	background: transparent;
+	border: none;
+	width: 10px;
+	margin: 10px 0px;
+}
+
+QScrollBar::add-page, QScrollBar::sub-page {
+	background: none;
+}
+
+QScrollBar::handle:horizontal {
+	background: {{ border.hover }};
+	border: 3px solid transparent;
+	border-radius: 4px;
+	min-width: 24px;
+}
+
+QScrollBar::handle:vertical {
+	background: {{ border.hover }};
+	border: 3px solid transparent;
+	border-radius: 4px;
+	min-height: 24px;
+}
+
+QScrollBar::handle:hover, QScrollBar::handle:pressed {
+	background: {{ text.tertiary }};
+}
+
+QScrollBar::handle:disabled {
+	background: transparent;
+}
+
+lmms--gui--EffectRackView QScrollBar::handle:vertical:disabled {
+	background: {{ border.default }};
+	border: 3px solid transparent;
+	border-radius: 4px;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+	background: transparent;
+	border: none;
+	border-radius: 0px;
+	subcontrol-origin: margin;
+}
+
+QScrollBar::add-line:horizontal	{ subcontrol-position: right; width: 10px; }
+QScrollBar::sub-line:horizontal	{ subcontrol-position: left; width: 10px; }
+QScrollBar::add-line:vertical	{ subcontrol-position: bottom; height: 10px; }
+QScrollBar::sub-line:vertical	{ subcontrol-position: top; height: 10px; }
+
+QScrollBar::add-line:hover, QScrollBar::sub-line:hover,
+QScrollBar::add-line:pressed, QScrollBar::sub-line:pressed,
+QScrollBar::add-line:disabled, QScrollBar::sub-line:disabled {
+	background: transparent;
+}
+
+QScrollBar::left-arrow:horizontal, QScrollBar::right-arrow:horizontal,
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+	border: none;
+	background-color: none;
+	width: 5px;
+	height: 5px;
+}
+
+QScrollBar::left-arrow:horizontal, QScrollBar::right-arrow:horizontal {
+	margin-top: 3px;
+}
+
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+	margin-left: 3px;
+}
+
+QScrollBar::left-arrow:horizontal { background-image: url("resources:sbarrow_left.png"); }
+QScrollBar::right-arrow:horizontal { background-image: url("resources:sbarrow_right.png"); }
+QScrollBar::up-arrow:vertical { background-image: url("resources:sbarrow_up.png"); }
+QScrollBar::down-arrow:vertical { background-image: url("resources:sbarrow_down.png"); }
+QScrollBar::left-arrow:horizontal:disabled { background-image: url("resources:sbarrow_left_d.png"); }
+QScrollBar::right-arrow:horizontal:disabled { background-image: url("resources:sbarrow_right_d.png"); }
+QScrollBar::up-arrow:vertical:disabled { background-image: url("resources:sbarrow_up_d.png"); }
+QScrollBar::down-arrow:vertical:disabled { background-image: url("resources:sbarrow_down_d.png"); }
+lmms--gui--EffectRackView QScrollBar::up-arrow:vertical:disabled { background-image: url("resources:sbarrow_up.png"); }
+lmms--gui--EffectRackView QScrollBar::down-arrow:vertical:disabled { background-image: url("resources:sbarrow_down.png"); }
+
+/* ---------------------------------------------------------------------- buttons ---------------------------------------------------------------------- */
+
+/* LMMS's own buttons: no fill and a hairline, with an accent border under the pointer. */
+QPushButton#btn {
+	color: {{ text.body }};
+	padding: 4px {{ metrics.control.padding-x }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+	background: transparent;
+	font-weight: 500;
+}
+
+QPushButton#btn:hover {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	color: {{ text.heading }};
+}
+
+QPushButton#btn:pressed,
+QPushButton#btn:checked {
+	color: {{ text.on-fill }};
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ accent.default }};
+}
+
+QPushButton#btn:disabled {
+	color: {{ text.tertiary }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+/* 20px = 1px border + 2px padding + 14px icon + 2px padding + 1px border */
+QPushButton#btn-mute,
+QPushButton#btn-mute-inv,
+QPushButton#btn-mute-inv:checked,
+QPushButton#btn-solo,
+lmms--gui--TrackOperationsWidget QPushButton {
+	padding: 2;
+	min-height: 14;
+	max-height: 14;
+	min-width: 14;
+	max-width: 14;
+}
+
+/* 16px = 1px border + 2px padding + 10px icon + 2px padding + 1px border */
+QPushButton#btn-stepper-down,
+QPushButton#btn-stepper-left,
+QPushButton#btn-stepper-right {
+	padding: 2;
+	min-height: 10;
+	max-height: 10;
+	min-width: 10;
+	max-width: 10;
+}
+
+/* These buttons repeat on every track, so they have no border until the pointer is over them. */
+QPushButton#btn-stepper-down,
+QPushButton#btn-stepper-left,
+QPushButton#btn-stepper-right,
+QPushButton#btn-mute,
+QPushButton#btn-mute-inv:checked,
+QPushButton#btn-solo,
+lmms--gui--TrackOperationsWidget QPushButton {
+	border: {{ metrics.border.width }} solid transparent;
+	border-radius: {{ metrics.radius.small }};
+	background: transparent;
+}
+
+QPushButton#btn-stepper-down::menu-indicator,
+QPushButton#btn-stepper-left::menu-indicator,
+QPushButton#btn-stepper-right::menu-indicator,
+lmms--gui--TrackOperationsWidget QPushButton::menu-indicator {
+	image: none;
+}
+
+lmms--gui--TrackOperationsWidget QPushButton {
+	image: url("resources:gear.svg");
+}
+
+QPushButton#btn-mute,
+QPushButton#btn-mute-inv:checked {
+	image: url("resources:speaker.svg");
+}
+
+QPushButton#btn-solo {
+	image: url("resources:headphones.svg");
+}
+
+QPushButton#btn-stepper-left {
+	image: url("resources:arrow-left.svg");
+}
+
+QPushButton#btn-stepper-right {
+	image: url("resources:arrow-right.svg");
+}
+
+QPushButton#btn-stepper-down {
+	image: url("resources:arrow-down.svg");
+}
+
+QPushButton#btn-stepper-down:hover,
+QPushButton#btn-stepper-left:hover,
+QPushButton#btn-stepper-right:hover,
+QPushButton#btn-mute:hover,
+QPushButton#btn-solo:hover,
+lmms--gui--TrackOperationsWidget QPushButton:hover {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	background: transparent;
+}
+
+QPushButton#btn-stepper-down:pressed,
+QPushButton#btn-stepper-left:pressed,
+QPushButton#btn-stepper-right:pressed,
+lmms--gui--TrackOperationsWidget QPushButton:pressed {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: transparent;
+}
+
+/* Mute and solo are latched states, so they invert to a solid fill the way a status chip does. */
+QPushButton#btn-mute-inv,
+QPushButton#btn-mute:checked {
+	image: url("resources:speaker_slash.svg");
+	border: {{ metrics.border.width }} solid {{ status.danger }};
+	background: {{ status.danger }};
+}
+
+QPushButton#btn-solo:checked {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ accent.default }};
+}
+
+/* ---------------------------------------------------------------------- toolbars ---------------------------------------------------------------------- */
+
+/* The menu bar, toolbars, sidebar and track controls are all the navigation surface. */
+QWidget#mainToolbar {
+	background: {{ surface.navigation }};
+	border-bottom: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+QToolBar {
+	background: {{ surface.navigation }};
+	border: none;
+	border-bottom: {{ metrics.border.width }} solid {{ border.default }};
+	padding: 2px 8px;
+	spacing: 0;
+}
+
+QToolBar::separator {
+	border: none;
+	width: 8px;
+}
+
+QToolButton, QToolButton::menu-button {
+	margin: 1px;
+	padding: 3px;
+	border: {{ metrics.border.width }} solid transparent;
+	border-radius: {{ metrics.radius.small }};
+	background: transparent;
+	font-size: 10px;
+	color: {{ text.on-navigation }};
+}
+
+QToolButton:hover, QToolButton::menu-button:hover {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	background: {{ surface.navigation-hover }};
+	color: {{ text.heading }};
+}
+
+QToolButton:pressed {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ surface.navigation-hover }};
+}
+
+QToolButton:checked {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ accent.default | rgba-byte 0.2 }};
+	color: {{ text.heading }};
+}
+
+QToolButton:checked:hover {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ accent.default | rgba-byte 0.3 }};
+}
+
+QToolButton:disabled {
+	color: {{ text.tertiary }};
+}
+
+QToolButton[popupMode="1"] {
+	margin-right: 13px;
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+QToolButton::menu-button {
+	subcontrol-origin: margin;
+	width: 13px;
+	padding: 0;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+/* The oscilloscope and CPU meter sit directly on the toolbar surface. */
+lmms--gui--Oscilloscope {
+	background: none;
+	border: none;
+	qproperty-leftChannelColor: {{ accent.default }};
+	qproperty-rightChannelColor: {{ syntax.type? }};
+	qproperty-otherChannelsColor: {{ accent.visited }};
+	qproperty-clippingColor: {{ status.danger }};
+}
+
+lmms--gui--CPULoadWidget {
+	border: none;
+	background: url("resources:cpuload_bg.png");
+	qproperty-stepSize: 1;
+}
+
+/* Master volume and pitch, on the main toolbar. */
+lmms--gui--AutomatableSlider::groove:vertical {
+	background: {{ surface.root }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: 2px;
+	width: 2px;
+	margin: 2px 2px;
+}
+
+lmms--gui--AutomatableSlider::handle:vertical {
+	background: none;
+	border-image: url("resources:main_slider.png");
+	width: 26px;
+	height: 10px;
+	border-radius: 2px;
+	margin: -4px -12px -2px;
+}
+
+lmms--gui--AutomatableSlider::groove:horizontal {
+	background: {{ surface.root }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: 2px;
+	height: 2px;
+	margin: 2px;
+}
+
+lmms--gui--AutomatableSlider::handle:horizontal {
+	background: none;
+	border-image: url("resources:horizontal_slider.png");
+	width: 10px;
+	height: 26px;
+	border-radius: 2px;
+	margin: -12px -2px;
+}
+
+/* ---------------------------------------------------------------------- track labels and sidebar ---------------------------------------------------------------------- */
+
+lmms--gui--TrackLabelButton {
+	background-color: transparent;
+	border: {{ metrics.border.width }} solid transparent;
+	color: {{ text.body }};
+	font-size: {{ font.size.label }};
+	font-weight: normal;
+	padding: 2px 4px;
+}
+
+lmms--gui--TrackLabelButton:hover {
+	background: {{ surface.navigation-hover }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	color: {{ text.heading }};
+}
+
+lmms--gui--TrackLabelButton:pressed {
+	background: {{ surface.navigation-hover }};
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+}
+
+/* The selected track's name is a raised card, not a tinted row. */
+lmms--gui--TrackLabelButton:checked {
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	background: {{ surface.default }};
+	color: {{ text.heading }};
+}
+
+lmms--gui--TrackLabelButton:checked:pressed {
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	background: {{ surface.default }};
+}
+
+/* A sidebar page's title is not a selection, so it takes the hover surface rather than the accent. */
+lmms--gui--SideBarWidget {
+	selection-background-color: {{ surface.navigation-hover }};
+	selection-color: {{ text.heading }};
+}
+
+lmms--gui--SideBar {
+	subcontrol-position: center;
+	background: {{ surface.navigation }};
+	border-right: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+lmms--gui--SideBar QToolButton {
+	background: none;
+	border: {{ metrics.border.width }} solid transparent;
+	color: {{ text.on-navigation }};
+	font-size: {{ font.size.caption }};
+}
+
+lmms--gui--SideBar QToolButton:hover {
+	background: {{ surface.navigation-hover }};
+	border: {{ metrics.border.width }} solid transparent;
+	color: {{ text.heading }};
+	font-size: {{ font.size.caption }};
+}
+
+lmms--gui--SideBar QToolButton:pressed {
+	background: {{ surface.navigation-hover }};
+	border: {{ metrics.border.width }} solid {{ accent.default }};
+	font-size: {{ font.size.caption }};
+}
+
+/* The open sidebar page is the tab-selection case: a raised fill plus an accent edge. */
+lmms--gui--SideBar QToolButton:checked {
+	background: {{ surface.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-left: 2px solid {{ accent.default }};
+	color: {{ text.heading }};
+	font-size: {{ font.size.caption }};
+}
+
+lmms--gui--PluginDescWidget {
+	border: {{ metrics.border.width }} solid transparent;
+	border-bottom: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: 0px;
+	background-color: transparent;
+	color: {{ text.body }};
+	font-weight: bold;
+	margin: 0px;
+}
+
+lmms--gui--PluginDescWidget:hover {
+	background: {{ surface.navigation-hover }};
+	color: {{ text.heading }};
+}
+
+/* ---------------------------------------------------------------------- windows, tabs and panels ---------------------------------------------------------------------- */
+
+/* SubWindow paints its own title bar, so the gradient slots are given one flat frame colour each. */
+lmms--gui--SubWindow {
+	color: {{ surface.navigation }};
+	qproperty-activeColor: {{ surface.navigation-hover }};
+	qproperty-textShadowColor: rgba(0, 0, 0, 0);
+	qproperty-borderColor: {{ border.default }};
+}
+
+lmms--gui--SubWindow > QLabel {
+	color: {{ text.on-navigation }};
+	font-size: {{ font.size.caption }};
+	font-style: normal;
+}
+
+lmms--gui--SubWindow > QPushButton {
+	background-color: transparent;
+	border: {{ metrics.border.width }} solid transparent;
+	border-radius: {{ metrics.radius.small }};
+}
+
+lmms--gui--SubWindow > QPushButton:hover {
+	background-color: {{ text.heading | rgba-byte 0.12 }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+	border-radius: {{ metrics.radius.small }};
+}
+
+lmms--gui--TabWidget {
+	background-color: {{ surface.default }};
+	qproperty-tabText: {{ text.on-navigation }};
+	qproperty-tabTitleText: {{ text.heading }};
+	qproperty-tabSelected: {{ surface.default }};
+	qproperty-tabTextSelected: {{ text.heading }};
+	qproperty-tabBackground: {{ surface.navigation }};
+	qproperty-tabBorder: {{ border.default }};
+}
+
+lmms--gui--GroupBox {
+	background-color: {{ surface.default }};
+}
+
+lmms--gui--EffectSelectDialog QScrollArea {
+	background: {{ surface.default }};
+}
+
+lmms--gui--SetupDialog QScrollArea {
+	border: 0px;
+}
+
+lmms--gui--EffectControlDialog QGroupBox {
+	background: {{ surface.default }};
+	margin-top: 1ex;
+	padding: 10px 2px 1px;
+	border-radius: {{ metrics.radius.default }};
+	border: {{ metrics.border.width }} solid {{ border.default }};
+}
+
+lmms--gui--EffectControlDialog QGroupBox::title {
+	subcontrol-origin: margin;
+	subcontrol-position: top center;
+	background: {{ surface.default }};
+	color: {{ text.secondary }};
+	border-radius: {{ metrics.radius.small }};
+	border: none;
+	padding: 2px 6px;
+}
+
+lmms--gui--Sf2InstrumentView > QLabel {
+	font-size: 10px;
+}
+
+/* ---------------------------------------------------------------------- mixer ---------------------------------------------------------------------- */
+
+lmms--gui--MixerView QPushButton,
+lmms--gui--EffectRackView QPushButton,
+lmms--gui--ControllerRackView QPushButton {
+	font-size: 10px;
+}
+
+lmms--gui--MixerChannelView {
+	background: {{ surface.navigation }};
+	color: {{ text.body }};
+	qproperty-backgroundActive: {{ surface.default }};
+	qproperty-strokeOuterActive: {{ accent.default }};
+	qproperty-strokeOuterInactive: {{ border.default }};
+	qproperty-strokeInnerActive: {{ accent.default }};
+	qproperty-strokeInnerInactive: {{ surface.root }};
+}
+
+lmms--gui--MixerChannelView QGraphicsView {
+	background: transparent;
+	border-style: none;
+}
+
+lmms--gui--PeakIndicator {
+	background-color: {{ surface.root }};
+	font-size: 7pt;
+}
+
+/* The one place status colours mean what they say: a meter reading level against clipping. */
+lmms--gui--Fader {
+	qproperty-peakOk: {{ status.success }};
+	qproperty-peakWarn: {{ status.warning }};
+	qproperty-peakClip: {{ status.danger }};
+	qproperty-unityMarker: {{ border.control }};
+}
+
+/* ---------------------------------------------------------------------- instrument graphs ---------------------------------------------------------------------- */
+
+lmms--gui--EnvelopeGraph {
+	qproperty-noAmountColor: {{ border.control }};
+	qproperty-fullAmountColor: {{ accent.default }};
+	qproperty-markerFillColor: {{ text.heading }};
+	qproperty-markerOutlineColor: {{ surface.root }};
+}
+
+lmms--gui--LfoGraph {
+	qproperty-noAmountColor: {{ border.control }};
+	qproperty-fullAmountColor: {{ accent.default }};
+}
+
+lmms--gui--VectorView {
+	qproperty-colorTrace: {{ accent.default }};
+	qproperty-colorGrid: {{ border.default | rgba-byte 0.6 }};
+	qproperty-colorLabels: {{ text.tertiary }};
+}
+
+lmms--gui--BarModelEditor {
+	qproperty-backgroundBrush: {{ surface.default }};
+	qproperty-barBrush: {{ accent.default }};
+}
+
+lmms--gui--CompressorControlDialog {
+	qproperty-inVolAreaColor: {{ text.body | rgba-byte 0.07 }};
+	qproperty-inVolColor: {{ text.body | rgba-byte 0.4 }};
+	qproperty-outVolAreaColor: {{ text.body | rgba-byte 0.12 }};
+	qproperty-outVolColor: {{ text.body | rgba-byte 0.94 }};
+	qproperty-gainReductionColor: {{ status.danger | rgba-byte 0.82 }};
+	qproperty-kneeColor: {{ accent.default }};
+	qproperty-kneeColor2: {{ syntax.type? }};
+	qproperty-threshColor: {{ accent.default | rgba-byte 0.4 }};
+	qproperty-textColor: {{ text.body | rgba-byte 0.5 }};
+	qproperty-graphColor: {{ border.default | rgba-byte 0.8 }};
+	qproperty-resetColor: {{ status.warning | rgba-byte 0.8 }};
+	qproperty-backgroundColor: {{ surface.root }};
+}
+
+/* ---------------------------------------------------------------------- knobs ---------------------------------------------------------------------- */
+
+/* Every knob takes the accent, instead of a colour of its own for each plugin. The rules after
+   this one keep each plugin's knob geometry, which is drawn to fit the plugin's artwork. */
+lmms--gui--Knob {
+	color: {{ accent.default }};
+	qproperty-outerColor: {{ accent.default }};
+	/* Without these two the indicator line falls back to QPalette::WindowText and paints near-white. */
+	qproperty-lineActiveColor: {{ accent.default }};
+	qproperty-arcActiveColor: {{ accent.default | rgba-byte 0.28 }};
+	qproperty-lineInactiveColor: {{ border.control }};
+	qproperty-arcInactiveColor: {{ border.control | rgba-byte 0.28 }};
+}
+
+lmms--gui--TripleOscillatorView lmms--gui--Knob {
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 7;
+	qproperty-centerPointX: 13.0;
+	qproperty-centerPointY: 14.0;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--KickerInstrumentView lmms--gui--Knob#smallKnob {
+	qproperty-innerRadius: 3;
+	qproperty-outerRadius: 11.0;
+	qproperty-centerPointX: 14.5;
+	qproperty-centerPointY: 14.5;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--KickerInstrumentView lmms--gui--Knob#largeKnob {
+	qproperty-innerRadius: 12.0;
+	qproperty-outerRadius: 14.5;
+	qproperty-centerPointX: 17.0;
+	qproperty-centerPointY: 17.0;
+	qproperty-lineWidth: 3;
+}
+
+lmms--gui--AudioFileProcessorView lmms--gui--Knob {
+	qproperty-innerRadius: 4;
+	qproperty-outerRadius: 11.2;
+	qproperty-centerPointX: 18.5;
+	qproperty-centerPointY: 16.5;
+	qproperty-lineWidth: 3;
+}
+
+lmms--gui--OrganicInstrumentView lmms--gui--Knob {
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 7.5;
+	qproperty-centerPointX: 10.5;
+	qproperty-centerPointY: 10.5;
+	qproperty-lineWidth: 1.5;
+}
+
+lmms--gui--OrganicInstrumentView lmms--gui--Knob#fx1Knob,
+lmms--gui--OrganicInstrumentView lmms--gui--Knob#volKnob {
+	qproperty-innerRadius: 4;
+	qproperty-outerRadius: 10.0;
+	qproperty-centerPointX: 18.5;
+	qproperty-centerPointY: 13.8;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--Sf2InstrumentView lmms--gui--Knob {
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 9.2;
+	qproperty-centerPointX: 15.5;
+	qproperty-centerPointY: 15.42;
+	qproperty-lineWidth: 2;
+}
+
+/* Sfxr draws its panel in a light wood tone, so its knobs take the text colour for light fills. */
+lmms--gui--SfxrInstrumentView lmms--gui--Knob {
+	color: {{ text.on-light }};
+	qproperty-outerColor: {{ text.on-light }};
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 9;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--OpulenzInstrumentView lmms--gui--Knob {
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 9;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--SidInstrumentView lmms--gui--Knob {
+	color: {{ text.on-light }};
+	qproperty-outerColor: {{ text.on-light }};
+	qproperty-innerRadius: 2;
+	qproperty-outerRadius: 7;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--SlicerTView lmms--gui--Knob {
+	qproperty-innerRadius: 1;
+	qproperty-outerRadius: 11;
+	qproperty-lineWidth: 3;
+}
+
+lmms--gui--WatsynView lmms--gui--Knob {
+	qproperty-innerRadius: 1;
+	qproperty-outerRadius: 7;
+	qproperty-centerPointX: 9.5;
+	qproperty-centerPointY: 9.5;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--WatsynView lmms--gui--Knob#mixKnob {
+	qproperty-outerRadius: 13;
+	qproperty-centerPointX: 15.5;
+	qproperty-centerPointY: 15.5;
+}
+
+lmms--gui--MonstroView lmms--gui--Knob {
+	qproperty-outerRadius: 9;
+	qproperty-innerRadius: 6;
+	qproperty-centerPointX: 10;
+	qproperty-centerPointY: 10;
+	qproperty-lineWidth: 2.5;
+}
+
+lmms--gui--NesInstrumentView lmms--gui--Knob {
+	qproperty-outerRadius: 11.0;
+	qproperty-innerRadius: 8.0;
+	qproperty-centerPointX: 14.5;
+	qproperty-centerPointY: 14.5;
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--CompressorControlDialog lmms--gui--Knob {
+	qproperty-lineWidth: 2;
+}
+
+lmms--gui--FrequencyShifterControlDialog lmms--gui--Knob {
+	qproperty-lineWidth: 3;
+}
+
+lmms--gui--FrequencyShifterControlDialog lmms--gui--Knob#fs_glide,
+lmms--gui--FrequencyShifterControlDialog lmms--gui--Knob#fs_dglide,
+lmms--gui--FrequencyShifterControlDialog lmms--gui--Knob#fs_phase {
+	qproperty-lineWidth: 2;
+}

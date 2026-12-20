@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -259,4 +259,38 @@ test('halon: surface.selected and accent.visited come from its own sheet, the ro
   for (const [path, how] of Object.entries(fallbacks)) assert.equal(used[path], how, path);
   const others = Object.entries(used).filter(([path]) => !(path in fallbacks));
   assert.ok(!others.some(([, how]) => how === 'default' || how.startsWith('fallback')), 'Halon gives every other role the targets use');
+});
+
+test('white-blue: lmms writes one style sheet per scheme, and leaves out the clip colours it has no syntax roles for', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const lmms = build(sheet, 'lmms');
+  assert.deepEqual(lmms.files.map((f) => f.path).sort(), ['White Blue-Dark/style.css', 'White Blue/style.css']);
+  const css = lmms.file('White Blue/style.css');
+  assert.match(css, /White Blue for LMMS, light scheme/);
+  assert.match(css, /qproperty-highlight: #00acff;/);
+  // Qt reads an rgba() alpha from 0 to 255.
+  assert.match(css, /qproperty-markedSemitoneColor: rgba\(0, 172, 255, 36\);/);
+  // The automation clip reads accent.visited, which white-blue leaves to accent.default.
+  assert.equal(sources(lmms.used)['accent.visited'], 'fallback accent.default');
+  assert.match(css, /lmms--gui--AutomationClipView \{\n\tbackground-color: #00acff;/);
+  // White-blue gives no syntax colours, so the other clip kinds keep LMMS's own.
+  assert.doesNotMatch(css, /lmms--gui--(Midi|Sample|Pattern)ClipView \{\n\tbackground-color/);
+  for (const path of ['syntax.string', 'syntax.number', 'syntax.type']) assert.equal(sources(lmms.used)[path], 'absent, its line left out', path);
+  for (const path of ['metrics.radius.small', 'font.size.label']) assert.equal(sources(lmms.used)[path], 'default', path);
+});
+
+test('lmms: piano keys read the light scheme for white keys and the dark scheme for black keys, in both schemes', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const lmms = build(sheet, 'lmms');
+  const white = text(sheet, 'light', 'surface.default');
+  const black = text(sheet, 'dark', 'surface.root');
+  for (const path of ['Halon/style.css', 'Halon-Dark/style.css']) {
+    const css = lmms.file(path);
+    assert.match(css, new RegExp(`qproperty-whiteKeyInactiveBackground: ${white};`), path);
+    assert.match(css, new RegExp(`qproperty-blackKeyInactiveBackground: ${black};`), path);
+  }
+  // The darker band of the song editor is the content surface mixed part way to the navigation surface.
+  const band = (scheme) => render(parse('{{ surface.navigation | at 0.55 over surface.default }}', 't'), sheet, scheme);
+  assert.match(lmms.file('Halon/style.css'), new RegExp(`qproperty-darkerColor: ${band('light')};`));
+  assert.match(lmms.file('Halon-Dark/style.css'), new RegExp(`qproperty-darkerColor: ${band('dark')};`));
 });

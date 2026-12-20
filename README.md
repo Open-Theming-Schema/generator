@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has four targets, `qt`,
-`steam`, `lightdm` and `trilium`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has five targets, `qt`,
+`steam`, `lightdm`, `trilium` and `lmms`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -149,6 +149,7 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `rgba <opacity>` | colour | The same, with the alpha multiplied by the opacity, such as `rgba 0.85`. The argument is PROVISIONAL. |
 | `value` | dimension, duration or number | The number without its unit. |
 | `at <opacity> over <path>` | colour | The colour drawn at that opacity over the opaque colour at `<path>`, as an opaque colour. The colour's own alpha is multiplied in. The result is a colour, so more filters can follow. |
+| `rgba-byte [<opacity>]` | colour | `rgba(r, g, b, A)` with the alpha a whole number from 0 to 255, as Qt style sheets read it, such as `rgba(37, 99, 235, 153)` from `rgba-byte 0.6`. The optional opacity multiplies the alpha. PROVISIONAL. |
 | `argb [<opacity>]` | colour | `#aarrggbb`, alpha first and always present, as Qt colour scheme files want it. The optional opacity multiplies the alpha. PROVISIONAL. |
 | `in <scheme>` | anything | The token read in the named scheme, such as `in dark`, whatever scheme is being written, so one file can hold both schemes without CSS `light-dark()`. It must be the first filter, and cannot be used with `light-dark`. PROVISIONAL. |
 | `alpha` | colour | The colour's alpha to two places, such as `0.20`. PROVISIONAL. |
@@ -169,6 +170,7 @@ errors. Each names the template, the line and the placeholder, such as
 | [`qt`](templates/qt/) | Per scheme: a Qt style sheet to load over the Fusion style, colour schemes for qt5ct and qt6ct (`colors/qt5ct/`, `colors/qt6ct/`), and the indicator images the style sheet names (`assets/<scheme>/`). |
 | [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
 | [`lightdm`](templates/lightdm/) | A login screen theme for [web-greeter](https://github.com/JezerM/web-greeter), a LightDM greeter that draws with a web engine: a theme folder holding `index.yml`, `index.html`, `greeter.js`, `style.css` and `tokens.css`, which holds both schemes. |
+| [`lmms`](templates/lmms/) | A theme for the [LMMS](https://lmms.io) digital audio workstation: per scheme, a folder holding `style.css`, to choose as the theme directory in LMMS's settings. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target started as the build of the Halon style: its templates are Halon's build for that program, with
@@ -190,6 +192,14 @@ The `trilium` target sets the variables Trilium defines for a theme, under Trili
 named after the roles the same way, and writes rules by selector where Trilium has no variable. The dark scheme
 is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. PROVISIONAL: the
 schema has no role for a second, distinct badge colour, so the "execute" badge reads `accent.visited`.
+
+The `lmms` target is a Qt style sheet that also sets the colours LMMS exposes as `qproperty-*` declarations on
+its own widgets: the piano roll and song editor grids, the clips, the meters and the knobs. Piano keys are
+objects rather than surfaces, so white keys read the light scheme's colours and black keys the dark scheme's
+in both schemes. The four kinds of clip read `syntax.string`, `syntax.number`, `accent.visited` and
+`syntax.type`; a sheet with no syntax colours leaves those lines out, and LMMS draws those clips in its own
+colours. The theme carries no images: LMMS takes each image from its default theme. A theme that recolours
+LMMS's images would need LMMS's stock images as an input, which waits on `needs`.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.

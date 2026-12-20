@@ -12,7 +12,7 @@
 //   {{ surface.root | in dark }}                 the token in a named scheme, whatever scheme is being written
 //   {{! a comment }}                             writes nothing; a line holding only comments is dropped
 
-import { hexText, rgbaText, argbText, over, text } from './values.mjs';
+import { hexText, rgbaText, rgbaByteText, argbText, over, text } from './values.mjs';
 
 export class TemplateError extends Error {}
 
@@ -110,6 +110,14 @@ const FILTERS = {
       return args.length ? opacity(args[0], 'rgba') : 1;
     },
     apply: (v, o) => ({ type: 'text', value: rgbaText(colour(v, 'rgba'), o) }),
+  },
+  // PROVISIONAL: rgba() with the alpha as a whole number from 0 to 255, as Qt style sheets read it.
+  'rgba-byte': {
+    parse: (args) => {
+      if (args.length > 1) throw new Error('filter rgba-byte takes at most one opacity');
+      return args.length ? opacity(args[0], 'rgba-byte') : 1;
+    },
+    apply: (v, o) => ({ type: 'text', value: rgbaByteText(colour(v, 'rgba-byte'), o) }),
   },
   argb: {
     parse: (args) => {
