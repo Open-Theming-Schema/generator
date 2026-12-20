@@ -102,6 +102,22 @@
       "description": "Text on a fill that is light in both schemes."
     },
     {
+      "path": "text.on-navigation-hover",
+      "$type": "color",
+      "core": false,
+      "group": "text",
+      "description": "Text and icons on a hovered menu item or navigation row, drawn on surface.navigation-hover.",
+      "fallback": "text.heading"
+    },
+    {
+      "path": "text.on-selected",
+      "$type": "color",
+      "core": false,
+      "group": "text",
+      "description": "Text and icons on a selected row, drawn on surface.selected.",
+      "fallback": "text.heading"
+    },
+    {
       "path": "border.default",
       "$type": "color",
       "core": true,

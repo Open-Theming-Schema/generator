@@ -144,6 +144,23 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   // White-blue's surface.navigation-hover is #00acff in both schemes.
   assert.match(qt.file('White Blue.qss'), /selection-background-color: #00acff;/);
 
+  // Text on a selected row and on a hovered menu item is the sheet's on-fill white, not the accent.
+  assert.equal(sources(qt.used)['text.on-selected'], 'sheet');
+  assert.equal(sources(qt.used)['text.on-navigation-hover'], 'sheet');
+  for (const scheme of ['White Blue', 'White Blue-Dark']) {
+    const qss = qt.file(`${scheme}.qss`);
+    const rule = (selector) => qss.slice(qss.indexOf(`\n${selector} {`)).split('}')[0];
+    assert.match(rule('QAbstractItemView::item:selected'), /^    color: #ffffff;/m);
+    assert.doesNotMatch(rule('QAbstractItemView::item:selected'), /^    color: #00acff;/m);
+    assert.match(rule('QAbstractItemView'), /selection-color: #ffffff;/);
+    assert.match(rule('QMenu::item:selected'), /^    color: #ffffff;/m);
+  }
+  for (const s of ['light', 'dark']) {
+    for (const arrow of ['branch-open-selected', 'branch-closed-selected']) {
+      assert.match(qt.file(`assets/${s}/${arrow}.svg`), /stroke="#ffffff"/);
+    }
+  }
+
   // The shared defaults: the title bar and the small radius, which white-blue does not give.
   assert.equal(sources(qt.used)['metrics.title-bar.height'], 'default');
   assert.match(qt.file('White Blue.qss'), /min-height: 34px;/);
@@ -154,10 +171,14 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   assert.doesNotMatch(steam.file('libraryroot.custom.css'), /syntax-|surface-shell/);
 });
 
-test('halon: the two roles with fallbacks come from its own sheet', () => {
+test('halon: surface.selected and accent.visited come from its own sheet, the row text roles from heading text', () => {
   const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
   const used = sources(build(sheet, 'qt').used);
   assert.equal(used['surface.selected'], 'sheet');
   assert.equal(used['accent.visited'], 'sheet');
-  assert.ok(!Object.values(used).some((how) => how === 'default' || how.startsWith('fallback')), 'Halon gives every role the targets use');
+  // Halon gives neither text role for a hovered or selected row, so both fall back to text.heading.
+  const fallbacks = { 'text.on-navigation-hover': 'fallback text.heading', 'text.on-selected': 'fallback text.heading' };
+  for (const [path, how] of Object.entries(fallbacks)) assert.equal(used[path], how, path);
+  const others = Object.entries(used).filter(([path]) => !(path in fallbacks));
+  assert.ok(!others.some(([, how]) => how === 'default' || how.startsWith('fallback')), 'Halon gives every other role the targets use');
 });
