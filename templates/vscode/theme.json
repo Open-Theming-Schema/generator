@@ -1,0 +1,764 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+{{! A VS Code colour theme for one scheme: the workbench colours, the TextMate scopes and the semantic }}
+{{! token colours. VS Code reads theme files as JSON with comments and accepts only #rrggbb and }}
+{{! #rrggbbaa, so every colour is written with the hex filter. }}
+{{! The syntax colours are optional roles: a sheet without them leaves those lines out, and VS Code }}
+{{! draws that code in the editor's text colour. The terminal colours are optional too: without them, }}
+{{! VS Code's integrated terminal keeps its own ANSI colours. A line that can be left out is never }}
+{{! the last of several members of an object, so the file stays valid JSON. }}
+// GENERATED FILE, do not edit.
+// {{ $style }} for VS Code, {{ $scheme }} scheme. Built from the {{ $style }} token sheet
+// by the otheme vscode target; change the sheet, then rebuild.
+{
+    "name": "{{ $style }}{{#scheme light}} Light{{/scheme}}{{#scheme dark}} Dark{{/scheme}}",
+    "type": "{{ $scheme }}",
+    "semanticHighlighting": true,
+    "colors": {
+        {{! Base colours. A disabled control is its colour at half opacity over the content surface. }}
+        "focusBorder": "{{ accent.default | hex }}",
+        "foreground": "{{ text.body | hex }}",
+        "disabledForeground": "{{ text.body | at 0.5 over surface.default | hex }}",
+        "descriptionForeground": "{{ text.secondary | hex }}",
+        "errorForeground": "{{ status.danger | hex }}",
+        "icon.foreground": "{{ text.secondary | hex }}",
+        "widget.shadow": "{{ shadow.floating | hex }}",
+        "widget.border": "{{ border.default | hex }}",
+        "selection.background": "{{ accent.focus-ring | hex }}",
+        "sash.hoverBorder": "{{ accent.default | hex }}",
+        "toolbar.hoverBackground": "{{ text.tertiary | hex 0.20 }}",
+        "toolbar.activeBackground": "{{ text.tertiary | hex 0.30 }}",
+        {{! Text content. }}
+        "textLink.foreground": "{{ accent.default | hex }}",
+        "textLink.activeForeground": "{{ accent.default | hex }}",
+        "textBlockQuote.background": "{{ surface.secondary | hex }}",
+        "textBlockQuote.border": "{{ accent.default | hex }}",
+        "textCodeBlock.background": "{{ surface.secondary | hex }}",
+        "textPreformat.foreground": "{{ text.body | hex }}",
+        "textPreformat.background": "{{ surface.secondary | hex }}",
+        "textSeparator.foreground": "{{ border.default | hex }}",
+        {{! Buttons: an accent fill; hover lowers its opacity. }}
+        "button.background": "{{ accent.default | hex }}",
+        "button.foreground": "{{ text.on-fill | hex }}",
+        "button.hoverBackground": "{{ accent.default | hex 0.85 }}",
+        "button.secondaryBackground": "{{ surface.secondary | hex }}",
+        "button.secondaryForeground": "{{ text.body | hex }}",
+        "button.secondaryHoverBackground": "{{ border.default | hex }}",
+        "checkbox.background": "{{ surface.default | hex }}",
+        "checkbox.foreground": "{{ accent.default | hex }}",
+        "checkbox.border": "{{ border.control | hex }}",
+        "badge.background": "{{ accent.default | hex }}",
+        "badge.foreground": "{{ text.on-fill | hex }}",
+        "progressBar.background": "{{ accent.default | hex }}",
+        {{! Inputs: a hairline at rest, the accent on interaction. }}
+        "input.background": "{{ surface.default | hex }}",
+        "input.foreground": "{{ text.body | hex }}",
+        "input.border": "{{ border.default | hex }}",
+        "input.placeholderForeground": "{{ text.tertiary | hex }}",
+        "inputOption.activeBackground": "{{ accent.focus-ring | hex }}",
+        "inputOption.activeBorder": "{{ accent.default | hex }}",
+        "inputOption.activeForeground": "{{ text.heading | hex }}",
+        "inputValidation.errorBackground": "{{ status.danger | hex 0.15 }}",
+        "inputValidation.errorForeground": "{{ text.body | hex }}",
+        "inputValidation.errorBorder": "{{ status.danger | hex }}",
+        "inputValidation.warningBackground": "{{ status.warning | hex 0.15 }}",
+        "inputValidation.warningForeground": "{{ text.body | hex }}",
+        "inputValidation.warningBorder": "{{ status.warning-text | hex }}",
+        "inputValidation.infoBackground": "{{ accent.default | hex 0.12 }}",
+        "inputValidation.infoForeground": "{{ text.body | hex }}",
+        "inputValidation.infoBorder": "{{ accent.default | hex }}",
+        "dropdown.background": "{{ surface.default | hex }}",
+        "dropdown.listBackground": "{{ surface.default | hex }}",
+        "dropdown.foreground": "{{ text.body | hex }}",
+        "dropdown.border": "{{ border.default | hex }}",
+        {{! Lists and trees. One list colour serves the side bar and the panels, so a selected row is surface.selected with text.on-selected, and hover is the navigation hover, which shows on both surfaces. }}
+        "list.activeSelectionBackground": "{{ surface.selected | hex }}",
+        "list.activeSelectionForeground": "{{ text.on-selected | hex }}",
+        "list.activeSelectionIconForeground": "{{ text.on-selected | hex }}",
+        "list.focusBackground": "{{ surface.selected | hex }}",
+        "list.focusForeground": "{{ text.on-selected | hex }}",
+        "list.focusHighlightForeground": "{{ accent.default | hex }}",
+        "list.inactiveSelectionBackground": "{{ surface.selected | hex }}",
+        "list.inactiveSelectionForeground": "{{ text.on-selected | hex }}",
+        "list.hoverBackground": "{{ surface.navigation-hover | hex }}",
+        "list.hoverForeground": "{{ text.on-navigation-hover | hex }}",
+        "list.highlightForeground": "{{ accent.default | hex }}",
+        "list.dropBackground": "{{ accent.focus-ring | hex }}",
+        "list.errorForeground": "{{ status.danger | hex }}",
+        "list.warningForeground": "{{ status.warning-text | hex }}",
+        "list.deemphasizedForeground": "{{ text.tertiary | hex }}",
+        "list.invalidItemForeground": "{{ status.danger | hex }}",
+        "listFilterWidget.background": "{{ surface.default | hex }}",
+        "listFilterWidget.outline": "{{ accent.default | hex }}",
+        "listFilterWidget.noMatchesOutline": "{{ status.danger | hex }}",
+        "tree.indentGuidesStroke": "{{ border.hover | hex }}",
+        {{! Activity bar: part of the navigation frame. }}
+        "activityBar.background": "{{ surface.navigation | hex }}",
+        "activityBar.foreground": "{{ text.on-navigation-hover | hex }}",
+        "activityBar.inactiveForeground": "{{ text.on-navigation | hex }}",
+        "activityBar.activeBorder": "{{ accent.default | hex }}",
+        "activityBar.activeBackground": "{{ surface.navigation-hover | hex }}",
+        "activityBarBadge.background": "{{ accent.default | hex }}",
+        "activityBarBadge.foreground": "{{ text.on-fill | hex }}",
+        {{! Side bar: one step off the content surface. }}
+        "sideBar.background": "{{ surface.secondary | hex }}",
+        "sideBar.foreground": "{{ text.body | hex }}",
+        "sideBar.border": "{{ border.default | hex }}",
+        "sideBarTitle.foreground": "{{ text.heading | hex }}",
+        "sideBarSectionHeader.background": "#00000000",
+        "sideBarSectionHeader.foreground": "{{ text.secondary | hex }}",
+        "sideBarSectionHeader.border": "{{ border.default | hex }}",
+        {{! Editor tabs on the navigation frame; the active tab is the content surface. }}
+        "editorGroupHeader.tabsBackground": "{{ surface.navigation | hex }}",
+        "editorGroupHeader.noTabsBackground": "{{ surface.navigation | hex }}",
+        "editorGroupHeader.tabsBorder": "#00000000",
+        "editorGroup.border": "{{ border.default | hex }}",
+        "editorGroup.dropBackground": "{{ accent.focus-ring | hex }}",
+        "tab.activeBackground": "{{ surface.default | hex }}",
+        "tab.activeForeground": "{{ text.heading | hex }}",
+        "tab.activeBorder": "#00000000",
+        "tab.activeBorderTop": "#00000000",
+        "tab.border": "{{ surface.navigation | hex }}",
+        "tab.inactiveBackground": "{{ surface.navigation | hex }}",
+        "tab.inactiveForeground": "{{ text.on-navigation | hex }}",
+        "tab.hoverBackground": "{{ surface.navigation-hover | hex }}",
+        "tab.hoverForeground": "{{ text.on-navigation-hover | hex }}",
+        "tab.unfocusedActiveBackground": "{{ surface.default | hex }}",
+        "tab.unfocusedActiveForeground": "{{ text.secondary | hex }}",
+        "tab.unfocusedInactiveForeground": "{{ text.on-navigation | hex 0.60 }}",
+        {{! Editor. Highlights are the accent at low opacity, a little stronger in the dark scheme. }}
+        "editor.background": "{{ surface.default | hex }}",
+        "editor.foreground": "{{ text.body | hex }}",
+        "editorLineNumber.foreground": "{{ text.tertiary | hex }}",
+        "editorLineNumber.activeForeground": "{{ text.secondary | hex }}",
+        "editorCursor.foreground": "{{ accent.default | hex }}",
+        "editor.selectionBackground": "{{ accent.focus-ring | hex }}",
+        "editor.inactiveSelectionBackground": "{{#scheme light}}{{ accent.default | hex 0.08 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.16 }}{{/scheme}}",
+        "editor.selectionHighlightBackground": "{{#scheme light}}{{ accent.default | hex 0.07 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.14 }}{{/scheme}}",
+        "editor.wordHighlightBackground": "{{#scheme light}}{{ accent.default | hex 0.06 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.12 }}{{/scheme}}",
+        "editor.wordHighlightStrongBackground": "{{#scheme light}}{{ accent.default | hex 0.10 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.20 }}{{/scheme}}",
+        "editor.findMatchBackground": "{{ accent.default | hex 0.40 }}",
+        "editor.findMatchBorder": "{{#scheme light}}#00000000{{/scheme}}{{#scheme dark}}{{ accent.default | hex }}{{/scheme}}",
+        "editor.findMatchHighlightBackground": "{{ accent.default | hex 0.22 }}",
+        "editor.findRangeHighlightBackground": "{{#scheme light}}{{ accent.default | hex 0.04 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.08 }}{{/scheme}}",
+        "editor.hoverHighlightBackground": "{{#scheme light}}{{ accent.default | hex 0.08 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.16 }}{{/scheme}}",
+        "editor.rangeHighlightBackground": "{{#scheme light}}{{ accent.default | hex 0.04 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.08 }}{{/scheme}}",
+        "editor.lineHighlightBackground": "{{ surface.secondary | hex }}",
+        "editor.lineHighlightBorder": "#00000000",
+        "editor.foldBackground": "{{#scheme light}}{{ accent.default | hex 0.05 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.10 }}{{/scheme}}",
+        "editorLink.activeForeground": "{{ accent.default | hex }}",
+        "editorWhitespace.foreground": "{{ border.hover | hex }}",
+        "editorIndentGuide.background1": "{{ border.default | hex }}",
+        "editorIndentGuide.activeBackground1": "{{ border.hover | hex }}",
+        "editorRuler.foreground": "{{ border.default | hex }}",
+        "editorCodeLens.foreground": "{{ text.tertiary | hex }}",
+        "editorGhostText.foreground": "{{ text.tertiary | hex }}",
+        "editorInlayHint.background": "{{ surface.secondary | hex }}",
+        "editorInlayHint.foreground": "{{ text.tertiary | hex }}",
+        "editorBracketMatch.background": "{{ accent.default | hex 0.10 }}",
+        "editorBracketMatch.border": "{{ accent.default | hex }}",
+        "editorBracketHighlight.foreground1": "{{ text.secondary | hex }}",
+        "editorBracketHighlight.foreground2": "{{ accent.default | hex }}",
+        "editorBracketHighlight.foreground3": "{{ syntax.type? | hex }}",
+        "editorBracketHighlight.foreground4": "{{ text.secondary | hex }}",
+        "editorBracketHighlight.foreground5": "{{ accent.default | hex }}",
+        "editorBracketHighlight.foreground6": "{{ syntax.type? | hex }}",
+        "editorBracketHighlight.unexpectedBracket.foreground": "{{ status.danger | hex }}",
+        "editorUnnecessaryCode.opacity": "#00000080",
+        "editorLightBulb.foreground": "{{ status.warning-text | hex }}",
+        "editorLightBulbAutoFix.foreground": "{{ accent.default | hex }}",
+        "editorStickyScroll.background": "{{ surface.default | hex }}",
+        "editorStickyScrollHover.background": "{{ surface.secondary | hex }}",
+        {{! Diagnostics: warning marks are status.warning-text, the text colour, not the fill. }}
+        "editorError.foreground": "{{ status.danger | hex }}",
+        "editorWarning.foreground": "{{ status.warning-text | hex }}",
+        "editorInfo.foreground": "{{ accent.default | hex }}",
+        "editorHint.foreground": "{{ text.tertiary | hex }}",
+        "problemsErrorIcon.foreground": "{{ status.danger | hex }}",
+        "problemsWarningIcon.foreground": "{{ status.warning-text | hex }}",
+        "problemsInfoIcon.foreground": "{{ accent.default | hex }}",
+        "editorMarkerNavigation.background": "{{ surface.default | hex }}",
+        "editorMarkerNavigationError.background": "{{ status.danger | hex }}",
+        "editorMarkerNavigationWarning.background": "{{ status.warning-text | hex }}",
+        "editorMarkerNavigationInfo.background": "{{ accent.default | hex }}",
+        {{! Gutter, diff and merge: status colours where they carry meaning. }}
+        "editorGutter.background": "{{ surface.default | hex }}",
+        "editorGutter.addedBackground": "{{ status.success | hex }}",
+        "editorGutter.modifiedBackground": "{{ accent.default | hex }}",
+        "editorGutter.deletedBackground": "{{ status.danger | hex }}",
+        "diffEditor.insertedTextBackground": "{{#scheme light}}{{ status.success | hex 0.12 }}{{/scheme}}{{#scheme dark}}{{ status.success | hex 0.20 }}{{/scheme}}",
+        "diffEditor.removedTextBackground": "{{#scheme light}}{{ status.danger | hex 0.12 }}{{/scheme}}{{#scheme dark}}{{ status.danger | hex 0.20 }}{{/scheme}}",
+        "diffEditor.insertedLineBackground": "{{#scheme light}}{{ status.success | hex 0.07 }}{{/scheme}}{{#scheme dark}}{{ status.success | hex 0.12 }}{{/scheme}}",
+        "diffEditor.removedLineBackground": "{{#scheme light}}{{ status.danger | hex 0.07 }}{{/scheme}}{{#scheme dark}}{{ status.danger | hex 0.12 }}{{/scheme}}",
+        "diffEditor.border": "{{ border.default | hex }}",
+        "merge.currentHeaderBackground": "{{ status.success | hex 0.35 }}",
+        "merge.currentContentBackground": "{{ status.success | hex 0.12 }}",
+        "merge.incomingHeaderBackground": "{{ accent.default | hex 0.35 }}",
+        "merge.incomingContentBackground": "{{ accent.default | hex 0.12 }}",
+        "merge.commonHeaderBackground": "{{ text.tertiary | hex 0.30 }}",
+        "merge.commonContentBackground": "{{ text.tertiary | hex 0.12 }}",
+        {{! Overview ruler and scroll bar: a flat track and a thumb. }}
+        "editorOverviewRuler.border": "#00000000",
+        "editorOverviewRuler.findMatchForeground": "{{ accent.default | hex 0.50 }}",
+        "editorOverviewRuler.errorForeground": "{{ status.danger | hex }}",
+        "editorOverviewRuler.warningForeground": "{{ status.warning-text | hex }}",
+        "editorOverviewRuler.infoForeground": "{{ accent.default | hex }}",
+        "scrollbar.shadow": "#00000000",
+        "scrollbarSlider.background": "{{ border.hover | hex 0.60 }}",
+        "scrollbarSlider.hoverBackground": "{{ text.tertiary | hex 0.60 }}",
+        "scrollbarSlider.activeBackground": "{{ text.tertiary | hex 0.80 }}",
+        {{! Minimap. }}
+        "minimap.selectionHighlight": "{{ accent.default | hex }}",
+        "minimap.findMatchHighlight": "{{ accent.default | hex }}",
+        "minimap.errorHighlight": "{{ status.danger | hex }}",
+        "minimap.warningHighlight": "{{ status.warning-text | hex }}",
+        "minimapGutter.addedBackground": "{{ status.success | hex }}",
+        "minimapGutter.modifiedBackground": "{{ accent.default | hex }}",
+        "minimapGutter.deletedBackground": "{{ status.danger | hex }}",
+        {{! Floating widgets: the content surface with a hairline. }}
+        "editorWidget.background": "{{ surface.default | hex }}",
+        "editorWidget.foreground": "{{ text.body | hex }}",
+        "editorWidget.border": "{{ border.default | hex }}",
+        "editorSuggestWidget.background": "{{ surface.default | hex }}",
+        "editorSuggestWidget.border": "{{ border.default | hex }}",
+        "editorSuggestWidget.foreground": "{{ text.body | hex }}",
+        "editorSuggestWidget.selectedBackground": "{{ surface.selected | hex }}",
+        "editorSuggestWidget.selectedForeground": "{{ text.on-selected | hex }}",
+        "editorSuggestWidget.selectedIconForeground": "{{ text.on-selected | hex }}",
+        "editorSuggestWidget.focusHighlightForeground": "{{ accent.default | hex }}",
+        "editorSuggestWidget.highlightForeground": "{{ accent.default | hex }}",
+        "editorHoverWidget.background": "{{ surface.default | hex }}",
+        "editorHoverWidget.foreground": "{{ text.body | hex }}",
+        "editorHoverWidget.border": "{{ border.default | hex }}",
+        "editorHoverWidget.statusBarBackground": "{{ surface.secondary | hex }}",
+        "debugExceptionWidget.background": "{{ status.danger | hex 0.12 }}",
+        "debugExceptionWidget.border": "{{ status.danger | hex }}",
+        {{! Peek view. }}
+        "peekView.border": "{{ accent.default | hex }}",
+        "peekViewEditor.background": "{{ surface.secondary | hex }}",
+        "peekViewEditorGutter.background": "{{ surface.secondary | hex }}",
+        "peekViewEditor.matchHighlightBackground": "{{ accent.default | hex 0.30 }}",
+        "peekViewResult.background": "{{ surface.secondary | hex }}",
+        "peekViewResult.fileForeground": "{{ text.heading | hex }}",
+        "peekViewResult.lineForeground": "{{ text.secondary | hex }}",
+        "peekViewResult.matchHighlightBackground": "{{ accent.default | hex 0.30 }}",
+        "peekViewResult.selectionBackground": "{{ surface.selected | hex }}",
+        "peekViewResult.selectionForeground": "{{ text.on-selected | hex }}",
+        "peekViewTitle.background": "{{ surface.secondary | hex }}",
+        "peekViewTitleLabel.foreground": "{{ text.heading | hex }}",
+        "peekViewTitleDescription.foreground": "{{ text.secondary | hex }}",
+        {{! Panel. }}
+        "panel.background": "{{ surface.default | hex }}",
+        "panel.border": "{{ border.default | hex }}",
+        "panelTitle.activeForeground": "{{ text.heading | hex }}",
+        "panelTitle.activeBorder": "{{ accent.default | hex }}",
+        "panelTitle.inactiveForeground": "{{ text.secondary | hex }}",
+        "panelSectionHeader.background": "{{ surface.secondary | hex }}",
+        "panelSection.border": "{{ border.default | hex }}",
+        {{! Status bar: part of the navigation frame. While debugging it takes accent.visited. }}
+        "statusBar.background": "{{ surface.navigation | hex }}",
+        "statusBar.foreground": "{{ text.on-navigation | hex }}",
+        "statusBar.border": "#00000000",
+        "statusBar.noFolderBackground": "{{ surface.navigation | hex }}",
+        "statusBar.noFolderForeground": "{{ text.on-navigation | hex }}",
+        "statusBar.debuggingBackground": "{{ accent.visited | hex }}",
+        "statusBar.debuggingForeground": "{{ text.on-fill | hex }}",
+        "statusBar.focusBorder": "{{ accent.default | hex }}",
+        "statusBarItem.hoverBackground": "{{ surface.navigation-hover | hex }}",
+        "statusBarItem.hoverForeground": "{{ text.on-navigation-hover | hex }}",
+        "statusBarItem.activeBackground": "{{ surface.navigation-hover | hex }}",
+        "statusBarItem.prominentBackground": "{{ surface.navigation-hover | hex }}",
+        "statusBarItem.prominentForeground": "{{ text.on-navigation-hover | hex }}",
+        "statusBarItem.prominentHoverBackground": "{{ surface.navigation-hover | hex }}",
+        "statusBarItem.remoteBackground": "{{ accent.default | hex }}",
+        "statusBarItem.remoteForeground": "{{ text.on-fill | hex }}",
+        "statusBarItem.errorBackground": "{{ status.danger | hex }}",
+        "statusBarItem.errorForeground": "{{ text.on-fill | hex }}",
+        "statusBarItem.warningBackground": "{{ status.warning | hex }}",
+        "statusBarItem.warningForeground": "{{ text.on-light | hex }}",
+        {{! Title bar and menu bar: part of the navigation frame. }}
+        "titleBar.activeBackground": "{{ surface.navigation | hex }}",
+        "titleBar.activeForeground": "{{ text.on-navigation | hex }}",
+        "titleBar.inactiveBackground": "{{ surface.navigation | hex }}",
+        "titleBar.inactiveForeground": "{{ text.on-navigation | hex 0.60 }}",
+        "titleBar.border": "#00000000",
+        "menubar.selectionBackground": "{{ surface.navigation-hover | hex }}",
+        "menubar.selectionForeground": "{{ text.on-navigation-hover | hex }}",
+        {{! Menus. }}
+        "menu.background": "{{ surface.default | hex }}",
+        "menu.foreground": "{{ text.body | hex }}",
+        "menu.selectionBackground": "{{ surface.navigation-hover | hex }}",
+        "menu.selectionForeground": "{{ text.on-navigation-hover | hex }}",
+        "menu.selectionBorder": "#00000000",
+        "menu.separatorBackground": "{{ border.default | hex }}",
+        "menu.border": "{{ border.default | hex }}",
+        {{! Command palette and quick input. }}
+        "quickInput.background": "{{ surface.default | hex }}",
+        "quickInput.foreground": "{{ text.body | hex }}",
+        "quickInputTitle.background": "{{ surface.secondary | hex }}",
+        "quickInputList.focusBackground": "{{ surface.selected | hex }}",
+        "quickInputList.focusForeground": "{{ text.on-selected | hex }}",
+        "quickInputList.focusIconForeground": "{{ text.on-selected | hex }}",
+        "pickerGroup.foreground": "{{ text.secondary | hex }}",
+        "pickerGroup.border": "{{ border.default | hex }}",
+        "keybindingLabel.background": "{{ surface.secondary | hex }}",
+        "keybindingLabel.foreground": "{{ text.secondary | hex }}",
+        "keybindingLabel.border": "{{ border.default | hex }}",
+        "keybindingLabel.bottomBorder": "{{ border.hover | hex }}",
+        {{! Notifications and banners belong to the navigation frame. }}
+        "notifications.background": "{{ surface.navigation | hex }}",
+        "notifications.foreground": "{{ text.heading | hex }}",
+        "notifications.border": "{{ surface.navigation-hover | hex }}",
+        "notificationToast.border": "{{ surface.navigation-hover | hex }}",
+        "notificationCenter.border": "{{ surface.navigation-hover | hex }}",
+        "notificationCenterHeader.background": "{{ surface.navigation | hex }}",
+        "notificationCenterHeader.foreground": "{{ text.heading | hex }}",
+        "notificationLink.foreground": "{{ text.on-navigation | hex }}",
+        "notificationsErrorIcon.foreground": "{{ status.danger | hex }}",
+        "notificationsWarningIcon.foreground": "{{ status.warning | hex }}",
+        "notificationsInfoIcon.foreground": "{{ text.on-navigation | hex }}",
+        "banner.background": "{{ surface.navigation | hex }}",
+        "banner.foreground": "{{ text.heading | hex }}",
+        "banner.iconForeground": "{{ text.on-navigation | hex }}",
+        {{! Breadcrumbs. }}
+        "breadcrumb.background": "{{ surface.default | hex }}",
+        "breadcrumb.foreground": "{{ text.tertiary | hex }}",
+        "breadcrumb.focusForeground": "{{ text.body | hex }}",
+        "breadcrumb.activeSelectionForeground": "{{ text.heading | hex }}",
+        "breadcrumbPicker.background": "{{ surface.default | hex }}",
+        {{! Integrated terminal. The ANSI colours are the optional terminal roles. }}
+        "terminal.background": "{{ surface.default | hex }}",
+        "terminal.foreground": "{{ text.body | hex }}",
+        "terminal.selectionBackground": "{{ accent.default | hex 0.40 }}",
+        "terminal.selectionForeground": "{{ text.on-light | hex }}",
+        "terminal.inactiveSelectionBackground": "{{#scheme light}}{{ accent.default | hex 0.40 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.25 }}{{/scheme}}",
+        "terminalCursor.foreground": "{{ accent.default | hex }}",
+        "terminal.ansiBlack": "{{ terminal.black? | hex }}",
+        "terminal.ansiRed": "{{ terminal.red? | hex }}",
+        "terminal.ansiGreen": "{{ terminal.green? | hex }}",
+        "terminal.ansiYellow": "{{ terminal.yellow? | hex }}",
+        "terminal.ansiBlue": "{{ terminal.blue? | hex }}",
+        "terminal.ansiMagenta": "{{ terminal.magenta? | hex }}",
+        "terminal.ansiCyan": "{{ terminal.cyan? | hex }}",
+        "terminal.ansiWhite": "{{ terminal.white? | hex }}",
+        "terminal.ansiBrightBlack": "{{ terminal.bright-black? | hex }}",
+        "terminal.ansiBrightRed": "{{ terminal.bright-red? | hex }}",
+        "terminal.ansiBrightGreen": "{{ terminal.bright-green? | hex }}",
+        "terminal.ansiBrightYellow": "{{ terminal.bright-yellow? | hex }}",
+        "terminal.ansiBrightBlue": "{{ terminal.bright-blue? | hex }}",
+        "terminal.ansiBrightMagenta": "{{ terminal.bright-magenta? | hex }}",
+        "terminal.ansiBrightCyan": "{{ terminal.bright-cyan? | hex }}",
+        "terminal.ansiBrightWhite": "{{ terminal.bright-white? | hex }}",
+        {{! Debugging. }}
+        "debugToolBar.background": "{{ surface.navigation | hex }}",
+        "debugToolBar.border": "{{ surface.navigation-hover | hex }}",
+        "debugIcon.breakpointForeground": "{{ status.danger | hex }}",
+        "debugIcon.startForeground": "{{ status.success | hex }}",
+        "debugIcon.stopForeground": "{{ status.danger | hex }}",
+        "debugIcon.restartForeground": "{{ status.success | hex }}",
+        "debugIcon.pauseForeground": "{{ accent.default | hex }}",
+        "debugIcon.stepOverForeground": "{{ accent.default | hex }}",
+        "debugIcon.stepIntoForeground": "{{ accent.default | hex }}",
+        "debugIcon.stepOutForeground": "{{ accent.default | hex }}",
+        "debugIcon.continueForeground": "{{ status.success | hex }}",
+        "editor.stackFrameHighlightBackground": "{{ status.warning | hex 0.15 }}",
+        "editor.focusedStackFrameHighlightBackground": "{{ status.success | hex 0.12 }}",
+        "debugConsole.infoForeground": "{{ accent.default | hex }}",
+        "debugConsole.warningForeground": "{{ status.warning-text | hex }}",
+        "debugConsole.errorForeground": "{{ status.danger | hex }}",
+        "debugConsole.sourceForeground": "{{ text.secondary | hex }}",
+        {{! Testing. }}
+        "testing.iconPassed": "{{ status.success | hex }}",
+        "testing.iconFailed": "{{ status.danger | hex }}",
+        "testing.iconErrored": "{{ status.danger | hex }}",
+        "testing.iconQueued": "{{ status.warning-text | hex }}",
+        "testing.iconSkipped": "{{ text.tertiary | hex }}",
+        {{! Source control decorations. }}
+        "gitDecoration.modifiedResourceForeground": "{{ accent.default | hex }}",
+        "gitDecoration.addedResourceForeground": "{{ status.success | hex }}",
+        "gitDecoration.untrackedResourceForeground": "{{ status.success | hex }}",
+        "gitDecoration.deletedResourceForeground": "{{ status.danger | hex }}",
+        "gitDecoration.renamedResourceForeground": "{{ status.success | hex }}",
+        "gitDecoration.conflictingResourceForeground": "{{ status.warning-text | hex }}",
+        "gitDecoration.ignoredResourceForeground": "{{ text.tertiary | hex }}",
+        "gitDecoration.submoduleResourceForeground": "{{ text.secondary | hex }}",
+        {{! Settings, extensions and the welcome page. }}
+        "settings.headerForeground": "{{ text.heading | hex }}",
+        "settings.modifiedItemIndicator": "{{ accent.default | hex }}",
+        "settings.focusedRowBackground": "{{ surface.secondary | hex }}",
+        "settings.rowHoverBackground": "{{#scheme light}}{{ accent.default | hex 0.04 }}{{/scheme}}{{#scheme dark}}{{ accent.default | hex 0.08 }}{{/scheme}}",
+        "extensionButton.prominentBackground": "{{ accent.default | hex }}",
+        "extensionButton.prominentForeground": "{{ text.on-fill | hex }}",
+        "extensionButton.prominentHoverBackground": "{{ accent.default | hex 0.85 }}",
+        "extensionBadge.remoteBackground": "{{ accent.default | hex }}",
+        "extensionBadge.remoteForeground": "{{ text.on-fill | hex }}",
+        "welcomePage.tileBackground": "{{ surface.secondary | hex }}",
+        "welcomePage.tileHoverBackground": "{{ border.default | hex }}",
+        "welcomePage.progress.background": "{{ surface.secondary | hex }}",
+        "welcomePage.progress.foreground": "{{ accent.default | hex }}",
+        "walkthrough.embeddedEditorBackground": "{{ surface.secondary | hex }}",
+        {{! Symbol icons: types in syntax.type, constants in syntax.number, names in heading text. }}
+        "symbolIcon.classForeground": "{{ syntax.type? | hex }}",
+        "symbolIcon.interfaceForeground": "{{ syntax.type? | hex }}",
+        "symbolIcon.enumeratorForeground": "{{ syntax.type? | hex }}",
+        "symbolIcon.structForeground": "{{ syntax.type? | hex }}",
+        "symbolIcon.eventForeground": "{{ accent.default | hex }}",
+        "symbolIcon.functionForeground": "{{ text.heading | hex }}",
+        "symbolIcon.methodForeground": "{{ text.heading | hex }}",
+        "symbolIcon.constructorForeground": "{{ text.heading | hex }}",
+        "symbolIcon.constantForeground": "{{ syntax.number? | hex }}",
+        "symbolIcon.enumeratorMemberForeground": "{{ syntax.number? | hex }}",
+        "symbolIcon.variableForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.fieldForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.propertyForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.namespaceForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.moduleForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.keywordForeground": "{{ accent.default | hex }}",
+        "symbolIcon.snippetForeground": "{{ text.secondary | hex }}",
+        "symbolIcon.textForeground": "{{ text.secondary | hex }}",
+        {{! Charts. }}
+        "charts.foreground": "{{ text.body | hex }}",
+        "charts.lines": "{{ border.hover | hex }}",
+        "charts.red": "{{ status.danger | hex }}",
+        "charts.blue": "{{ accent.default | hex }}",
+        "charts.yellow": "{{ status.warning | hex }}",
+        "charts.orange": "{{ status.warning-text | hex }}",
+        "charts.green": "{{ status.success | hex }}",
+        "charts.purple": "{{ accent.visited | hex }}"
+    },
+    {{! TextMate scopes: comments in tertiary text, keywords in the accent, defined names in bold heading text, types, strings and numbers in the syntax roles. }}
+    "tokenColors": [
+        {
+            "scope": [
+                "comment",
+                "punctuation.definition.comment"
+            ],
+            "settings": {
+                "foreground": "{{ text.tertiary | hex }}",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "string",
+                "punctuation.definition.string"
+            ],
+            "settings": {
+                "foreground": "{{ syntax.string? | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "constant.numeric",
+                "constant.language",
+                "constant.character",
+                "constant.other",
+                "support.constant",
+                "variable.other.enummember"
+            ],
+            "settings": {
+                "foreground": "{{ syntax.number? | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "constant.character.escape"
+            ],
+            "settings": {
+                "foreground": "{{ syntax.number? | hex }}",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": [
+                "keyword",
+                "storage",
+                "storage.type",
+                "storage.modifier"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "keyword.operator",
+                "punctuation",
+                "meta.brace"
+            ],
+            "settings": {
+                "foreground": "{{ text.secondary | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "entity.name.function",
+                "support.function",
+                "meta.function-call.generic"
+            ],
+            "settings": {
+                "foreground": "{{ text.heading | hex }}",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": [
+                "entity.name.type",
+                "entity.name.class",
+                "entity.name.struct",
+                "entity.name.enum",
+                "entity.name.interface",
+                "entity.name.namespace",
+                "support.class",
+                "support.type",
+                "entity.other.inherited-class"
+            ],
+            "settings": {
+                "foreground": "{{ syntax.type? | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "support.type.property-name"
+            ],
+            "settings": {
+                "foreground": "{{ text.body | hex }}",
+                "fontStyle": ""
+            }
+        },
+        {
+            "scope": [
+                "support.type.property-name.json"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}",
+                "fontStyle": ""
+            }
+        },
+        {
+            "scope": [
+                "variable",
+                "variable.parameter",
+                "variable.other"
+            ],
+            "settings": {
+                "foreground": "{{ text.body | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "variable.language"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "entity.name.tag"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "punctuation.definition.tag"
+            ],
+            "settings": {
+                "foreground": "{{ text.secondary | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "entity.other.attribute-name"
+            ],
+            "settings": {
+                "foreground": "{{ text.secondary | hex }}",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "entity.other.attribute-name.class.css",
+                "entity.other.attribute-name.id.css"
+            ],
+            "settings": {
+                "foreground": "{{ text.heading | hex }}",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": [
+                "entity.name.function.decorator",
+                "meta.decorator",
+                "punctuation.decorator"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "markup.heading",
+                "entity.name.section.markdown"
+            ],
+            "settings": {
+                "foreground": "{{ text.heading | hex }}",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": [
+                "markup.bold"
+            ],
+            "settings": {
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": [
+                "markup.italic"
+            ],
+            "settings": {
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "markup.underline.link",
+                "string.other.link"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "markup.quote"
+            ],
+            "settings": {
+                "foreground": "{{ text.secondary | hex }}",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": [
+                "markup.inline.raw",
+                "markup.fenced_code.block"
+            ],
+            "settings": {
+                "foreground": "{{ text.secondary | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "markup.inserted"
+            ],
+            "settings": {
+                "foreground": "{{ status.success | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "markup.deleted"
+            ],
+            "settings": {
+                "foreground": "{{ status.danger | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "markup.changed"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "invalid",
+                "invalid.illegal"
+            ],
+            "settings": {
+                "foreground": "{{ status.danger | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "invalid.deprecated"
+            ],
+            "settings": {
+                "foreground": "{{ status.warning-text | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "token.info-token"
+            ],
+            "settings": {
+                "foreground": "{{ accent.default | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "token.warn-token"
+            ],
+            "settings": {
+                "foreground": "{{ status.warning-text | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "token.error-token"
+            ],
+            "settings": {
+                "foreground": "{{ status.danger | hex }}"
+            }
+        },
+        {
+            "scope": [
+                "token.debug-token"
+            ],
+            "settings": {
+                "foreground": "{{ syntax.type? | hex }}"
+            }
+        }
+    ],
+    {{! Semantic tokens, read the same way as the scopes above. }}
+    "semanticTokenColors": {
+        "namespace": "{{ syntax.type? | hex }}",
+        "class": "{{ syntax.type? | hex }}",
+        "interface": "{{ syntax.type? | hex }}",
+        "enum": "{{ syntax.type? | hex }}",
+        "struct": "{{ syntax.type? | hex }}",
+        "type": "{{ syntax.type? | hex }}",
+        "typeParameter": "{{ syntax.type? | hex }}",
+        "function": {
+            "foreground": "{{ text.heading | hex }}",
+            "bold": true
+        },
+        "method": {
+            "foreground": "{{ text.heading | hex }}",
+            "bold": true
+        },
+        "macro": "{{ accent.default | hex }}",
+        "keyword": "{{ accent.default | hex }}",
+        "comment": {
+            "foreground": "{{ text.tertiary | hex }}",
+            "italic": true
+        },
+        "string": "{{ syntax.string? | hex }}",
+        "number": "{{ syntax.number? | hex }}",
+        "regexp": "{{ syntax.string? | hex }}",
+        "enumMember": "{{ syntax.number? | hex }}",
+        "variable": "{{ text.body | hex }}",
+        "parameter": "{{ text.body | hex }}",
+        "property": "{{ text.body | hex }}",
+        "decorator": {
+            "foreground": "{{ accent.default | hex }}",
+            "italic": true
+        }
+    }
+}

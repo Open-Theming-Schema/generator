@@ -3,8 +3,8 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has six targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms` and `firefox`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+**Status: first working version.** It reads sheets written to schema 0.1 and has seven targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox` and `vscode`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
 for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
 base16 tools, are planned and not started.
 
@@ -144,7 +144,7 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 
 | Filter | Takes | Gives |
 | --- | --- | --- |
-| `hex` | colour | `#rrggbb`, or `#rrggbbaa` when translucent. |
+| `hex [<opacity>]` | colour | `#rrggbb`, or `#rrggbbaa` when translucent. The optional opacity multiplies the alpha, such as `#2563ebd9` from `hex 0.85`. The argument is PROVISIONAL. |
 | `rgba` | colour | `rgba(r, g, b, a.aa)`, always. |
 | `rgba <opacity>` | colour | The same, with the alpha multiplied by the opacity, such as `rgba 0.85`. The argument is PROVISIONAL. |
 | `value` | dimension, duration or number | The number without its unit. |
@@ -172,6 +172,7 @@ errors. Each names the template, the line and the placeholder, such as
 | [`lightdm`](templates/lightdm/) | A login screen theme for [web-greeter](https://github.com/JezerM/web-greeter), a LightDM greeter that draws with a web engine: a theme folder holding `index.yml`, `index.html`, `greeter.js`, `style.css` and `tokens.css`, which holds both schemes. |
 | [`firefox`](templates/firefox/) | A theme for Firefox: a static theme add-on, `manifest.json` and its `icon.svg`, holding both schemes, and `userChrome.css`, an optional sheet for the profile's `chrome/` folder that sets the sizes a theme add-on cannot. |
 | [`lmms`](templates/lmms/) | A theme for the [LMMS](https://lmms.io) digital audio workstation: per scheme, a folder holding `style.css`, to choose as the theme directory in LMMS's settings. |
+| [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
 Every target started as the build of the Halon style: its templates are Halon's build for that program, with
@@ -209,6 +210,17 @@ set colours only, so the sizes are in `userChrome.css`, which names no colour an
 The manifest's `version` is `1.0` for every style, and it has no add-on id: Firefox gives an add-on loaded for
 testing one of its own, and addons.mozilla.org gives one when it signs it. The style's name is written into the
 manifest as it is, so a name holding a double quote makes it invalid JSON.
+
+The `vscode` target writes a folder to put in VS Code's extensions folder. Its themes use `hex`, the only
+forms VS Code reads, and translucent colours are a role with an opacity, `hex 0.12`. A selected row in lists,
+the suggestion widget and the command palette is `surface.selected` with `text.on-selected`; the status bar
+while debugging and the purple of charts read `accent.visited`. The syntax colours read `syntax.type`,
+`syntax.string` and `syntax.number`, and the integrated terminal's sixteen ANSI colours the `terminal` roles; a
+sheet without them leaves those lines out, so VS Code colours that code in the editor's text colour (keywords,
+comments and names still take the accent, tertiary and heading text) and keeps its own terminal colours. The
+manifest's `name` is `color-theme` and its `version` `1.0.0` for every style, and it has no publisher: VS Code
+loads a folder without one, and the marketplace needs one. The style's name is written into both files as it
+is, so a name holding a double quote makes them invalid JSON.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.

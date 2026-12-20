@@ -100,9 +100,13 @@ const opacity = (word, filter) => {
 
 // The filters: name -> { parse(args) -> parsed, apply(value, parsed, ctx) -> value }.
 const FILTERS = {
+  // The opacity argument is PROVISIONAL.
   hex: {
-    parse: (args) => none('hex', args),
-    apply: (v) => ({ type: 'text', value: hexText(colour(v, 'hex')) }),
+    parse: (args) => {
+      if (args.length > 1) throw new Error('filter hex takes at most one opacity');
+      return args.length ? opacity(args[0], 'hex') : 1;
+    },
+    apply: (v, o) => ({ type: 'text', value: hexText(colour(v, 'hex'), o) }),
   },
   rgba: {
     parse: (args) => {

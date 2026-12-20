@@ -20,10 +20,11 @@ export function colourText(c) {
   return `rgba(${channels(c).join(', ')}, ${alphaText(c.alpha)})`;
 }
 
-// #rrggbb when opaque, #rrggbbaa when translucent.
-export function hexText(c) {
+// #rrggbb when opaque, #rrggbbaa when translucent; the alpha is the colour's own times `opacity`.
+export function hexText(c, opacity = 1) {
   const out = '#' + channels(c).map(hex2).join('');
-  return c.alpha >= 1 ? out : out + hex2(byte(c.alpha));
+  const alpha = c.alpha * opacity;
+  return alpha >= 1 ? out : out + hex2(byte(alpha));
 }
 
 // rgba(r, g, b, a.aa), always; the alpha is the colour's own times `opacity`.

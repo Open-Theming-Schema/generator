@@ -1,0 +1,32 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+{{! The extension manifest: a theme extension with a light and a dark theme. It has no publisher, so }}
+{{! VS Code loads the folder as an extension of an undefined publisher; the marketplace needs one, and }}
+{{! a style's own name, publisher and version are release facts, not roles. The style's name is written }}
+{{! as it is, so a name holding a double quote makes the file invalid JSON. }}
+{
+    "name": "color-theme",
+    "displayName": "{{ $style }}",
+    "description": "{{ $style }}, a light and a dark scheme built from its token sheet.",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "{{ $style }} Light",
+                "uiTheme": "vs",
+                "path": "./themes/light-color-theme.json"
+            },
+            {
+                "label": "{{ $style }} Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/dark-color-theme.json"
+            }
+        ]
+    }
+}

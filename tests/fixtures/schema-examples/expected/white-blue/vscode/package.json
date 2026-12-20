@@ -1,0 +1,26 @@
+{
+    "name": "color-theme",
+    "displayName": "White Blue",
+    "description": "White Blue, a light and a dark scheme built from its token sheet.",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "White Blue Light",
+                "uiTheme": "vs",
+                "path": "./themes/light-color-theme.json"
+            },
+            {
+                "label": "White Blue Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/dark-color-theme.json"
+            }
+        ]
+    }
+}
