@@ -1,8 +1,9 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
-/* {{ $style }} for Steam — GENERATED FILE, do not edit. */
+/* {{ $style }} for Steam. GENERATED FILE, do not edit. */
 
-/* The whole palette is light-dark() pairs, so pinning color-scheme picks a side. */
+/* Every colour is a light-dark() pair, so setting color-scheme picks one
+   scheme. */
 :root {
-    --{{ $style | slug }}-color-scheme: {{ $scheme }};
+    --theme-color-scheme: {{ $scheme }};
 }

@@ -1,0 +1,215 @@
+/* White Blue for Steam. GENERATED FILE, do not edit.
+ * Built from the White Blue token sheet by the otheme steam target.
+ */
+/* The colours of both schemes, as light-dark() pairs. The rules below name
+   colours only through these variables. */
+:root {
+    color-scheme: var(--theme-color-scheme, light dark);
+
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-secondary: #ffffff;
+    --theme-surface-navigation: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-surface-overlay: #222222;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-navigation: #222222;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-light: #222222;
+    --theme-border-default: #ededed;
+    --theme-border-hover: #ededed;
+    --theme-border-control: #ededed;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-border-focus: #00acff;
+    --theme-status-success: #00acff;
+    --theme-status-warning: #00acff;
+    --theme-status-warning-text: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-accent-visited: #00acff;
+    --theme-shadow-base: #222222;
+    --theme-shadow-item: #222222;
+    --theme-shadow-card: #222222;
+    --theme-shadow-tab: #222222;
+    --theme-shadow-floating: #222222;
+    --theme-shadow-modal: #222222;
+}
+
+/* ==========================================================================
+   The page background and text.
+   ========================================================================== */
+
+body.v6,
+body.v6.responsive_page,
+.responsive_page_frame,
+.responsive_page_content,
+.responsive_page_template_content,
+.page_content,
+.home_page_content {
+    background-color: var(--theme-surface-root) !important;
+    background-image: none !important;
+    color: var(--theme-text-body) !important;
+}
+
+/* A game's page draws its artwork at the top. The background under it takes
+   the root surface too, or the page below the artwork stays Steam's navy. */
+.game_page_background {
+    background-color: var(--theme-surface-root) !important;
+    background-image: none !important;
+}
+
+a {
+    color: var(--theme-accent-default) !important;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+h1, h2, h3, h4, h5,
+.home_section_title,
+.page_title {
+    color: var(--theme-text-heading) !important;
+}
+
+::selection {
+    background: var(--theme-accent-focus-ring);
+}
+
+/* ==========================================================================
+   The page header.
+   ========================================================================== */
+
+#global_header,
+.responsive_header,
+.supernav_container,
+.responsive_page_menu_ctn {
+    background-color: var(--theme-surface-navigation) !important;
+    background-image: none !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
+    box-shadow: none !important;
+}
+
+#global_header .menuitem,
+.supernav_container .menuitem,
+.pulldown.global_action_link {
+    color: var(--theme-text-on-navigation) !important;
+    border-radius: 8px !important;
+}
+
+#global_header .menuitem:hover,
+.supernav_container .menuitem:hover,
+.pulldown.global_action_link:hover {
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+    text-decoration: none !important;
+}
+
+/* The current section is drawn as a card: the content surface with a shadow. */
+#global_header .menuitem.supernav_active,
+.supernav_container .menuitem.supernav_active {
+    background-color: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
+}
+
+/* ==========================================================================
+   Panels that frame or group content on the page.
+   ========================================================================== */
+
+.game_area_purchase_game,
+.queue_actions_ctn,
+.block,
+.home_page_content .home_ctn {
+    background-color: var(--theme-surface-default) !important;
+    background-image: none !important;
+    border: 1px solid var(--theme-border-default) !important;
+    border-radius: 8px !important;
+    color: var(--theme-text-body) !important;
+}
+
+/* ==========================================================================
+   Buttons. Steam fills all five of its button classes; here only the buying
+   action keeps a fill, so it stands out as the primary action.
+   ========================================================================== */
+
+.btnv6_blue_hoverfade,
+.btn_blue_steamui,
+.btnv6_white_transparent,
+.btn_green_steamui,
+.btn_addtocart,
+.header_installsteam_btn {
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--theme-border-default) !important;
+    border-radius: 4px !important;
+    color: var(--theme-text-body) !important;
+    box-shadow: none !important;
+}
+
+.btnv6_blue_hoverfade:hover,
+.btn_blue_steamui:hover,
+.btnv6_white_transparent:hover,
+.header_installsteam_btn:hover {
+    background: transparent !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-heading) !important;
+    text-decoration: none !important;
+}
+
+.btnv6_blue_hoverfade span,
+.btnv6_white_transparent span,
+.btn_green_steamui span,
+.btn_blue_steamui span,
+.header_installsteam_btn_content {
+    background: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+}
+
+/* Add to cart and buy are the primary action, filled with the accent. */
+.btn_addtocart,
+.btn_green_steamui {
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+.btn_addtocart:hover,
+.btn_green_steamui:hover {
+    background: var(--theme-accent-default) !important;
+    opacity: .85 !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+/* Discounts keep a fill, in the success colour. */
+.discount_block,
+.discount_pct {
+    background: var(--theme-status-success) !important;
+    color: var(--theme-text-on-fill) !important;
+    border-radius: 4px !important;
+}
+
+.discount_final_price {
+    color: var(--theme-text-heading) !important;
+}
+
+.discount_original_price {
+    color: var(--theme-text-tertiary) !important;
+}
+
+/* ==========================================================================
+   The footer, on the secondary surface.
+   ========================================================================== */
+
+#footer,
+#footer_text,
+.footer_content {
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
+    color: var(--theme-text-secondary) !important;
+}

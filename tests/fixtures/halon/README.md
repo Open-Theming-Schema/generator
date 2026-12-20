@@ -1,35 +1,31 @@
 # Halon fixtures
 
-The acceptance test for the `qt` and `steam` targets. It builds both targets from Halon's token sheet and
-compares the result with the files Halon's own build scripts wrote.
+The Halon style's token sheet, and the generator's snapshots of the `qt` and `steam` targets built from it.
+`tests/snapshot.test.mjs` builds both targets from the sheet and fails on any difference from the files under
+`expected/`.
 
 ## Where the files come from
 
-All files are copies from the Halon repository, <https://github.com/x-tech-laboratories/Halon>, at commit
-`c7495f76479f3cb01db509f935d64f24a48590b3`. They are unchanged, but for one thing: `halon.otheme.json` also
-states the optional roles `surface.selected` and `accent.visited`, exactly as the schema repository's Halon
-example does (`surface.selected` is `{surface.navigation-hover}` in the light scheme and `{border.default}` in the
-dark scheme; `accent.visited` is `{badge-experimental}`). Halon's own sheet gains the same two roles in a change
-of its own. No build of Halon's reads them, so the expected files are the same.
+`halon.otheme.json` is a copy of `halon/halon.otheme.json` from the Halon style, at commit
+`c7495f76479f3cb01db509f935d64f24a48590b3`. It is unchanged, but for one thing: it also states the optional roles `surface.selected` and `accent.visited`, exactly
+as the schema repository's Halon example does (`surface.selected` is `{surface.navigation-hover}` in the light
+scheme and `{border.default}` in the dark scheme; `accent.visited` is `{badge-experimental}`). The role list the
+generator checks it against equals the schema repository's `main` at commit `01b1feb`.
 
-| Here | In Halon |
-| --- | --- |
-| `halon.otheme.json` | `halon/halon.otheme.json` |
-| `expected/qt/Halon.qss`, `expected/qt/Halon-Dark.qss` | `halon/qt/`, written by `halon/scripts/build-qt.mjs` |
-| `expected/qt/colors/` | `halon/qt/colors/`, written by the same script |
-| `expected/qt/assets/` | `halon/qt/assets/`, written by the same script |
-| `expected/steam/*.css` | `halon/steam/`, written by `halon/scripts/build-steam.mjs` |
+The files under `expected/` equalled the Halon style's own build at Halon commit `c7495f7` (generator pull
+request #1), apart from the banner line that names the build. They are now the generator's snapshots, and they
+change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
-Halon's `steam/skin.json` is not here: it describes the Halon theme package (its author, its version, its
-screenshots), not the theme, so the `steam` target does not write it.
+```sh
+node tests/update-snapshots.mjs
+```
+
+read the diff, and commit the new snapshots with the change.
+
+The `steam` target does not write Halon's `steam/skin.json`: it describes the Halon theme package (its author,
+its version, its screenshots), not the theme.
+
+## Licence
 
 These files are under Halon's licence, the GNU General Public License version 3, not under this repository's
 licence. They are test data and are not part of the generator.
-
-## Lines that differ on purpose
-
-`exceptions.json` lists, for each file, the lines the test does not compare. Each is a banner line that names
-Halon's own build script and source files. The generator writes the name of its target there instead. Every
-other line of every file must be equal, byte for byte.
-
-When Halon's build changes, copy the new files here, update the commit above, and run `npm test`.

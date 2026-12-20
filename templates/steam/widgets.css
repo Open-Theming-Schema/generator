@@ -1,16 +1,15 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
 /* ==========================================================================
-   Ground — every Steam window is a content surface unless something says
-   otherwise, and §6.4's frame says otherwise for a handful of strips.
+   Base text colour and scroll bars.
    ========================================================================== */
 
 body {
-    color: var(--{{ $style | slug }}-text-body);
+    color: var(--theme-text-body);
 }
 
-/* §6.8 — track transparent, thumb the hover border, pill, inset by its own
-   3px border so the thumb reads as 8px in a 10px gutter. */
+/* A transparent track. The thumb is inset by a 3px transparent border, so it
+   looks narrower than the 10px gutter. */
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -24,34 +23,33 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--{{ $style | slug }}-border-hover) !important;
+    background-color: var(--theme-border-hover) !important;
     background-clip: padding-box !important;
     border: 3px solid transparent !important;
     border-radius: 3px !important;           /* half the thumb's thickness */
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--{{ $style | slug }}-text-tertiary) !important;
+    background-color: var(--theme-text-tertiary) !important;
 }
 
 ::selection {
-    background: var(--{{ $style | slug }}-focus-ring);
+    background: var(--theme-accent-focus-ring);
 }
 
 /* ==========================================================================
-   Buttons — §6.1's three weights. Steam has two classes and a pile of
-   gradients; the gradients all go, because a filled accent is the only fill
-   this theme spends on an action.
+   Buttons. Steam's gradients are removed: only the primary button is
+   filled, with the accent.
    ========================================================================== */
 
 button.DialogButton {
     box-sizing: border-box !important;
-    min-height: {{ metrics.control.height }} !important;            /* --control-height */
+    min-height: {{ metrics.control.height }} !important;
     padding: 8px {{ metrics.control.padding-x }} !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
+    border: {{ metrics.border.width }} solid var(--theme-border-default) !important;
+    border-radius: {{ metrics.radius.small }} !important;
     background: transparent !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-family: inherit !important;
     font-size: {{ font.size.control }} !important;
     font-weight: 500 !important;
@@ -62,27 +60,28 @@ button.DialogButton {
     transition: border-color {{ metrics.duration.fast }} ease-out, opacity {{ metrics.duration.fast }} ease-out;
 }
 
-/* Steam draws its hover as a shadow on a ::before; §6.1 hovers on the border. */
+/* Steam draws its hover as a shadow on a ::before. It is hidden, and the hover
+   changes the border instead. */
 button.DialogButton::before {
     display: none !important;
 }
 
 button.DialogButton:hover,
 button.DialogButton.gpfocus {
-    border-color: var(--{{ $style | slug }}-accent) !important;
+    border-color: var(--theme-accent-default) !important;
     background: transparent !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 button.DialogButton:enabled:active,
 button.DialogButton:enabled:active:hover,
 button.DialogButton:enabled:active.gpfocus {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
     box-shadow: none !important;
 }
 
 button.DialogButton:focus-visible {
-    outline: {{ metrics.focus-ring.width }} solid var(--{{ $style | slug }}-focus-ring) !important;  /* --focus-ring-width */
+    outline: {{ metrics.focus-ring.width }} solid var(--theme-accent-focus-ring) !important;
     outline-offset: 1px !important;
 }
 
@@ -91,21 +90,21 @@ button.DialogButton:disabled:hover,
 button.DialogButton.Disabled,
 button.DialogButton.Disabled:hover {
     background: transparent !important;
-    border-color: var(--{{ $style | slug }}-border-default) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-body) !important;
     opacity: .5 !important;
 }
 
-/* The one primary action on a view. Hover moves opacity only, never the fill —
-   the glyph inside is already a second colour (§6.1). */
+/* The primary button. Hover changes the opacity only, not the fill, so an
+   icon inside keeps its contrast. */
 button.DialogButton.Primary,
 button.DialogButton.Primary:hover,
 button.DialogButton.Primary.gpfocus:not(.Disabled),
 button.DialogButton.Primary:enabled:active,
 button.DialogButton.Primary:enabled:hover:active {
-    background: var(--{{ $style | slug }}-accent) !important;
-    border-color: var(--{{ $style | slug }}-accent) !important;
-    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 button.DialogButton.Primary:hover,
@@ -113,17 +112,17 @@ button.DialogButton.Primary.gpfocus:not(.Disabled) {
     opacity: .85 !important;
 }
 
-/* Play, Install, Resume — Steam's green gradient. It is the primary action of
-   the window it appears in, so it takes the accent like any other primary. */
+/* Play, Install and Resume use Steam's green gradient. They are the primary
+   action of their window, so they are drawn like any primary button. */
 button.DialogButton.GreenPlay,
 button.DialogButton.GreenPlay:hover,
 button.DialogButton.GreenPlay.gpfocus,
 button.DialogButton.GreenPlay:active,
 button.DialogButton.GreenPlay:active:hover,
 button.DialogButton.GreenPlay:active.gpfocus {
-    background: var(--{{ $style | slug }}-accent) !important;
-    border-color: var(--{{ $style | slug }}-accent) !important;
-    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 button.DialogButton.GreenPlay:hover,
@@ -131,18 +130,18 @@ button.DialogButton.GreenPlay.gpfocus {
     opacity: .85 !important;
 }
 
-/* Repeated and incidental actions — flat until hovered (§6.1). */
+/* Secondary buttons show no border until hovered. */
 button.DialogButton.Secondary,
 button.DialogButton.Secondary.Off {
     border-color: transparent !important;
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
     box-shadow: none !important;
 }
 
 button.DialogButton.Secondary:hover,
 button.DialogButton.Secondary.gpfocus {
-    border-color: var(--{{ $style | slug }}-border-default) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 button.DialogButton.DialogButtonTall {
@@ -152,7 +151,7 @@ button.DialogButton.DialogButtonTall {
 button.TextButton,
 button.TextButton:hover,
 button.TextButton.gpfocus {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
     border: none !important;
     background: transparent !important;
 }
@@ -167,21 +166,20 @@ button.TextButton:hover {
 
 .DialogButton:disabled .SVGIcon_Button,
 .DialogButton.Disabled .SVGIcon_Button {
-    opacity: 1 !important;                  /* the button already carries the .5 */
+    opacity: 1 !important;                  /* the button is already at half opacity */
 }
 
 /* ==========================================================================
-   Inputs — §6.2: the fill defines the field at rest, the border defines it on
-   interaction. The fill does not move on hover or focus; only the border does.
+   Text fields. Hover and focus change the border only, never the fill.
    ========================================================================== */
 
 .DialogTextInputBase,
 ._DialogInputContainer {
     box-sizing: border-box !important;
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border: {{ metrics.border.width }} solid var(--theme-border-default) !important;
     border-radius: {{ metrics.radius.small }} !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-family: inherit !important;
     font-size: {{ font.size.control }} !important;
     font-weight: 400 !important;
@@ -196,7 +194,7 @@ button.TextButton:hover {
 
 .DialogTextInputBase:hover,
 ._DialogInputContainer:hover {
-    border-color: var(--{{ $style | slug }}-border-focus) !important;
+    border-color: var(--theme-border-focus) !important;
 }
 
 .DialogTextInputBase:focus,
@@ -204,8 +202,8 @@ button.TextButton:hover {
 ._DialogInputContainer:focus,
 ._DialogInputContainer:focus-within,
 .DialogInput_Wrapper > input.DialogInput:focus {
-    border-color: var(--{{ $style | slug }}-accent) !important;
-    outline: {{ metrics.focus-ring.width }} solid var(--{{ $style | slug }}-focus-ring) !important;
+    border-color: var(--theme-accent-default) !important;
+    outline: {{ metrics.focus-ring.width }} solid var(--theme-accent-focus-ring) !important;
     outline-offset: -1px !important;
 }
 
@@ -213,29 +211,29 @@ input.DialogInput,
 textarea.DialogInput {
     background: transparent !important;
     border: none !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .DialogInputPlaceholder::placeholder,
 .DialogInputPlaceholder::-webkit-input-placeholder {
-    color: var(--{{ $style | slug }}-text-tertiary) !important;   /* 4.76 on the default surface; see §10 */
+    color: var(--theme-text-tertiary) !important;
     font-style: normal !important;
 }
 
 .DialogInput_ClearAction .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 .DialogInput_ClearAction:hover .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-heading) !important;
+    stroke: var(--theme-text-heading) !important;
 }
 
 .DialogInputRequirementLabel {
-    color: var(--{{ $style | slug }}-status-danger) !important;
+    color: var(--theme-status-danger) !important;
 }
 
 /* ==========================================================================
-   Selects — §6.3: a ghost button that happens to open a list.
+   Drop-down lists, drawn like an outlined button.
    ========================================================================== */
 
 .DialogDropDown._DialogInputContainer {
@@ -246,64 +244,64 @@ textarea.DialogInput {
 }
 
 .DialogDropDown:hover {
-    border-color: var(--{{ $style | slug }}-accent) !important;
+    border-color: var(--theme-accent-default) !important;
     box-shadow: none !important;
 }
 
 .DialogDropDown.Active,
 .DialogDropDown._DialogInputContainer.Active {
-    border-color: var(--{{ $style | slug }}-accent) !important;
+    border-color: var(--theme-accent-default) !important;
 }
 
 .DialogDropDown.Disabled,
 .DialogDropDown.Disabled:hover {
-    border-color: var(--{{ $style | slug }}-border-default) !important;
+    border-color: var(--theme-border-default) !important;
     opacity: .5 !important;
     box-shadow: none !important;
 }
 
 .DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
-    fill: var(--{{ $style | slug }}-text-secondary) !important;
+    fill: var(--theme-text-secondary) !important;
 }
 
 /* ==========================================================================
-   Check boxes, radios and switches — §6.2's boundary colour, which is the one
-   line that has to clear 3:1 on its own.
+   Check boxes, radio buttons and switches. Their outline takes the control
+   border colour, which is meant to stand out from the surface on its own.
    ========================================================================== */
 
 .DialogCheckbox {
     box-sizing: border-box !important;
-    background-color: var(--{{ $style | slug }}-surface-default) !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-control) !important;
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
+    background-color: var(--theme-surface-default) !important;
+    border: {{ metrics.border.width }} solid var(--theme-border-control) !important;
+    border-radius: {{ metrics.radius.small }} !important;
     box-shadow: none !important;
 }
 
 .DialogCheckbox_Container:hover .DialogCheckbox {
-    border-color: var(--{{ $style | slug }}-accent) !important;
+    border-color: var(--theme-accent-default) !important;
 }
 
 .DialogCheckbox .SVGIcon_DialogCheck,
 .DialogCheck {
-    color: var(--{{ $style | slug }}-accent) !important;
-    fill: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
+    fill: var(--theme-accent-default) !important;
 }
 
 .DialogRoundCheckboxField_OuterCircle {
-    border-color: var(--{{ $style | slug }}-border-control) !important;
-    background: var(--{{ $style | slug }}-surface-default) !important;
+    border-color: var(--theme-border-control) !important;
+    background: var(--theme-surface-default) !important;
 }
 
 .DialogRoundCheckboxField_InnerCircle {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 /* Steam's switch is a two-cell segmented control rather than a slider. */
 .DialogToggleField_Control {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-control) !important;
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
+    border: {{ metrics.border.width }} solid var(--theme-border-control) !important;
+    border-radius: {{ metrics.radius.small }} !important;
+    color: var(--theme-text-secondary) !important;
     font-size: {{ font.size.label }} !important;
     overflow: hidden !important;
 }
@@ -312,23 +310,23 @@ textarea.DialogInput {
     text-transform: uppercase !important;
     letter-spacing: .04em !important;
     background: transparent !important;
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogToggleField_Option:hover:not(.Active) {
-    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .DialogToggleField_Option.Active {
-    background: var(--{{ $style | slug }}-accent) !important;
-    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    background: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
-/* Off is a state, not a status: it is the neutral fill, not a second accent. */
+/* The active Off option takes a neutral fill, not a second accent colour. */
 .DialogToggleField_Option.Off.Active {
-    background: var(--{{ $style | slug }}-border-hover) !important;
-    color: var(--{{ $style | slug }}-text-on-fill) !important;
+    background: var(--theme-border-hover) !important;
+    color: var(--theme-text-on-fill) !important;
 }
 
 .Disabled .DialogToggleField_Option,
@@ -344,19 +342,19 @@ textarea.DialogInput {
 }
 
 /* ==========================================================================
-   Sliders — a 6px bar at half its height in radius (§4.2), accent fill.
+   Sliders: a 6px bar with fully rounded ends and an accent fill.
    ========================================================================== */
 
 .DialogSlider_Slider {
     height: 6px !important;
     border: none !important;
     border-radius: 3px !important;
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    box-shadow: inset 0 0 0 1px var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
 }
 
 .DialogSlider_Value {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
     border-radius: 3px !important;
 }
 
@@ -365,28 +363,28 @@ textarea.DialogInput {
     height: 14px !important;
     top: -4px !important;
     bottom: auto !important;
-    background: var(--{{ $style | slug }}-accent) !important;
-    border: 2px solid var(--{{ $style | slug }}-surface-default) !important;
+    background: var(--theme-accent-default) !important;
+    border: 2px solid var(--theme-surface-default) !important;
     border-radius: 50% !important;
-    box-shadow: 0 1px 2px var(--{{ $style | slug }}-shadow-item) !important;
+    box-shadow: 0 1px 2px var(--theme-shadow-item) !important;
 }
 
 /* ==========================================================================
-   Labels and section headers — §6.8's last rule: headings are heading text,
-   never the accent. Only links are blue.
+   Labels and headers. Headers take the heading text colour; only links take
+   the accent.
    ========================================================================== */
 
 .DialogLabel,
 .DialogLabelStrong {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
-    font-size: {{ font.size.label }} !important;             /* --text-label */
+    color: var(--theme-text-secondary) !important;
+    font-size: {{ font.size.label }} !important;
     font-weight: 600 !important;
     letter-spacing: .04em !important;
 }
 
 .DialogLabelStrong .DialogLabel,
 .DialogLabel.DialogLabelStrong {
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-size: {{ font.size.control }} !important;
     font-weight: 500 !important;
     letter-spacing: normal !important;
@@ -401,126 +399,127 @@ textarea.DialogInput {
 .DialogLabelExplainer,
 .DialogToggle_Description,
 .DialogBodyText {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogHeader {
-    color: var(--{{ $style | slug }}-text-heading) !important;
-    font-size: {{ font.size.h2 }} !important;             /* --text-h2 */
+    color: var(--theme-text-heading) !important;
+    font-size: {{ font.size.h2 }} !important;
     font-weight: 600 !important;
 }
 
 .DialogSubHeader,
 .SettingsDialogSubHeader {
-    color: var(--{{ $style | slug }}-text-heading) !important;
-    font-size: {{ font.size.h3 }} !important;             /* --text-h3 */
+    color: var(--theme-text-heading) !important;
+    font-size: {{ font.size.h3 }} !important;
     font-weight: 600 !important;
     letter-spacing: normal !important;
     text-transform: none !important;
 }
 
 .DialogHeaderSubtitle {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 .DialogHighlight,
 .DialogBody a,
 .textLink,
 .inviteURLLink {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .DialogBody a:hover,
 .textLink:hover {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
     text-decoration: underline !important;
 }
 
 .DialogHBar,
 .settingsMenuSeparator {
-    background: var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-border-default) !important;
     border: none !important;
 }
 
 /* ==========================================================================
-   Modals — §6.6: a raised sheet on the content surface, a translucent backdrop,
-   and the frame's own shadow tier.
+   Dialogs: the content surface over a translucent backdrop, with the modal
+   shadow.
    ========================================================================== */
 
 .ModalOverlayBackground,
 .ModalOverlayBackground.NotificationBrowserWarning,
 .FullModalOverlay.NotReadyToRender {
-    background: var(--{{ $style | slug }}-surface-overlay) !important;
+    background: var(--theme-surface-overlay) !important;
 }
 
 .ModalPosition_Content {
-    border-radius: {{ metrics.radius.default }} !important;          /* --radius-default */
-    box-shadow: 0 16px 48px var(--{{ $style | slug }}-shadow-modal) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    border-radius: {{ metrics.radius.default }} !important;
+    box-shadow: 0 16px 48px var(--theme-shadow-modal) !important;
+    color: var(--theme-text-body) !important;
 }
 
-/* Steam's dialogs open with a two-stop gradient bar; one accent, no gradient. */
+/* Steam draws a gradient bar along the top of a dialog; it becomes a plain
+   accent bar. */
 div.ModalPosition_TopBar,
 .Destructive .ModalPosition_TopBar {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 .Destructive .ModalPosition_TopBar {
-    background: var(--{{ $style | slug }}-status-danger) !important;
+    background: var(--theme-status-danger) !important;
 }
 
 .DialogContent,
 .DialogContentTransition {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
 }
 
 .DeckVerifiedModalDialogClient .DialogContent,
 .DeckVerifiedModalDialog .DialogContent {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    border-color: var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border-color: var(--theme-border-default) !important;
 }
 
 .DialogFooter {
-    border-top: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    border-top: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 
 .ModalPosition_Dismiss .closeButton {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
+    background: var(--theme-surface-secondary) !important;
+    border-radius: {{ metrics.radius.small }} !important;
 }
 
 .ModalPosition_Dismiss .closeButton .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
-/* The one sanctioned colour-swap hover: a filled accent chip has no glyph to
-   lose, because the glyph inverts with it (§6.6). */
+/* The close button fills with the accent on hover, and its icon changes to
+   the on-fill colour with it, so the icon stays visible. */
 .ModalPosition_Dismiss .closeButton:hover {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 .ModalPosition_Dismiss .closeButton:hover .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-on-fill) !important;
+    stroke: var(--theme-text-on-fill) !important;
 }
 
 .DialogBodyNotificationBar {
-    background: color-mix(in srgb, var(--{{ $style | slug }}-status-warning) 15%, transparent) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    background: color-mix(in srgb, var(--theme-status-warning) 15%, transparent) !important;
+    color: var(--theme-text-body) !important;
     border-radius: {{ metrics.radius.default }} !important;
 }
 
 /* ==========================================================================
-   Context menus — §6.6's menu sheet: content surface, hairline, and rows that
-   round at 5px because they repeat inside an 8px sheet.
+   Context menus: the content surface with a border, and rows with the small
+   radius inside the menu's larger one.
    ========================================================================== */
 
 :is(._2LigNhjmULtkRCXW5237ai, ._12DEITwNCR63H338pFyoji, .BaERlvVMT45z7ZQ-TZiAe, .ZmMzAFCxvwjUFR245iuLe) {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-default) !important;
+    border: {{ metrics.border.width }} solid var(--theme-border-default) !important;
     border-radius: {{ metrics.radius.default }} !important;
     padding: 5px !important;
-    box-shadow: 0 8px 24px var(--{{ $style | slug }}-shadow-floating) !important;
+    box-shadow: 0 8px 24px var(--theme-shadow-floating) !important;
 }
 
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI) {
@@ -528,33 +527,33 @@ div.ModalPosition_TopBar,
     padding: 6px 9px !important;
     border-radius: {{ metrics.radius.small }} !important;
     background: transparent !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-size: {{ font.size.control }} !important;
 }
 
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):hover,
 :is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):is(._3fVa8M_7D9Vjz28uYnahhd, ._3GBeBR4aLa-OiGBjWIGQRz, ._3enyx9xVrxt-dv1UENf-XP, ._1Rmvuh4adSSWxOVlDHISQO) {
-    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 .IjIBR_wDDi2N77Oz4KAT4 {
-    background: var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-border-default) !important;
     border: none !important;
 }
 
 .contextMenuCheckMark,
 .menuChecked {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 /* ==========================================================================
-   Focus — one ring, the same translucent accent as text selection (§6.8).
+   Focus: one ring, in the same translucent accent as text selection.
    ========================================================================== */
 
 .Focusable:focus-visible,
 .gpfocus {
-    outline: {{ metrics.focus-ring.width }} solid var(--{{ $style | slug }}-focus-ring) !important;   /* --focus-ring-width */
+    outline: {{ metrics.focus-ring.width }} solid var(--theme-accent-focus-ring) !important;
     outline-offset: 1px !important;
 }
 
@@ -563,7 +562,7 @@ div.ModalPosition_TopBar,
 }
 
 /* ==========================================================================
-   Throbbers and progress — one accent, no gradient.
+   Throbbers and progress bars, in the accent with no gradient.
    ========================================================================== */
 
 .SVGIcon_Throbber,
@@ -571,18 +570,18 @@ div.ModalPosition_TopBar,
 .largeThrobber,
 .mediumThrobber,
 .smallThrobber {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
 }
 
 .DialogProgressBar_ProgressBarContainer {
     height: 6px !important;
     border-radius: 3px !important;
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
-    box-shadow: inset 0 0 0 1px var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
 }
 
 .DialogProgressBar_Value {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
     border-radius: 3px !important;
 }
 

@@ -1,22 +1,22 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
 /* ==========================================================================
-   The game list — a sidebar (§6.5).
+   The game list, a sidebar on the secondary surface.
    ========================================================================== */
 
 ._3x1HklzyDs4TEjACrRO2tB {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
     background-image: none !important;
-    border-right: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    border-right: {{ metrics.border.width }} solid var(--theme-border-default) !important;
+    color: var(--theme-text-body) !important;
 }
 
-/* The search strip belongs to the list, not to a third surface above it. */
+/* The search strip takes the list's surface. */
 ._2TKEazUUS3TlniZfpc8OOe {
-    background: var(--{{ $style | slug }}-surface-secondary) !important;
+    background: var(--theme-surface-secondary) !important;
     box-shadow: none !important;
-    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
-    padding: 4px 8px !important;             /* --space-2 --space-4 */
+    border-bottom: {{ metrics.border.width }} solid var(--theme-border-default) !important;
+    padding: 4px 8px !important;          
 }
 
 ._1ijTaXJJA5YWl_fW2IxcaT {
@@ -24,51 +24,49 @@
 }
 
 /* ==========================================================================
-   Game rows — 28px list rows on the row radius (§4.3).
+   Game rows.
    ========================================================================== */
 
 ._2-O4ZG0KrnSrzISHBKctFQ {
     box-sizing: border-box !important;
     border: none !important;
-    border-radius: {{ metrics.radius.small }} !important;           /* --radius-small */
+    border-radius: {{ metrics.radius.small }} !important;
     background-color: transparent !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
     font-size: {{ font.size.control }} !important;
     font-weight: 400 !important;
     box-shadow: none !important;
 }
 
-/* A row here is a place you are, not a row you picked, so §6.5 selects it by
-   elevation: a raised card on the sidebar surface rather than an accent fill. */
+/* The selected game is the page being shown, so its row is drawn as a card:
+   the content surface with a shadow, not an accent fill. */
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 {
-    background-color: var(--{{ $style | slug }}-surface-default) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
-    box-shadow: 0 1px 3px var(--{{ $style | slug }}-shadow-item) !important;
+    background-color: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-item) !important;
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph,
 ._2-O4ZG0KrnSrzISHBKctFQ._5YTBr7WwIfzVU_3nUtAph:hover,
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._5YTBr7WwIfzVU_3nUtAph {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
-/* Downloading, updating, queued — the accent, because it is one state, not a
-   family of them, and the theme has one accent to spend on it. */
+/* Downloading, updating and queued games all take the accent. */
 ._2-O4ZG0KrnSrzISHBKctFQ._1LVQp3h_vGOZ8TuDUEge0k,
 ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9._1LVQp3h_vGOZ8TuDUEge0k {
-    color: var(--{{ $style | slug }}-accent) !important;
+    color: var(--theme-accent-default) !important;
     font-weight: 400 !important;
 }
 
-/* Hover comes last on purpose. A hovered row takes the frame's hover fill, and
-   on that fill the accent lands at 4.19 and would be status text under 4.5 —
-   §6.1's collapsing-hover hazard in its text form. So the label goes to heading
-   text while the pointer is on the row; the progress glyph beside it is what
-   still says the game is downloading. */
+/* Hover comes last on purpose: on the hover fill the accent can lose
+   contrast, so while the pointer is on the row the label takes the hover text
+   colour. The progress icon beside it still shows that the game is
+   downloading. */
 ._2-O4ZG0KrnSrzISHBKctFQ:hover,
 ._2-O4ZG0KrnSrzISHBKctFQ._3cMVyOc-9F9Jvp3uKF7_xj {
-    background-color: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
 }
 
 ._2SXJM0PeFEi3gbC7V3S5pE {
@@ -76,40 +74,40 @@
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ svg:not(.SVGIcon_FriendIcon) {
-    color: var(--{{ $style | slug }}-text-secondary) !important;
+    color: var(--theme-text-secondary) !important;
 }
 
 ._2-O4ZG0KrnSrzISHBKctFQ svg:not(.SVGIcon_FriendIcon) path,
 ._2-O4ZG0KrnSrzISHBKctFQ svg:not(.SVGIcon_FriendIcon) polyline {
-    stroke: var(--{{ $style | slug }}-text-secondary) !important;
+    stroke: var(--theme-text-secondary) !important;
 }
 
 /* ==========================================================================
-   The content pane — raised, flat, and padded off the space scale.
+   The content pane.
    ========================================================================== */
 
 ._3Sb2o_mQ30IDRh0C72QUUu,
 .ybEU2kARViIFGigPw8VQ0 {
-    background: var(--{{ $style | slug }}-surface-root) !important;
+    background: var(--theme-surface-root) !important;
     background-image: none !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
 ._3rGEUoEnGkGWALEBzbvfef {
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    color: var(--theme-text-heading) !important;
 }
 
 ._1NCHRjqdjqGE3JbG4b0rLF {
     background: transparent !important;
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
 }
 
-/* A game's page renders over its own artwork, so the page itself stays out of
-   the way; only the panels drawn on top of the artwork take a surface. */
+/* A game's page is drawn over the game's artwork, so only the panels on top
+   of the artwork take a surface, the overlay colour. */
 ._3fp5y6tdU77MdrCQZt_aS9 {
-    background: var(--{{ $style | slug }}-surface-overlay) !important;
+    background: var(--theme-surface-overlay) !important;
 }
 
 ._2r4TK4BAuU-J4FuF_O7v_5 {
-    color: var(--{{ $style | slug }}-text-body) !important;
+    color: var(--theme-text-body) !important;
 }

@@ -1,0 +1,7 @@
+/* White Blue for Steam. GENERATED FILE, do not edit. */
+
+/* Every colour is a light-dark() pair, so setting color-scheme picks one
+   scheme. */
+:root {
+    --theme-color-scheme: light;
+}

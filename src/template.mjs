@@ -139,13 +139,6 @@ const FILTERS = {
       return { type: 'color', value: over(colour(v, 'at'), a.opacity, under.value) };
     },
   },
-  slug: {
-    parse: (args) => none('slug', args),
-    apply: (v) => ({
-      type: 'text',
-      value: text(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
-    }),
-  },
   'light-dark': {
     parse: (args) => none('light-dark', args),
     // Applied by evaluate, which needs the whole chain before it.

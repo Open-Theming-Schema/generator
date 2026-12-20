@@ -1,0 +1,796 @@
+/* GENERATED FILE, do not edit.
+ * White Blue for Qt, dark scheme. Built from the White Blue token sheet
+ * by the otheme qt target; change the sheet, then rebuild.
+ *
+ * Load it over the Fusion style: it relies on Fusion to draw everything it
+ * does not restyle.
+ */
+
+/* ---------- base ---------- */
+
+QWidget {
+    color: #222222;
+    font-size: 13px;
+    selection-background-color: #00acff;
+    selection-color: #ffffff;
+}
+
+QWidget:disabled {
+    color: #919191;
+}
+
+QMainWindow,
+QDialog,
+QDockWidget {
+    background-color: #ffffff;
+}
+
+/* Views that hold content take the content surface; windows and dialogs
+   around them take the secondary surface. */
+QAbstractScrollArea,
+QAbstractItemView,
+QTextEdit,
+QPlainTextEdit,
+QTextBrowser {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+}
+
+/* ---------- menu bar, tool bar and status bar ---------- */
+
+QMenuBar,
+QToolBar,
+QStatusBar {
+    background-color: #ffffff;
+    color: #222222;
+    border: none;
+}
+
+QMenuBar,
+QToolBar {
+    min-height: 34px;
+    padding: 2px 8px;
+    spacing: 4px;
+}
+
+QStatusBar {
+    min-height: 27px;
+    padding: 0px 12px;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    color: #222222;
+    padding: 6px 9px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected,
+QMenuBar::item:pressed {
+    background-color: #00acff;
+    color: #ffffff;
+}
+
+QToolBar::separator {
+    background-color: #ededed;
+    width: 1px;
+    margin: 6px 4px;
+}
+
+/* ---------- buttons ---------- */
+
+QPushButton {
+    background-color: transparent;
+    border: 1px solid #ededed;
+    border-radius: 4px;
+    color: #222222;
+    font-weight: 500;
+    min-height: 16px;
+    padding: 7px 14px;
+}
+
+QPushButton:hover {
+    border-color: #00acff;
+}
+
+/* A style sheet cannot draw a ring outside the widget, so focus is a 2px accent
+   border, with one pixel less padding so the content does not move. */
+QPushButton:focus {
+    border: 2px solid #00acff;
+    outline: none;
+    padding: 6px 13px;
+}
+
+/* The default button is the only filled one. Qt marks it as :default. */
+QPushButton:default {
+    background-color: #00acff;
+    border-color: #00acff;
+    color: #ffffff;
+}
+
+QPushButton:default:hover {
+    background-color: rgba(0, 172, 255, 0.85);
+    border-color: rgba(0, 172, 255, 0.85);
+}
+
+QPushButton:disabled {
+    border-color: #f6f6f6;
+    color: #919191;
+}
+
+QPushButton:default:disabled {
+    background-color: #80d6ff;
+    border-color: #80d6ff;
+    color: #ffffff;
+}
+
+/* Tool buttons show no border until hovered, and the hover does not change the
+   fill: a new fill could hide an icon that has its own colour. */
+QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #222222;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 4px;
+}
+
+QToolButton:hover {
+    border-color: #ededed;
+    color: #00acff;
+}
+
+QToolButton:pressed,
+QToolButton:checked {
+    background-color: #00acff;
+    color: #ffffff;
+}
+
+/* On a tool bar, a tool button takes the tool bar's text colour. */
+QToolBar > QToolButton {
+    color: #222222;
+}
+
+QToolBar > QToolButton:hover {
+    border-color: #00acff;
+    color: #00acff;
+}
+
+/* A split tool button's menu half is a sub-control. When a sheet styles
+   QToolButton without naming the sub-control, Qt paints it as a black block.
+   The right padding reserves room for it. */
+QToolButton[popupMode="1"] {
+    padding-right: 18px;
+}
+
+QToolButton::menu-button {
+    background-color: transparent;
+    border: none;
+    width: 14px;
+}
+
+QToolButton::menu-arrow,
+QToolButton::menu-indicator {
+    height: 8px;
+    image: url(assets/dark/chevron-down.svg);
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 8px;
+}
+
+/* A line edit's action icons are tool buttons. Qt places them for one height,
+   then the minimum size above makes them taller, which moves the icon below
+   the middle of the field. Removing the minimum keeps the height Qt placed
+   them for. */
+QLineEdit > QToolButton {
+    min-height: 0px;
+    min-width: 0px;
+}
+
+/* ---------- text fields and spin boxes ---------- */
+
+QLineEdit,
+QSpinBox,
+QDoubleSpinBox,
+QDateEdit,
+QTimeEdit,
+QDateTimeEdit,
+QWidget QLineEdit,
+QWidget QSpinBox,
+QWidget QDoubleSpinBox,
+QWidget QDateEdit,
+QWidget QTimeEdit,
+QWidget QDateTimeEdit {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 4px;
+    color: #222222;
+    min-height: 16px;
+    padding: 7px 11px;
+    selection-background-color: #00acff;
+    selection-color: #ffffff;
+}
+
+/* Hover changes the border only. The fill stays, so placeholder text keeps
+   its contrast. */
+QLineEdit:hover,
+QSpinBox:hover,
+QDoubleSpinBox:hover,
+QDateTimeEdit:hover {
+    border-color: #00acff;
+}
+
+/* Focus is a 2px accent border, with one pixel less padding. */
+QLineEdit:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QDateTimeEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus {
+    border: 2px solid #00acff;
+}
+
+QLineEdit:focus {
+    padding: 6px 10px;
+}
+
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QDateTimeEdit:focus {
+    padding: 6px 25px 6px 10px;
+}
+
+QLineEdit:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled,
+QDateTimeEdit:disabled {
+    background-color: #ffffff;
+    border-color: #f6f6f6;
+    color: #919191;
+}
+
+/* Once a spin box's background is styled, Qt stops drawing the base style's
+   buttons, and the bare arrows land outside the rounded border. So the
+   buttons' size and place are set here, and the arrows use the chevron
+   images. The right padding is the room the two buttons need. */
+QSpinBox,
+QDoubleSpinBox,
+QDateEdit,
+QTimeEdit,
+QDateTimeEdit {
+    padding-right: 26px;
+}
+
+QSpinBox::up-button,
+QSpinBox::down-button,
+QDoubleSpinBox::up-button,
+QDoubleSpinBox::down-button,
+QDateEdit::up-button,
+QDateEdit::down-button,
+QTimeEdit::up-button,
+QTimeEdit::down-button,
+QDateTimeEdit::up-button,
+QDateTimeEdit::down-button {
+    background-color: transparent;
+    border: none;
+    subcontrol-origin: border;
+    width: 20px;
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button,
+QDateEdit::up-button,
+QTimeEdit::up-button,
+QDateTimeEdit::up-button {
+    subcontrol-position: top right;
+    margin: 3px 5px 0px 0px;
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button,
+QDateEdit::down-button,
+QTimeEdit::down-button,
+QDateTimeEdit::down-button {
+    subcontrol-position: bottom right;
+    margin: 0px 5px 3px 0px;
+}
+
+QSpinBox::up-arrow,
+QDoubleSpinBox::up-arrow,
+QDateEdit::up-arrow,
+QTimeEdit::up-arrow,
+QDateTimeEdit::up-arrow {
+    image: url(assets/dark/chevron-up.svg);
+    width: 10px;
+    height: 10px;
+}
+
+QSpinBox::down-arrow,
+QDoubleSpinBox::down-arrow,
+QDateEdit::down-arrow,
+QTimeEdit::down-arrow,
+QDateTimeEdit::down-arrow {
+    image: url(assets/dark/chevron-down.svg);
+    width: 10px;
+    height: 10px;
+}
+
+/* A closed combo box looks like a button, not a text field. Its arrow is left
+   to the base style: styling the drop-down sub-control makes Qt stop drawing
+   the arrow. */
+QComboBox {
+    background-color: transparent;
+    border: 1px solid #ededed;
+    border-radius: 4px;
+    color: #00acff;
+    font-weight: 500;
+    min-height: 16px;
+    padding: 7px 11px;
+}
+
+QComboBox:hover,
+QComboBox:on {
+    border-color: #00acff;
+}
+
+QComboBox:focus {
+    border: 2px solid #00acff;
+    padding: 6px 10px;
+}
+
+QComboBox:disabled {
+    border-color: #f6f6f6;
+    color: #80d6ff;
+}
+
+/* The open list is drawn like any other list. */
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    color: #222222;
+    padding: 5px;
+    selection-background-color: #00acff;
+    selection-color: #ffffff;
+}
+
+/* ---------- check boxes and radio buttons ---------- */
+
+QCheckBox,
+QRadioButton {
+    color: #222222;
+    spacing: 8px;
+}
+
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+}
+
+QCheckBox::indicator:unchecked        { image: url(assets/dark/check-off.svg); }
+QCheckBox::indicator:checked          { image: url(assets/dark/check-on.svg); }
+QCheckBox::indicator:indeterminate    { image: url(assets/dark/check-mixed.svg); }
+QRadioButton::indicator:unchecked     { image: url(assets/dark/radio-off.svg); }
+QRadioButton::indicator:checked       { image: url(assets/dark/radio-on.svg); }
+
+QCheckBox::indicator:unchecked:disabled     { image: url(assets/dark/check-off-disabled.svg); }
+QCheckBox::indicator:checked:disabled       { image: url(assets/dark/check-on-disabled.svg); }
+QCheckBox::indicator:indeterminate:disabled { image: url(assets/dark/check-mixed-disabled.svg); }
+QRadioButton::indicator:unchecked:disabled  { image: url(assets/dark/radio-off-disabled.svg); }
+QRadioButton::indicator:checked:disabled    { image: url(assets/dark/radio-on-disabled.svg); }
+
+QCheckBox:disabled,
+QRadioButton:disabled {
+    color: #919191;
+}
+
+/* ---------- lists, trees and tables ---------- */
+
+QAbstractItemView {
+    alternate-background-color: #ffffff;
+    outline: none;
+    selection-background-color: #00acff;
+    selection-color: #ffffff;
+}
+
+QAbstractItemView::item {
+    min-height: 22px;
+    padding: 3px 8px;
+}
+
+/* A hovered row takes the secondary surface. */
+QAbstractItemView::item:hover {
+    background-color: #ffffff;
+    color: #00acff;
+}
+
+/* A selected row takes the selected-row tint, not the accent. */
+QAbstractItemView::item:selected {
+    background-color: #00acff;
+    color: #ffffff;
+}
+
+/* In a list of places, such as a file dialog's sidebar, the selected row is
+   drawn as a card: the content surface with a border, since a style sheet
+   cannot draw a shadow on a row. Every row has a transparent border of the
+   same width, so selecting one moves nothing. */
+QSidebar::item,
+KFilePlacesView::item {
+    border: 1px solid transparent;
+}
+
+QSidebar::item:hover,
+KFilePlacesView::item:hover {
+    background-color: #00acff;
+}
+
+QSidebar::item:selected,
+KFilePlacesView::item:selected {
+    background-color: #ffffff;
+    border-color: #ededed;
+    color: #00acff;
+}
+
+/* The selection in an inactive window is left to the palette's inactive
+   colour group. A :!active rule here would not match it: in a style sheet
+   :active follows widget focus, while the tree's indent column follows window
+   activation. In a view that has lost focus the two would differ, and the row
+   would show two colours side by side. */
+
+/* Qt paints ::item per cell, not per row, so a radius here would round every
+   cell of a row with several columns. Only a list view, which has one column,
+   rounds its rows; trees and tables keep square corners. The list's padding
+   keeps the rounded ends away from the frame, which would clip them. */
+QListView {
+    padding: 4px;
+}
+
+QListView::item {
+    border-radius: 4px;
+}
+
+QTreeView::item,
+QTableView::item {
+    border-radius: 0px;
+}
+
+/* A tree's indent column is outside ::item, so the style paints it from the
+   palette. Left alone, it takes the full Highlight colour while the row beside
+   it may take the inactive selection colour. ::branch honours :selected but
+   not :!active, so the column cannot follow the row in every state; it is
+   kept transparent instead, and given the selected-row tint below.
+
+   Once any ::branch rule exists, the base style stops drawing the expand and
+   collapse arrows, so they are set here as images. */
+QTreeView::branch:has-children:!has-siblings:closed,
+QTreeView::branch:closed:has-children:has-siblings {
+    image: url(assets/dark/branch-closed.svg);
+}
+
+QTreeView::branch:open:has-children:!has-siblings,
+QTreeView::branch:open:has-children:has-siblings {
+    image: url(assets/dark/branch-open.svg);
+}
+
+/* On a selected row the arrow takes the selected row's text colour. */
+QTreeView::branch:has-children:!has-siblings:closed:selected,
+QTreeView::branch:closed:has-children:has-siblings:selected {
+    image: url(assets/dark/branch-closed-selected.svg);
+}
+
+QTreeView::branch:open:has-children:!has-siblings:selected,
+QTreeView::branch:open:has-children:has-siblings:selected {
+    image: url(assets/dark/branch-open-selected.svg);
+}
+
+/* These come last, and repeat every selector the arrow rules above use: Qt
+   applies the most specific ::branch rule, so a plain :selected rule would lose
+   to the arrow rules on every row that has an arrow. Transparent is not enough
+   for a selected row, because the base style has already painted the highlight
+   under it, so the selected states set the selected-row tint. */
+QTreeView::branch,
+QTreeView::branch:hover {
+    background-color: transparent;
+}
+
+QTreeView::branch:selected,
+QTreeView::branch:has-children:selected,
+QTreeView::branch:has-siblings:selected,
+QTreeView::branch:open:has-children:selected,
+QTreeView::branch:open:has-children:has-siblings:selected,
+QTreeView::branch:open:has-children:!has-siblings:selected,
+QTreeView::branch:closed:has-children:selected,
+QTreeView::branch:closed:has-children:has-siblings:selected,
+QTreeView::branch:has-children:!has-siblings:closed:selected {
+    background-color: #00acff;
+}
+
+QHeaderView {
+    background-color: transparent;
+    border: none;
+}
+
+QHeaderView::section {
+    background-color: #ffffff;
+    border: none;
+    border-bottom: 1px solid #ededed;
+    border-right: 1px solid #ededed;
+    color: #222222;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+/* The header sits inside the view's rounded frame, so its outer sections take
+   the same radius; a square corner would show against the rounded frame. In a
+   tree the first section has the top-left corner. In a table the corner button
+   below has it, because the row header takes that column. */
+QTreeView QHeaderView::section:first {
+    border-top-left-radius: 8px;
+}
+
+QHeaderView::section:horizontal:last {
+    border-top-right-radius: 8px;
+}
+
+/* The square between the two headers, and the one between the two scroll bars. */
+QTableCornerButton::section {
+    background-color: #ffffff;
+    border: none;
+    border-bottom: 1px solid #ededed;
+    border-right: 1px solid #ededed;
+    border-top-left-radius: 8px;
+}
+
+QAbstractScrollArea::corner {
+    background-color: transparent;
+    border: none;
+}
+
+QTableView {
+    gridline-color: #ededed;
+}
+
+/* ---------- menus and tool tips ---------- */
+
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    color: #222222;
+    padding: 5px;
+}
+
+QMenu::item {
+    border-radius: 4px;
+    min-height: 20px;
+    padding: 6px 24px 6px 9px;
+}
+
+QMenu::item:selected {
+    background-color: #00acff;
+    color: #ffffff;
+}
+
+QMenu::item:disabled {
+    color: #919191;
+}
+
+QMenu::separator {
+    background-color: #ededed;
+    height: 1px;
+    margin: 5px 9px;
+}
+
+QMenu::icon {
+    padding-left: 9px;
+}
+
+QToolTip,
+QWidget QToolTip {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 4px;
+    color: #00acff;
+    padding: 5px 9px;
+}
+
+/* ---------- tabs ---------- */
+
+QTabWidget::pane {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    top: -1px;
+}
+
+QTabBar {
+    background-color: transparent;
+    qproperty-drawBase: 0;
+}
+
+/* Only the top corners are rounded. The selected tab has an accent bottom
+   border, and a radius on that edge would bend the line up at both ends. */
+QTabBar::tab {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    color: #222222;
+    margin: 3px 1px;
+    min-height: 20px;
+    padding: 4px 10px;
+}
+
+QTabBar::tab:hover {
+    background-color: #00acff;
+    color: #ffffff;
+}
+
+QTabBar::tab:selected {
+    background-color: #ffffff;
+    border-bottom: 2px solid #00acff;
+    color: #00acff;
+}
+
+QTabBar::close-button:hover {
+    background-color: #00acff;
+    border-radius: 4px;
+}
+
+/* ---------- scroll bars ---------- */
+
+QScrollBar:vertical,
+QScrollBar:horizontal {
+    background-color: transparent;
+    border: none;
+    margin: 0px;
+}
+
+QScrollBar:vertical   { width: 10px; }
+QScrollBar:horizontal { height: 10px; }
+
+QScrollBar::handle:vertical,
+QScrollBar::handle:horizontal {
+    background-color: #ededed;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical   { min-height: 28px; }
+QScrollBar::handle:horizontal { min-width: 28px; }
+
+QScrollBar::handle:hover {
+    background-color: #222222;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line,
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: none;
+    border: none;
+    height: 0px;
+    width: 0px;
+}
+
+/* ---------- progress, sliders, splitters ---------- */
+
+/* The track takes the border colour: the secondary surface would match the
+   window behind it, and the empty part of the bar would vanish. The bar is
+   6px high, too small for text, and Qt would draw the text cut through the
+   middle, so the text is made transparent. */
+QProgressBar {
+    background-color: #ededed;
+    border: none;
+    border-radius: 3px;
+    color: transparent;
+    max-height: 6px;
+}
+
+QProgressBar::chunk {
+    background-color: #00acff;
+    border-radius: 3px;
+}
+
+QSlider::groove:horizontal {
+    background-color: #ededed;
+    border-radius: 3px;
+    height: 6px;
+}
+
+QSlider::sub-page:horizontal {
+    background-color: #00acff;
+    border-radius: 3px;
+}
+
+/* The style sheet draws these sub-controls, so the palette's disabled colours
+   never reach them; without these rules a disabled slider would look enabled. */
+QSlider::sub-page:horizontal:disabled {
+    background-color: #80d6ff;
+}
+
+QSlider::handle:horizontal:disabled {
+    background-color: #ffffff;
+    border-color: #f6f6f6;
+}
+
+QProgressBar::chunk:disabled {
+    background-color: #80d6ff;
+}
+
+QSlider::handle:horizontal {
+    background-color: #ffffff;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    height: 16px;
+    margin: -6px 0px;
+    width: 16px;
+}
+
+QSlider::handle:horizontal:hover {
+    border-color: #00acff;
+}
+
+/* Splitter handles are invisible until hovered or pressed. */
+QSplitter::handle {
+    background-color: transparent;
+}
+
+QSplitter::handle:hover,
+QSplitter::handle:pressed {
+    background-color: #00acff;
+}
+
+/* ---------- containers ---------- */
+
+QGroupBox {
+    background-color: transparent;
+    border: 1px solid #ededed;
+    border-radius: 8px;
+    color: #00acff;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 16px;
+}
+
+QGroupBox::title {
+    color: #222222;
+    font-size: 12px;
+    left: 12px;
+    padding: 0px 4px;
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+}
+
+QDockWidget {
+    color: #222222;
+    titlebar-close-icon: none;
+    titlebar-normal-icon: none;
+}
+
+QDockWidget::title {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ededed;
+    padding: 7px 12px;
+    text-align: left;
+}
+
+QFrame[frameShape="4"] {
+    background-color: #ededed;
+    border: none;
+    max-height: 1px;
+}
+
+QFrame[frameShape="5"] {
+    background-color: #ededed;
+    border: none;
+    max-width: 1px;
+}

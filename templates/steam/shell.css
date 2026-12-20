@@ -1,12 +1,12 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
 /* ==========================================================================
-   The window — content ground, and a hairline instead of Steam's black edge.
+   The window: the root surface, with a border instead of Steam's black edge.
    ========================================================================== */
 
 ._1ENHEsrSLcTRtPQFl1F-wL {
-    background: var(--{{ $style | slug }}-surface-root) !important;
-    border: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-root) !important;
+    border: {{ metrics.border.width }} solid var(--theme-border-default) !important;
     border-top: none !important;
 }
 
@@ -16,13 +16,13 @@
 }
 
 /* ==========================================================================
-   The frame — §6.4. One surface, no inset highlights, no gradient seam.
+   The title bar: one surface, without Steam's inset highlights and gradient.
    ========================================================================== */
 
 ._3Z7VQ1IMk4E3HsHvrkLNgo {
-    background: var(--{{ $style | slug }}-surface-navigation) !important;
+    background: var(--theme-surface-navigation) !important;
     box-shadow: none !important;
-    border-bottom: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    border-bottom: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 
 ._3Z7VQ1IMk4E3HsHvrkLNgo.Maximized,
@@ -30,21 +30,21 @@
     box-shadow: none !important;
 }
 
-/* Steam's cyan-to-blue hairline under the frame, and the focus bar that fades
-   the same two hues across the window: one accent, or nothing. */
+/* Steam draws a cyan-to-blue line under the title bar and a focus bar in the
+   same colours. The line takes the border colour, the focus bar the accent. */
 .SEmVpmXrYVl3OxL1sDFTg,
 .BasicUI .SEmVpmXrYVl3OxL1sDFTg {
-    background: var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-border-default) !important;
 }
 
 ._3pXasCUulX4jjqO79s4q_F,
 ._3pXasCUulX4jjqO79s4q_F._2MkHZqf7MrgW3f8qGHiI8Z {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
 }
 
 .singleWindowFocusBar,
 .title-area-highlight {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
     -webkit-mask: none !important;
 }
 
@@ -53,41 +53,41 @@
     background: transparent !important;
 }
 
-/* Window controls — flat icon buttons on the frame (§6.1's flat weight). */
+/* Window controls: icon buttons with no fill until hovered. */
 .DesktopUI .title-area-icon {
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
+    border-radius: {{ metrics.radius.small }} !important;
     transition: background-color {{ metrics.duration.fast }} ease-out;
 }
 
 .DesktopUI .title-area-icon:hover {
-    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
+    background: var(--theme-surface-navigation-hover) !important;
 }
 
 .DesktopUI .title-area-icon .SVGIcon_Button rect,
 .DesktopUI .title-area-icon .SVGIcon_Button line,
 .DesktopUI .title-area-icon .SVGIcon_Button polyline,
 .DesktopUI .title-area-icon .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-on-navigation) !important;
+    stroke: var(--theme-text-on-navigation) !important;
 }
 
 .DesktopUI .title-area-icon:hover .SVGIcon_Button rect,
 .DesktopUI .title-area-icon:hover .SVGIcon_Button line,
 .DesktopUI .title-area-icon:hover .SVGIcon_Button polyline,
 .DesktopUI .title-area-icon:hover .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-heading) !important;
+    stroke: var(--theme-text-on-navigation-hover) !important;
 }
 
-/* Close is the one control with a destructive hover (§6.4's tab-close rule). */
+/* The close control fills with the danger colour on hover. */
 .DesktopUI .title-area-icon:hover:has(.SVGIcon_X_Line) {
-    background: var(--{{ $style | slug }}-status-danger) !important;
+    background: var(--theme-status-danger) !important;
 }
 
 .DesktopUI .title-area-icon:hover .SVGIcon_X_Line line {
-    stroke: var(--{{ $style | slug }}-text-on-fill) !important;
+    stroke: var(--theme-text-on-fill) !important;
 }
 
 /* ==========================================================================
-   Store / Library / Community — tabs in the frame (§6.4).
+   The Store, Library and Community tabs in the title bar.
    ========================================================================== */
 
 ._3Z3ohQ8-1NKnCZkbS6fvy,
@@ -97,7 +97,7 @@
 
 ._7AlhCx3XGzBeIrQaCneUD {
     font-family: inherit !important;
-    font-size: {{ font.size.control }} !important;             /* --text-control */
+    font-size: {{ font.size.control }} !important;
     font-weight: 500 !important;
     text-transform: none !important;
     letter-spacing: normal !important;
@@ -106,43 +106,43 @@
 
 ._7AlhCx3XGzBeIrQaCneUD ._19axKcqYRuaJ8vdYKYmtTQ {
     box-sizing: border-box !important;
-    height: {{ metrics.row.height }} !important;                /* --tab height */
+    height: {{ metrics.row.height }} !important;
     padding: 6px 10px !important;
-    border-radius: {{ metrics.radius.small }} !important;          /* --radius-small */
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    border-radius: {{ metrics.radius.small }} !important;
+    color: var(--theme-text-on-navigation) !important;
     text-shadow: none !important;
     transition: background-color {{ metrics.duration.fast }} ease-out, color {{ metrics.duration.fast }} ease-out;
 }
 
 ._7AlhCx3XGzBeIrQaCneUD:hover:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
-    background: var(--{{ $style | slug }}-surface-navigation-hover) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
     text-shadow: none !important;
 }
 
-/* The selected tab is a raised card, and §6.4 says three signals carry it: the
-   lift, the label going to heading text, and the accent line. Steam already
-   draws the line as an ::after; it keeps it, in the accent. */
+/* The selected tab is drawn as a card: the content surface, a shadow, the
+   heading text colour, and an accent line under it. Steam already draws the
+   line as an ::after; it takes the accent. */
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ {
-    background: var(--{{ $style | slug }}-surface-default) !important;
-    color: var(--{{ $style | slug }}-text-heading) !important;
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
     text-shadow: none !important;
-    box-shadow: 0 1px 3px var(--{{ $style | slug }}-shadow-tab) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
 }
 
 ._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ:not(._2cO0HdvLEGAdhosLekWsmo) ._19axKcqYRuaJ8vdYKYmtTQ::after {
-    background: var(--{{ $style | slug }}-accent) !important;
+    background: var(--theme-accent-default) !important;
     height: 2px !important;
     border-radius: 1px !important;           /* half the bar's thickness */
 }
 
 ._7AlhCx3XGzBeIrQaCneUD._2cO0HdvLEGAdhosLekWsmo ._19axKcqYRuaJ8vdYKYmtTQ {
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     opacity: .5 !important;
 }
 
 ._25lBLzuVeYAUG279up4xP8 {
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
 }
 
 ._25lBLzuVeYAUG279up4xP8._2cO0HdvLEGAdhosLekWsmo {
@@ -150,31 +150,31 @@
 }
 
 /* ==========================================================================
-   Content — everything below the frame is raised.
+   The content below the title bar.
    ========================================================================== */
 
 ._1rDh5rXSFZJOqCa4UpnI4z {
-    background: var(--{{ $style | slug }}-surface-root) !important;
+    background: var(--theme-surface-root) !important;
 }
 
-/* The store and community views are a browser inside the window; Steam tints
-   the wrapper black and forces a dark scheme on it. The wrapper takes the root
-   surface instead, and the scheme follows the theme's own setting. */
+/* The store and community views are a browser inside the window. Steam tints
+   its wrapper black and forces a dark scheme on it; here the wrapper takes the
+   root surface, and the scheme follows the theme's own setting. */
 ._1bGewp3tfzqAF6fVTFFUOz {
-    background: var(--{{ $style | slug }}-surface-root) !important;
-    color-scheme: var(--{{ $style | slug }}-color-scheme, light dark) !important;
+    background: var(--theme-surface-root) !important;
+    color-scheme: var(--theme-color-scheme, light dark) !important;
 }
 
 .UkR3sY319PuaUNuUWks2K {
-    background: var(--{{ $style | slug }}-surface-navigation) !important;
-    color: var(--{{ $style | slug }}-text-on-navigation) !important;
+    background: var(--theme-surface-navigation) !important;
+    color: var(--theme-text-on-navigation) !important;
     border: none !important;
     box-shadow: none !important;
 }
 
-/* The update banner and the strip it sits in belong to the frame. */
+/* The update banner and its strip take the title bar's surface. */
 ._1_yS5UP7el0aN4vntx3dx {
-    background: var(--{{ $style | slug }}-surface-navigation) !important;
-    border-top: {{ metrics.border.width }} solid var(--{{ $style | slug }}-border-default) !important;
+    background: var(--theme-surface-navigation) !important;
+    border-top: {{ metrics.border.width }} solid var(--theme-border-default) !important;
 }
 

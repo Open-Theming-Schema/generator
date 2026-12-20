@@ -1,0 +1,854 @@
+/* White Blue for Steam. GENERATED FILE, do not edit.
+ * Built from the White Blue token sheet by the otheme steam target.
+ */
+/* The colours of both schemes, as light-dark() pairs. The rules below name
+   colours only through these variables. */
+:root {
+    color-scheme: var(--theme-color-scheme, light dark);
+
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-secondary: #ffffff;
+    --theme-surface-navigation: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-surface-overlay: #222222;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-navigation: #222222;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-light: #222222;
+    --theme-border-default: #ededed;
+    --theme-border-hover: #ededed;
+    --theme-border-control: #ededed;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-border-focus: #00acff;
+    --theme-status-success: #00acff;
+    --theme-status-warning: #00acff;
+    --theme-status-warning-text: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-accent-visited: #00acff;
+    --theme-shadow-base: #222222;
+    --theme-shadow-item: #222222;
+    --theme-shadow-card: #222222;
+    --theme-shadow-tab: #222222;
+    --theme-shadow-floating: #222222;
+    --theme-shadow-modal: #222222;
+}
+
+/* ==========================================================================
+   Base text colour and scroll bars.
+   ========================================================================== */
+
+body {
+    color: var(--theme-text-body);
+}
+
+/* A transparent track. The thumb is inset by a 3px transparent border, so it
+   looks narrower than the 10px gutter. */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--theme-border-hover) !important;
+    background-clip: padding-box !important;
+    border: 3px solid transparent !important;
+    border-radius: 3px !important;           /* half the thumb's thickness */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--theme-text-tertiary) !important;
+}
+
+::selection {
+    background: var(--theme-accent-focus-ring);
+}
+
+/* ==========================================================================
+   Buttons. Steam's gradients are removed: only the primary button is
+   filled, with the accent.
+   ========================================================================== */
+
+button.DialogButton {
+    box-sizing: border-box !important;
+    min-height: 32px !important;
+    padding: 8px 14px !important;
+    border: 1px solid var(--theme-border-default) !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--theme-text-body) !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 16px !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    box-shadow: none !important;
+    transition: border-color 120ms ease-out, opacity 120ms ease-out;
+}
+
+/* Steam draws its hover as a shadow on a ::before. It is hidden, and the hover
+   changes the border instead. */
+button.DialogButton::before {
+    display: none !important;
+}
+
+button.DialogButton:hover,
+button.DialogButton.gpfocus {
+    border-color: var(--theme-accent-default) !important;
+    background: transparent !important;
+    color: var(--theme-text-heading) !important;
+}
+
+button.DialogButton:enabled:active,
+button.DialogButton:enabled:active:hover,
+button.DialogButton:enabled:active.gpfocus {
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: none !important;
+}
+
+button.DialogButton:focus-visible {
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
+    outline-offset: 1px !important;
+}
+
+button.DialogButton:disabled,
+button.DialogButton:disabled:hover,
+button.DialogButton.Disabled,
+button.DialogButton.Disabled:hover {
+    background: transparent !important;
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-body) !important;
+    opacity: .5 !important;
+}
+
+/* The primary button. Hover changes the opacity only, not the fill, so an
+   icon inside keeps its contrast. */
+button.DialogButton.Primary,
+button.DialogButton.Primary:hover,
+button.DialogButton.Primary.gpfocus:not(.Disabled),
+button.DialogButton.Primary:enabled:active,
+button.DialogButton.Primary:enabled:hover:active {
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+button.DialogButton.Primary:hover,
+button.DialogButton.Primary.gpfocus:not(.Disabled) {
+    opacity: .85 !important;
+}
+
+/* Play, Install and Resume use Steam's green gradient. They are the primary
+   action of their window, so they are drawn like any primary button. */
+button.DialogButton.GreenPlay,
+button.DialogButton.GreenPlay:hover,
+button.DialogButton.GreenPlay.gpfocus,
+button.DialogButton.GreenPlay:active,
+button.DialogButton.GreenPlay:active:hover,
+button.DialogButton.GreenPlay:active.gpfocus {
+    background: var(--theme-accent-default) !important;
+    border-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+button.DialogButton.GreenPlay:hover,
+button.DialogButton.GreenPlay.gpfocus {
+    opacity: .85 !important;
+}
+
+/* Secondary buttons show no border until hovered. */
+button.DialogButton.Secondary,
+button.DialogButton.Secondary.Off {
+    border-color: transparent !important;
+    color: var(--theme-text-secondary) !important;
+    box-shadow: none !important;
+}
+
+button.DialogButton.Secondary:hover,
+button.DialogButton.Secondary.gpfocus {
+    border-color: var(--theme-border-default) !important;
+    color: var(--theme-text-heading) !important;
+}
+
+button.DialogButton.DialogButtonTall {
+    min-height: 44px !important;
+}
+
+button.TextButton,
+button.TextButton:hover,
+button.TextButton.gpfocus {
+    color: var(--theme-accent-default) !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+button.TextButton:hover {
+    text-decoration: underline !important;
+}
+
+.DialogButton .SVGIcon_Button {
+    color: currentColor !important;
+}
+
+.DialogButton:disabled .SVGIcon_Button,
+.DialogButton.Disabled .SVGIcon_Button {
+    opacity: 1 !important;                  /* the button is already at half opacity */
+}
+
+/* ==========================================================================
+   Text fields. Hover and focus change the border only, never the fill.
+   ========================================================================== */
+
+.DialogTextInputBase,
+._DialogInputContainer {
+    box-sizing: border-box !important;
+    background: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
+    border-radius: 4px !important;
+    color: var(--theme-text-body) !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    box-shadow: none !important;
+}
+
+._DialogInputContainer {
+    min-height: 32px !important;
+    padding: 8px 11px !important;
+    line-height: 16px !important;
+}
+
+.DialogTextInputBase:hover,
+._DialogInputContainer:hover {
+    border-color: var(--theme-border-focus) !important;
+}
+
+.DialogTextInputBase:focus,
+.DialogTextInputBase:focus-within,
+._DialogInputContainer:focus,
+._DialogInputContainer:focus-within,
+.DialogInput_Wrapper > input.DialogInput:focus {
+    border-color: var(--theme-accent-default) !important;
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
+    outline-offset: -1px !important;
+}
+
+input.DialogInput,
+textarea.DialogInput {
+    background: transparent !important;
+    border: none !important;
+    color: var(--theme-text-body) !important;
+}
+
+.DialogInputPlaceholder::placeholder,
+.DialogInputPlaceholder::-webkit-input-placeholder {
+    color: var(--theme-text-tertiary) !important;
+    font-style: normal !important;
+}
+
+.DialogInput_ClearAction .SVGIcon_X_Line line {
+    stroke: var(--theme-text-secondary) !important;
+}
+
+.DialogInput_ClearAction:hover .SVGIcon_X_Line line {
+    stroke: var(--theme-text-heading) !important;
+}
+
+.DialogInputRequirementLabel {
+    color: var(--theme-status-danger) !important;
+}
+
+/* ==========================================================================
+   Drop-down lists, drawn like an outlined button.
+   ========================================================================== */
+
+.DialogDropDown._DialogInputContainer {
+    min-height: 32px !important;
+    padding: 8px 30px 8px 12px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.DialogDropDown:hover {
+    border-color: var(--theme-accent-default) !important;
+    box-shadow: none !important;
+}
+
+.DialogDropDown.Active,
+.DialogDropDown._DialogInputContainer.Active {
+    border-color: var(--theme-accent-default) !important;
+}
+
+.DialogDropDown.Disabled,
+.DialogDropDown.Disabled:hover {
+    border-color: var(--theme-border-default) !important;
+    opacity: .5 !important;
+    box-shadow: none !important;
+}
+
+.DialogDropDown_Arrow .SVGIcon_DownArrowContextMenu {
+    fill: var(--theme-text-secondary) !important;
+}
+
+/* ==========================================================================
+   Check boxes, radio buttons and switches. Their outline takes the control
+   border colour, which is meant to stand out from the surface on its own.
+   ========================================================================== */
+
+.DialogCheckbox {
+    box-sizing: border-box !important;
+    background-color: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-control) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+.DialogCheckbox_Container:hover .DialogCheckbox {
+    border-color: var(--theme-accent-default) !important;
+}
+
+.DialogCheckbox .SVGIcon_DialogCheck,
+.DialogCheck {
+    color: var(--theme-accent-default) !important;
+    fill: var(--theme-accent-default) !important;
+}
+
+.DialogRoundCheckboxField_OuterCircle {
+    border-color: var(--theme-border-control) !important;
+    background: var(--theme-surface-default) !important;
+}
+
+.DialogRoundCheckboxField_InnerCircle {
+    background: var(--theme-accent-default) !important;
+}
+
+/* Steam's switch is a two-cell segmented control rather than a slider. */
+.DialogToggleField_Control {
+    background: var(--theme-surface-secondary) !important;
+    border: 1px solid var(--theme-border-control) !important;
+    border-radius: 4px !important;
+    color: var(--theme-text-secondary) !important;
+    font-size: 11px !important;
+    overflow: hidden !important;
+}
+
+.DialogToggleField_Option {
+    text-transform: uppercase !important;
+    letter-spacing: .04em !important;
+    background: transparent !important;
+    color: var(--theme-text-secondary) !important;
+}
+
+.DialogToggleField_Option:hover:not(.Active) {
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+.DialogToggleField_Option.Active {
+    background: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+/* The active Off option takes a neutral fill, not a second accent colour. */
+.DialogToggleField_Option.Off.Active {
+    background: var(--theme-border-hover) !important;
+    color: var(--theme-text-on-fill) !important;
+}
+
+.Disabled .DialogToggleField_Option,
+.Disabled .DialogToggleField_Option.Active,
+.Disabled .DialogToggleField_Option.Off.Active,
+.Disabled .DialogToggleField_Option:hover:not(.Active) {
+    opacity: .5 !important;
+}
+
+.DialogToggleField.Disabled .DialogToggle_Label,
+.DialogToggleField.Disabled .DialogToggle_Description {
+    opacity: .5 !important;
+}
+
+/* ==========================================================================
+   Sliders: a 6px bar with fully rounded ends and an accent fill.
+   ========================================================================== */
+
+.DialogSlider_Slider {
+    height: 6px !important;
+    border: none !important;
+    border-radius: 3px !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
+}
+
+.DialogSlider_Value {
+    background: var(--theme-accent-default) !important;
+    border-radius: 3px !important;
+}
+
+.DialogSlider_Grabber {
+    width: 14px !important;
+    height: 14px !important;
+    top: -4px !important;
+    bottom: auto !important;
+    background: var(--theme-accent-default) !important;
+    border: 2px solid var(--theme-surface-default) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 1px 2px var(--theme-shadow-item) !important;
+}
+
+/* ==========================================================================
+   Labels and headers. Headers take the heading text colour; only links take
+   the accent.
+   ========================================================================== */
+
+.DialogLabel,
+.DialogLabelStrong {
+    color: var(--theme-text-secondary) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
+}
+
+.DialogLabelStrong .DialogLabel,
+.DialogLabel.DialogLabelStrong {
+    color: var(--theme-text-body) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+.disabled .DialogLabelStrong .DialogLabel,
+.disabled .DialogLabel.DialogLabelStrong {
+    opacity: .5 !important;
+}
+
+.DialogLabelExplainer,
+.DialogToggle_Description,
+.DialogBodyText {
+    color: var(--theme-text-secondary) !important;
+}
+
+.DialogHeader {
+    color: var(--theme-text-heading) !important;
+    font-size: 19px !important;
+    font-weight: 600 !important;
+}
+
+.DialogSubHeader,
+.SettingsDialogSubHeader {
+    color: var(--theme-text-heading) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+.DialogHeaderSubtitle {
+    color: var(--theme-text-secondary) !important;
+}
+
+.DialogHighlight,
+.DialogBody a,
+.textLink,
+.inviteURLLink {
+    color: var(--theme-accent-default) !important;
+}
+
+.DialogBody a:hover,
+.textLink:hover {
+    color: var(--theme-accent-default) !important;
+    text-decoration: underline !important;
+}
+
+.DialogHBar,
+.settingsMenuSeparator {
+    background: var(--theme-border-default) !important;
+    border: none !important;
+}
+
+/* ==========================================================================
+   Dialogs: the content surface over a translucent backdrop, with the modal
+   shadow.
+   ========================================================================== */
+
+.ModalOverlayBackground,
+.ModalOverlayBackground.NotificationBrowserWarning,
+.FullModalOverlay.NotReadyToRender {
+    background: var(--theme-surface-overlay) !important;
+}
+
+.ModalPosition_Content {
+    border-radius: 8px !important;
+    box-shadow: 0 16px 48px var(--theme-shadow-modal) !important;
+    color: var(--theme-text-body) !important;
+}
+
+/* Steam draws a gradient bar along the top of a dialog; it becomes a plain
+   accent bar. */
+div.ModalPosition_TopBar,
+.Destructive .ModalPosition_TopBar {
+    background: var(--theme-accent-default) !important;
+}
+
+.Destructive .ModalPosition_TopBar {
+    background: var(--theme-status-danger) !important;
+}
+
+.DialogContent,
+.DialogContentTransition {
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
+}
+
+.DeckVerifiedModalDialogClient .DialogContent,
+.DeckVerifiedModalDialog .DialogContent {
+    background: var(--theme-surface-default) !important;
+    border-color: var(--theme-border-default) !important;
+}
+
+.DialogFooter {
+    border-top: 1px solid var(--theme-border-default) !important;
+}
+
+.ModalPosition_Dismiss .closeButton {
+    background: var(--theme-surface-secondary) !important;
+    border-radius: 4px !important;
+}
+
+.ModalPosition_Dismiss .closeButton .SVGIcon_X_Line line {
+    stroke: var(--theme-text-secondary) !important;
+}
+
+/* The close button fills with the accent on hover, and its icon changes to
+   the on-fill colour with it, so the icon stays visible. */
+.ModalPosition_Dismiss .closeButton:hover {
+    background: var(--theme-accent-default) !important;
+}
+
+.ModalPosition_Dismiss .closeButton:hover .SVGIcon_X_Line line {
+    stroke: var(--theme-text-on-fill) !important;
+}
+
+.DialogBodyNotificationBar {
+    background: color-mix(in srgb, var(--theme-status-warning) 15%, transparent) !important;
+    color: var(--theme-text-body) !important;
+    border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   Context menus: the content surface with a border, and rows with the small
+   radius inside the menu's larger one.
+   ========================================================================== */
+
+:is(._2LigNhjmULtkRCXW5237ai, ._12DEITwNCR63H338pFyoji, .BaERlvVMT45z7ZQ-TZiAe, .ZmMzAFCxvwjUFR245iuLe) {
+    background: var(--theme-surface-default) !important;
+    border: 1px solid var(--theme-border-default) !important;
+    border-radius: 8px !important;
+    padding: 5px !important;
+    box-shadow: 0 8px 24px var(--theme-shadow-floating) !important;
+}
+
+:is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI) {
+    min-width: 0 !important;
+    padding: 6px 9px !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--theme-text-body) !important;
+    font-size: 13px !important;
+}
+
+:is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):hover,
+:is(._34o03-8cUc3fQX1u650c0L, ._3Gj2wOUvSdrsCfUf7w3k1i, ._30Cfa_RtfCcvNNH7_LcUON, ._17CvBVp1rwECBn2FRb4oMA, ._1n7Wloe5jZ6fSuvV18NNWI):is(._3fVa8M_7D9Vjz28uYnahhd, ._3GBeBR4aLa-OiGBjWIGQRz, ._3enyx9xVrxt-dv1UENf-XP, ._1Rmvuh4adSSWxOVlDHISQO) {
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+.IjIBR_wDDi2N77Oz4KAT4 {
+    background: var(--theme-border-default) !important;
+    border: none !important;
+}
+
+.contextMenuCheckMark,
+.menuChecked {
+    color: var(--theme-accent-default) !important;
+}
+
+/* ==========================================================================
+   Focus: one ring, in the same translucent accent as text selection.
+   ========================================================================== */
+
+.Focusable:focus-visible,
+.gpfocus {
+    outline: 3px solid var(--theme-accent-focus-ring) !important;
+    outline-offset: 1px !important;
+}
+
+.ScrollList {
+    background: transparent !important;
+}
+
+/* ==========================================================================
+   Throbbers and progress bars, in the accent with no gradient.
+   ========================================================================== */
+
+.SVGIcon_Throbber,
+.throbber,
+.largeThrobber,
+.mediumThrobber,
+.smallThrobber {
+    color: var(--theme-accent-default) !important;
+}
+
+.DialogProgressBar_ProgressBarContainer {
+    height: 6px !important;
+    border-radius: 3px !important;
+    background: var(--theme-surface-secondary) !important;
+    box-shadow: inset 0 0 0 1px var(--theme-border-default) !important;
+}
+
+.DialogProgressBar_Value {
+    background: var(--theme-accent-default) !important;
+    border-radius: 3px !important;
+}
+
+/* ==========================================================================
+   The two panes: the friends list on the secondary surface, chats on the
+   content surface.
+   ========================================================================== */
+
+.friendsui-container,
+.friendlist {
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-body) !important;
+}
+
+.friendlist.collapsed {
+    background-color: var(--theme-surface-secondary) !important;
+}
+
+.friendlistListContainer,
+.ChatRoomList {
+    background: var(--theme-surface-secondary) !important;
+}
+
+.chatDialogs {
+    background: var(--theme-surface-root) !important;
+}
+
+.chatDialogs .emptyChatDialogs {
+    color: var(--theme-text-secondary) !important;
+}
+
+/* ==========================================================================
+   The list's header and tabs.
+   ========================================================================== */
+
+.TabPanelHeader {
+    background: var(--theme-surface-secondary) !important;
+    color: var(--theme-text-on-navigation) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
+}
+
+.FriendsListTab {
+    color: var(--theme-text-on-navigation) !important;
+    border-radius: 8px !important;
+}
+
+.FriendsListTab:hover {
+    background: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+.FriendsListTab.Active {
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-heading) !important;
+    box-shadow: 0 1px 3px var(--theme-shadow-tab) !important;
+}
+
+.FriendsListTab.Active svg,
+.FriendsListTab svg {
+    color: inherit !important;
+}
+
+.AddFriendButton,
+.NewChatGroupButton,
+.FriendsInvitesButton {
+    border-radius: 4px !important;
+    color: var(--theme-text-on-navigation) !important;
+}
+
+.AddFriendButton:hover,
+.NewChatGroupButton:hover,
+.FriendsInvitesButton:hover {
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+/* Counts and unread marks are badges: an accent fill with on-fill text. */
+.PendingInviteCount,
+.chatUnreadCircle,
+.chatTab .chatTabUnreadBadge,
+.FriendMessageCount,
+.ChatUnreadMessageIndicator {
+    background-color: var(--theme-accent-default) !important;
+    color: var(--theme-text-on-fill) !important;
+    border-radius: 4px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Friends. A friend's state (online, in game, offline) is the only colour in
+   a row.
+   ========================================================================== */
+
+.friendGroup .groupName,
+.friendGroup.onlineFriends .groupName,
+.friendGroup.offlineFriends .groupName {
+    color: var(--theme-text-secondary) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
+    text-transform: uppercase !important;
+}
+
+.friendGroup .groupName .groupCount,
+.friendGroup.onlineFriends .groupName .groupCount,
+.friendGroup.offlineFriends .groupName .groupCount {
+    color: var(--theme-text-secondary) !important;
+}
+
+.friendGroup .groupName hr {
+    border-color: var(--theme-border-default) !important;
+}
+
+.friend {
+    border-radius: 4px !important;
+    color: var(--theme-text-body) !important;
+    box-shadow: none !important;
+}
+
+.friend.online,
+.friend.editNickname.nickNamed.online .labelHolder .mediumName:not(.asNickName) {
+    color: var(--theme-accent-default) !important;
+}
+
+.friend.ingame,
+.friend.ingame .status,
+.friend.editNickname.nickNamed.ingame .labelHolder .mediumName:not(.asNickName) {
+    color: var(--theme-status-success) !important;
+}
+
+.friend.offline,
+.friend.editNickname .labelHolder .nickNamedAs {
+    color: var(--theme-text-secondary) !important;
+}
+
+/* Broadcasting is drawn as online; the broadcast icon beside the name tells
+   them apart. */
+.friend.watchingbroadcast {
+    color: var(--theme-accent-default) !important;
+}
+
+/* Hover comes after the state colours on purpose: on the hover fill, a name in
+   a state colour can lose contrast. While the pointer is on the row the name
+   takes the hover text colour, and the avatar's status strip and the line
+   under the name still show the state. */
+.friend:hover {
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+.friend:hover .status {
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+/* ==========================================================================
+   Chat: the conversation on the content surface, the tab strip on the
+   secondary surface.
+   ========================================================================== */
+
+.chatWindow {
+    background: var(--theme-surface-default) !important;
+    color: var(--theme-text-body) !important;
+}
+
+.chatWindow .chatHeader,
+.chatWindow.SingleUserChat .chatHeader {
+    background: var(--theme-surface-secondary) !important;
+    border-bottom: 1px solid var(--theme-border-default) !important;
+}
+
+.chatWindow .chatHeaderGradient {
+    display: none !important;
+}
+
+.chatHistoryScroll {
+    background: var(--theme-surface-default) !important;
+}
+
+/* The message composer: the secondary surface, with a border above it. */
+.chatWindow .chatEntry {
+    background-color: var(--theme-surface-secondary) !important;
+    border-top: 1px solid var(--theme-border-default) !important;
+}
+
+.chatWindow .InsetWindowOpen .chatEntry {
+    background-color: var(--theme-surface-secondary) !important;
+}
+
+.ChatTabs,
+.chatTabList {
+    background: var(--theme-surface-secondary) !important;
+}
+
+.chatTab .chatTabHighlight {
+    display: none !important;
+}
+
+.chatTabList .chatTab.active {
+    color: var(--theme-text-heading) !important;
+}
+
+.chatTab .chatTabClose .SVGIcon_X_Line line {
+    stroke: var(--theme-text-secondary) !important;
+}
+
+.chatTab:hover .chatTabClose:hover .SVGIcon_X_Line line {
+    stroke: var(--theme-status-danger) !important;
+}
+
+.chatRoomGroupHeader,
+.ChatRoomListGroupItem {
+    color: var(--theme-text-body) !important;
+}
+
+.chatRoomTextChannel,
+.chatRoomVoiceChannel {
+    border-radius: 4px !important;
+    color: var(--theme-text-secondary) !important;
+}
+
+.chatRoomTextChannel:hover,
+.chatRoomVoiceChannel:hover {
+    background-color: var(--theme-surface-navigation-hover) !important;
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+.chatRoomGroupActiveChat,
+.ActiveVoiceChannel {
+    color: var(--theme-accent-default) !important;
+}
