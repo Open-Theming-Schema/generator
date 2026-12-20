@@ -29,7 +29,9 @@
             "tertiary": { "$value": "{text.body}" },
             "on-navigation": { "$value": "{text.body}" },
             "on-fill": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" } },
-            "on-light": { "$value": "{text.body}" }
+            "on-light": { "$value": "{text.body}" },
+            "on-navigation-hover": { "$value": "{text.on-fill}" },
+            "on-selected": { "$value": "{text.on-fill}" }
           },
           "border": {
             "$type": "color",

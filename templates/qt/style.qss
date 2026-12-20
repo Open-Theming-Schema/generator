@@ -75,7 +75,7 @@ QMenuBar::item {
 QMenuBar::item:selected,
 QMenuBar::item:pressed {
     background-color: {{ surface.navigation-hover }};
-    color: {{ text.heading }};
+    color: {{ text.on-navigation-hover }};
 }
 
 QToolBar::separator {
@@ -151,7 +151,7 @@ QToolButton:hover {
 QToolButton:pressed,
 QToolButton:checked {
     background-color: {{ surface.navigation-hover }};
-    color: {{ text.heading }};
+    color: {{ text.on-navigation-hover }};
 }
 
 /* In the frame, a tool button takes the frame's own label colour. */
@@ -360,7 +360,7 @@ QComboBox QAbstractItemView {
     color: {{ text.body }};
     padding: 5px;
     selection-background-color: {{ surface.navigation-hover }};
-    selection-color: {{ text.heading }};
+    selection-color: {{ text.on-navigation-hover }};
 }
 
 /* ---------- toggles — §6.2: the boundary is the control, so it clears 3:1 ---------- */
@@ -400,7 +400,7 @@ QAbstractItemView {
     alternate-background-color: {{ surface.secondary }};
     outline: none;
     selection-background-color: {{ surface.selected }};
-    selection-color: {{ text.heading }};
+    selection-color: {{ text.on-selected }};
 }
 
 QAbstractItemView::item {
@@ -417,7 +417,7 @@ QAbstractItemView::item:hover {
 /* A selected row of data is tinted, §6.5, never the accent fill. */
 QAbstractItemView::item:selected {
     background-color: {{ surface.selected }};
-    color: {{ text.heading }};
+    color: {{ text.on-selected }};
 }
 
 /* A selected row you navigate with, such as a file dialog's places, is raised.
@@ -583,7 +583,7 @@ QMenu::item {
 
 QMenu::item:selected {
     background-color: {{ surface.navigation-hover }};
-    color: {{ text.heading }};
+    color: {{ text.on-navigation-hover }};
 }
 
 QMenu::item:disabled {
@@ -638,7 +638,7 @@ QTabBar::tab {
 
 QTabBar::tab:hover {
     background-color: {{ surface.navigation-hover }};
-    color: {{ text.heading }};
+    color: {{ text.on-navigation-hover }};
 }
 
 QTabBar::tab:selected {
