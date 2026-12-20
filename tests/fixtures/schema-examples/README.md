@@ -6,7 +6,7 @@ that repository's MIT licence. The role list in [`roles/`](../../../roles/) is t
 target from it: it gives few optional roles, so it shows fallbacks and the shared defaults at work.
 
 `expected/white-blue/` holds the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms`, `firefox`, `vscode` and `tilix` targets built from it.
+`lmms`, `firefox`, `vscode`, `tilix` and `base16` targets built from it.
 `tests/snapshot.test.mjs` fails on any difference from them. They change only on purpose: when a change is
 meant to change the output, run `node tests/update-snapshots.mjs`, read the diff, and commit the new snapshots
 with the change. They are built from the MIT templates and the MIT sheet, and are under the MIT licence too.

@@ -3,10 +3,9 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: first working version.** It reads sheets written to schema 0.1 and has eight targets, `qt`,
-`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode` and `tilix`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
-for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
-base16 tools, are planned and not started.
+**Status: first working version.** It reads sheets written to schema 0.1 and has nine targets, `qt`,
+`steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` and `base16`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+for GTK and icon themes are planned and not started.
 
 It is one implementation of the schema, not a part of it. A program can read token sheets without this
 generator.
@@ -175,9 +174,10 @@ errors. Each names the template, the line and the placeholder, such as
 | [`lmms`](templates/lmms/) | A theme for the [LMMS](https://lmms.io) digital audio workstation: per scheme, a folder holding `style.css`, to choose as the theme directory in LMMS's settings. |
 | [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
 | [`tilix`](templates/tilix/) | A colour scheme for the [Tilix](https://github.com/gnunn1/tilix) terminal: per scheme, `<style name>.json` (`<style name>-Dark.json` for the dark scheme), to put in `~/.config/tilix/schemes/`. |
+| [`base16`](templates/base16/) | A [base16](https://github.com/tinted-theming/home) colour scheme, for [Stylix](https://github.com/nix-community/stylix) and the other tools that build themes from one: per scheme, `<style name>.yaml` (`<style name>-Dark.yaml` for the dark scheme). |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
 
-Every target started as the build of the Halon style: its templates are Halon's build for that program, with
+Every target but `base16` started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
 what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
 
@@ -229,6 +229,42 @@ content surface: the body text on `surface.default`, the cursor and the selectio
 `text.on-fill`, and the badge `accent.visited`. Its sixteen palette colours are the `terminal` roles, which are
 optional: a sheet without them writes an empty palette, and Tilix, which needs all sixteen, will not load the
 scheme.
+
+The `base16` target writes one scheme per scheme in the tinted-theming common scheme format (`system`,
+`name`, `author`, `description`, `variant` and a `palette` of sixteen colours), as the
+[builder spec](https://github.com/tinted-theming/home/blob/main/builder.md) version 0.11.2 and the
+[styling guidelines](https://github.com/tinted-theming/home/blob/main/styling.md) version 0.4.2 describe it. The
+colours are lower-case hex with a leading `#`, which the spec allows. Halon has no base16 port, so this target
+was not moved from a style's build and has no byte for byte proof: its mapping, below, is a proposal, open to
+review. Each slot reads the role whose use matches the slot's use in the styling guidelines, and every role is
+core or falls back to one, so every sheet gives a complete scheme. It reads no `syntax` or `terminal` role,
+since a sheet without them could not fill the slots.
+
+| Slot | Guideline use | Role |
+| --- | --- | --- |
+| `base00` | Default background | `surface.default` |
+| `base01` | Lighter background: status bars, the current line | `surface.secondary` |
+| `base02` | Selection background | `surface.selected` |
+| `base03` | Comments, invisibles | `text.tertiary` |
+| `base04` | Dark foreground: status bars | `text.secondary` |
+| `base05` | Default foreground | `text.body` |
+| `base06` | Light foreground | `text.heading` |
+| `base07` | Lightest foreground | `text.heading` |
+| `base08` | Red: variables, deleted lines | `status.danger` |
+| `base09` | Orange: numbers, constants | `status.warning` |
+| `base0A` | Yellow: classes, search matches | `status.warning-text` |
+| `base0B` | Green: strings, inserted lines | `status.success` |
+| `base0C` | Cyan: escapes, regular expressions | `status.info` |
+| `base0D` | Blue: functions, headings | `accent.default` |
+| `base0E` | Magenta: keywords, changed lines | `accent.visited` |
+| `base0F` | Dark red or brown: deprecated code | `status.danger` |
+
+The schema has no text stronger than the heading text and no dark red or brown, so `base07` repeats `base06`
+and `base0F` repeats `base08`. The yellow is the warning text and the orange the warning fill, as the warning
+text is the one written as text. The `author` is a literal, `The authors of <style name>`, since the generator
+reads no author from a sheet; the `description` is a literal around the style's and the scheme's names. The
+file has no `slug`, which is optional: a builder makes one from the name. The style's name is written as it is,
+so a name holding a double quote makes the file invalid YAML.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.

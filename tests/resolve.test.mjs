@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -409,4 +409,45 @@ test('white-blue: tilix writes valid JSON with an empty palette, as the sheet gi
   assert.equal(sources(tilix.used)['accent.visited'], 'fallback accent.default');
   assert.deepEqual(light.palette, []);
   assert.equal(sources(tilix.used)['terminal.black'], 'absent, its line left out');
+});
+
+// A base16 scheme file as { key: value }, its palette flattened: each line is `key: "value"`, the palette's
+// sixteen indented under `palette:`.
+const base16 = (yaml) =>
+  Object.fromEntries([...yaml.matchAll(/^ *([A-Za-z0-9]+): "([^"]*)"$/gm)].map((m) => [m[1], m[2]]));
+const SLOTS = [...Array(16).keys()].map((i) => `base0${i.toString(16).toUpperCase()}`);
+const BASE16_ROLES = [
+  'surface.default', 'surface.secondary', 'surface.selected', 'text.tertiary',
+  'text.secondary', 'text.body', 'text.heading', 'text.heading',
+  'status.danger', 'status.warning', 'status.warning-text', 'status.success',
+  'status.info', 'accent.default', 'accent.visited', 'status.danger',
+];
+
+test('base16: one scheme file per scheme, its sixteen colours read from roles every sheet has', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const b16 = build(sheet, 'base16');
+  assert.deepEqual(b16.files.map((f) => f.path).sort(), ['Halon-Dark.yaml', 'Halon.yaml']);
+  for (const [path, scheme, name] of [['Halon.yaml', 'light', 'Halon'], ['Halon-Dark.yaml', 'dark', 'Halon Dark']]) {
+    const s = base16(b16.file(path));
+    assert.equal(s.system, 'base16');
+    assert.equal(s.name, name);
+    assert.equal(s.variant, scheme);
+    assert.deepEqual(SLOTS.map((slot) => s[slot]), BASE16_ROLES.map((role) => text(sheet, scheme, role)));
+    for (const slot of SLOTS) assert.match(s[slot], /^#[0-9a-f]{6}$/);
+  }
+  // It reads no optional colour group: the syntax and terminal roles of a sheet that has them go unused.
+  assert.deepEqual(b16.used.filter((u) => /^(syntax|terminal|shell|chart)\./.test(u.path)), []);
+});
+
+test('white-blue: base16 writes all sixteen colours, from the sheet and its fallbacks', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const b16 = build(sheet, 'base16');
+  const light = base16(b16.file('White Blue.yaml'));
+  assert.equal(light.name, 'White Blue');
+  for (const slot of SLOTS) assert.match(light[slot], /^#[0-9a-f]{6}$/);
+  assert.equal(light.base00, '#ffffff');
+  assert.equal(light.base05, '#222222');
+  assert.equal(sources(b16.used)['surface.selected'], 'fallback surface.navigation-hover');
+  assert.equal(sources(b16.used)['accent.visited'], 'fallback accent.default');
+  assert.equal(base16(b16.file('White Blue-Dark.yaml')).variant, 'dark');
 });

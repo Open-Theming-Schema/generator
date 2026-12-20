@@ -103,6 +103,7 @@ Third-party files, such as fonts, icons and a program's stock sheet, are not cop
 
 ## Order of targets
 
-Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` (a terminal colour scheme).
-Next, in this order: the two targets that need a stock sheet (Cinnamon and GTK), then a base16 scheme. The
+Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` (a terminal colour scheme),
+`base16` (written from the base16 styling guidelines, as Halon has no base16 port to prove it against).
+Next: the two targets that need a stock sheet (Cinnamon and GTK). The
 simple targets came first so the stock sheet input is designed after the engine has seen more targets.
