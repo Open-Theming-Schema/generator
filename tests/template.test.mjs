@@ -35,6 +35,12 @@ test('variables', () => {
 test('filter hex', () => {
   assert.equal(r('{{ accent.default | hex }}'), '#2563eb');
   assert.equal(r('{{ accent.focus-ring | hex }}'), '#2563eb26');
+  // The opacity multiplies the colour's own alpha; a colour left opaque stays #rrggbb.
+  assert.equal(r('{{ accent.default | hex 0.85 }}'), '#2563ebd9');
+  assert.equal(r('{{ accent.default | hex 1 }}'), '#2563eb');
+  assert.equal(r('{{ accent.focus-ring | hex 0.5 }}'), '#2563eb13');
+  fails('{{ accent.default | hex 2 }}', /filter hex needs an opacity from 0 to 1/);
+  fails('{{ accent.default | hex 0.5 0.5 }}', /filter hex takes at most one opacity/);
 });
 
 test('filter rgba', () => {
@@ -127,7 +133,7 @@ test('errors name the template, the line and the placeholder', () => {
   fails('{{ accent.default | at 0.5 over no.such }}', /unknown token path no\.such/);
   fails('{{ metrics.radius.small | hex }}', /filter hex takes a colour, not a dimension/);
   fails('{{ accent.default | value }}', /filter value takes a dimension, duration or number, not a color/);
-  fails('{{ accent.default | hex 2 }}', /filter hex takes no arguments/);
+  fails('{{ metrics.radius.small | value 2 }}', /filter value takes no arguments/);
   fails('{{ accent.default | rgba 0.5 0.5 }}', /at most one opacity/);
   fails('{{ accent.default | light-dark | hex }}', /light-dark must be the last filter/);
   fails('{{ accent.default | hex | in dark }}', /in must be the first filter/);

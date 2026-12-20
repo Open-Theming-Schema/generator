@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -329,4 +329,57 @@ test('firefox: "theme" reads the light scheme and "dark_theme" the dark one, wha
     assert.equal(manifest.theme.colors.frame, light, schemes.join());
     assert.equal(manifest.dark_theme.colors.frame, dark, schemes.join());
   }
+});
+
+// A VS Code theme file is JSON with comments: the banner's line comments are stripped before parsing.
+const jsonc = (s) => JSON.parse(s.replace(/^\/\/.*\n/gm, ''));
+
+test('white-blue: vscode writes a manifest and one theme per scheme, leaving out the syntax and terminal colours it has no roles for', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const vscode = build(sheet, 'vscode');
+  assert.deepEqual(vscode.files.map((f) => f.path).sort(), ['package.json', 'themes/dark-color-theme.json', 'themes/light-color-theme.json']);
+  const manifest = JSON.parse(vscode.file('package.json'));
+  assert.equal(manifest.displayName, 'White Blue');
+  assert.deepEqual(manifest.contributes.themes.map((t) => [t.label, t.uiTheme, t.path]), [
+    ['White Blue Light', 'vs', './themes/light-color-theme.json'],
+    ['White Blue Dark', 'vs-dark', './themes/dark-color-theme.json'],
+  ]);
+  const theme = jsonc(vscode.file('themes/light-color-theme.json'));
+  assert.equal(theme.name, 'White Blue Light');
+  assert.equal(theme.type, 'light');
+  assert.equal(theme.colors.focusBorder, '#00acff');
+  // An opacity gives #rrggbbaa, the only translucent form VS Code reads.
+  assert.equal(theme.colors['button.hoverBackground'], '#00acffd9');
+  // A selected row is surface.selected, a fallback to the navigation hover, with text.on-selected on it.
+  assert.equal(sources(vscode.used)['surface.selected'], 'fallback surface.navigation-hover');
+  assert.equal(theme.colors['list.activeSelectionBackground'], '#00acff');
+  assert.equal(theme.colors['list.activeSelectionForeground'], '#ffffff');
+  assert.equal(theme.colors['list.hoverForeground'], '#ffffff');
+  // White-blue gives no syntax or terminal colours: those lines are left out and VS Code keeps its own.
+  for (const path of ['syntax.type', 'syntax.string', 'syntax.number', 'terminal.black', 'terminal.bright-white']) {
+    assert.equal(sources(vscode.used)[path], 'absent, its line left out', path);
+  }
+  assert.ok(!('terminal.ansiBlack' in theme.colors) && !('symbolIcon.classForeground' in theme.colors));
+  assert.equal(theme.colors['terminal.background'], '#ffffff');
+  const strings = theme.tokenColors.find((t) => t.scope.includes('string'));
+  assert.deepEqual(strings.settings, {});
+  assert.equal(theme.semanticTokenColors.keyword, '#00acff');
+  assert.ok(!('string' in theme.semanticTokenColors));
+});
+
+test('vscode: highlights read the accent at a stronger opacity in the dark scheme', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const vscode = build(sheet, 'vscode');
+  const [light, dark] = ['light', 'dark'].map((s) => jsonc(vscode.file(`themes/${s}-color-theme.json`)));
+  const hex = (scheme, path, opacity) => render(parse(`{{ ${path} | hex ${opacity} }}`, 't'), sheet, scheme);
+  assert.equal(light.colors['editor.wordHighlightBackground'], hex('light', 'accent.default', '0.06'));
+  assert.equal(dark.colors['editor.wordHighlightBackground'], hex('dark', 'accent.default', '0.12'));
+  assert.equal(light.colors['editor.findMatchBorder'], '#00000000');
+  assert.equal(dark.colors['editor.findMatchBorder'], text(sheet, 'dark', 'accent.default'));
+  // Halon gives the terminal and syntax roles, so every ANSI colour and syntax colour is written.
+  assert.equal(dark.colors['terminal.ansiMagenta'], text(sheet, 'dark', 'terminal.magenta'));
+  assert.equal(light.semanticTokenColors.string, text(sheet, 'light', 'syntax.string'));
+  // A disabled control is the body text at half opacity over the content surface.
+  const half = render(parse('{{ text.body | at 0.5 over surface.default }}', 't'), sheet, 'light');
+  assert.equal(light.colors.disabledForeground, half);
 });

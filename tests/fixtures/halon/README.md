@@ -1,7 +1,7 @@
 # Halon fixtures
 
 The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms` and `firefox` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+`lmms`, `firefox` and `vscode` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -25,7 +25,12 @@ commit `8e820cd319165613833046d5653dc5b6b55c4c68`. The generator names the folde
 target, so Halon's dark `Halon/` is `Halon-Dark/` here and Halon's `Halon-Light/` is `Halon/`. The `firefox` template, before its comments,
 variable names and add-on details were made neutral, wrote Halon's `firefox/manifest.json`, `firefox/icon.svg`
 and `firefox/userChrome.css` byte for byte at Halon commit `8e820cd319165613833046d5653dc5b6b55c4c68`. The
-snapshot's manifest differs from Halon's in its version, its description and the add-on id it leaves out. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
+snapshot's manifest differs from Halon's in its version, its description and the add-on id it leaves out. The `vscode` template, before its comments and
+manifest details were made neutral, wrote Halon's `vscode/package.json` and
+`vscode/themes/halon-light-color-theme.json` and `halon-dark-color-theme.json` byte for byte at Halon commit
+`8e820cd319165613833046d5653dc5b6b55c4c68`. The snapshot's themes differ from Halon's in their banner
+comment, and are named `themes/light-color-theme.json` and `themes/dark-color-theme.json`; its manifest differs
+in its name, its description, the publisher it leaves out and those two paths. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh
 node tests/update-snapshots.mjs

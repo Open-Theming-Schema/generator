@@ -1,0 +1,10 @@
+{
+  "name": "vscode",
+  "description": "A colour theme extension for VS Code: package.json, the extension's manifest, and per scheme a theme file under themes/, holding the workbench colours, the syntax colours and the integrated terminal's ANSI colours. To try it, put the folder in VS Code's extensions folder and reload.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "package.json", "output": "package.json", "per": "build" },
+    { "template": "theme.json", "output": "themes/{{ $scheme }}-color-theme.json" }
+  ]
+}
