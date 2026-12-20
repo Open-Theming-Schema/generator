@@ -162,6 +162,11 @@ const FILTERS = {
     parse: (args) => none('uri', args),
     apply: (v) => ({ type: 'text', value: encodeURIComponent(text(v)) }),
   },
+  // PROVISIONAL: the value's text in upper case, such as #2563EB from hex | upper.
+  upper: {
+    parse: (args) => none('upper', args),
+    apply: (v) => ({ type: 'text', value: text(v).toUpperCase() }),
+  },
   // PROVISIONAL: reads the token in the named scheme. Applied by evaluate, as the first filter.
   in: {
     parse: (args) => {

@@ -63,6 +63,12 @@ test('filter argb', () => {
   assert.equal(r('{{ accent.default | argb 0.3 }}'), '#4d2563eb');
 });
 
+test('filter upper', () => {
+  assert.equal(r('{{ accent.default | hex | upper }}'), '#2563EB');
+  assert.equal(r('{{ $scheme | upper }}', 'dark'), 'DARK');
+  fails('{{ accent.default | upper x }}', /filter upper takes no arguments/);
+});
+
 test('filter value', () => {
   assert.equal(r('{{ metrics.radius.small | value }}'), '4');
   assert.equal(r('{{ metrics.duration.fast | value }}'), '120');

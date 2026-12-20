@@ -1,0 +1,9 @@
+{
+  "name": "tilix",
+  "description": "A colour scheme for the Tilix terminal: per scheme, one JSON file, to put in ~/.config/tilix/schemes/ and choose in the profile's colour settings. Its sixteen palette colours are the terminal roles.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "scheme.json", "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.json" }
+  ]
+}

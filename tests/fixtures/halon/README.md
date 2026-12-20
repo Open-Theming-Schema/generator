@@ -1,7 +1,7 @@
 # Halon fixtures
 
 The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms`, `firefox` and `vscode` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+`lmms`, `firefox`, `vscode` and `tilix` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -30,7 +30,10 @@ manifest details were made neutral, wrote Halon's `vscode/package.json` and
 `vscode/themes/halon-light-color-theme.json` and `halon-dark-color-theme.json` byte for byte at Halon commit
 `8e820cd319165613833046d5653dc5b6b55c4c68`. The snapshot's themes differ from Halon's in their banner
 comment, and are named `themes/light-color-theme.json` and `themes/dark-color-theme.json`; its manifest differs
-in its name, its description, the publisher it leaves out and those two paths. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
+in its name, its description, the publisher it leaves out and those two paths. The `tilix` template, before its comments were
+made neutral, wrote Halon's `tilix/Halon.json` and `tilix/Halon-Dark.json` byte for byte at Halon commit
+`8e820cd319165613833046d5653dc5b6b55c4c68`. The snapshot differs from Halon's only in each file's `comment`.
+The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh
 node tests/update-snapshots.mjs

@@ -1,0 +1,42 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+{{! A Tilix colour scheme for one scheme. Tilix reads it as plain JSON, so it holds no comment. The }}
+{{! terminal is a content surface: the body text on surface.default, the cursor and the selection the }}
+{{! accent behind text.on-fill, the badge accent.visited. The bold colour is the heading text, off by }}
+{{! default as in Tilix. The sixteen palette colours are the optional terminal roles; Tilix needs all }}
+{{! sixteen, so a sheet without them writes an empty palette, and Tilix will not load the scheme. }}
+{
+    "name": "{{ $style }}{{#scheme dark}} Dark{{/scheme}}",
+    "comment": "{{ $style }} {{ $scheme }} scheme, built from its token sheet",
+    "use-theme-colors": false,
+    "foreground-color": "{{ text.body | hex | upper }}",
+    "background-color": "{{ surface.default | hex | upper }}",
+    "cursor-foreground-color": "{{ text.on-fill | hex | upper }}",
+    "cursor-background-color": "{{ accent.default | hex | upper }}",
+    "use-cursor-color": true,
+    "highlight-foreground-color": "{{ text.on-fill | hex | upper }}",
+    "highlight-background-color": "{{ accent.default | hex | upper }}",
+    "use-highlight-color": true,
+    "badge-color": "{{ accent.visited | hex | upper }}",
+    "use-badge-color": true,
+    "bold-color": "{{ text.heading | hex | upper }}",
+    "use-bold-color": false,
+    "palette": [
+        "{{ terminal.black? | hex | upper }}",
+        "{{ terminal.red? | hex | upper }}",
+        "{{ terminal.green? | hex | upper }}",
+        "{{ terminal.yellow? | hex | upper }}",
+        "{{ terminal.blue? | hex | upper }}",
+        "{{ terminal.magenta? | hex | upper }}",
+        "{{ terminal.cyan? | hex | upper }}",
+        "{{ terminal.white? | hex | upper }}",
+        "{{ terminal.bright-black? | hex | upper }}",
+        "{{ terminal.bright-red? | hex | upper }}",
+        "{{ terminal.bright-green? | hex | upper }}",
+        "{{ terminal.bright-yellow? | hex | upper }}",
+        "{{ terminal.bright-blue? | hex | upper }}",
+        "{{ terminal.bright-magenta? | hex | upper }}",
+        "{{ terminal.bright-cyan? | hex | upper }}",
+        "{{ terminal.bright-white? | hex | upper }}"
+    ]
+}

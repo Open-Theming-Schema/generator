@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -382,4 +382,31 @@ test('vscode: highlights read the accent at a stronger opacity in the dark schem
   // A disabled control is the body text at half opacity over the content surface.
   const half = render(parse('{{ text.body | at 0.5 over surface.default }}', 't'), sheet, 'light');
   assert.equal(light.colors.disabledForeground, half);
+});
+
+test('tilix: one scheme file per scheme, in upper-case hex, its palette the terminal roles', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const tilix = build(sheet, 'tilix');
+  assert.deepEqual(tilix.files.map((f) => f.path).sort(), ['Halon-Dark.json', 'Halon.json']);
+  const upper = (scheme, path) => text(sheet, scheme, path).toUpperCase();
+  const dark = JSON.parse(tilix.file('Halon-Dark.json'));
+  assert.equal(dark.name, 'Halon Dark');
+  assert.equal(dark['background-color'], upper('dark', 'surface.default'));
+  assert.equal(dark['badge-color'], upper('dark', 'accent.visited'));
+  const names = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+  const roles = [...names, ...names.map((n) => `bright-${n}`)].map((n) => `terminal.${n}`);
+  assert.deepEqual(dark.palette, roles.map((path) => upper('dark', path)));
+  assert.equal(JSON.parse(tilix.file('Halon.json')).palette[4], upper('light', 'terminal.blue'));
+});
+
+test('white-blue: tilix writes valid JSON with an empty palette, as the sheet gives no terminal roles', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const tilix = build(sheet, 'tilix');
+  const light = JSON.parse(tilix.file('White Blue.json'));
+  assert.equal(light.name, 'White Blue');
+  assert.equal(light['cursor-background-color'], '#00ACFF');
+  assert.equal(light['highlight-foreground-color'], '#FFFFFF');
+  assert.equal(sources(tilix.used)['accent.visited'], 'fallback accent.default');
+  assert.deepEqual(light.palette, []);
+  assert.equal(sources(tilix.used)['terminal.black'], 'absent, its line left out');
 });
