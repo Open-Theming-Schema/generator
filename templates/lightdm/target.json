@@ -1,0 +1,13 @@
+{
+  "name": "lightdm",
+  "description": "A login screen theme for web-greeter, the LightDM greeter that draws with a web engine (it also runs under lightdm-webkit2-greeter): one theme folder holding its manifest, the page, the script and two style sheets, with both schemes in one file. The icons are inline in the page, so the theme needs no other file.",
+  "outputLicense": "MIT",
+  "needs": [],
+  "files": [
+    { "template": "index.yml", "output": "index.yml", "per": "build" },
+    { "template": "index.html", "output": "index.html", "per": "build" },
+    { "template": "tokens.css", "output": "tokens.css", "per": "build" },
+    { "template": "style.css", "output": "style.css", "per": "build" },
+    { "template": "greeter.js", "output": "greeter.js", "per": "build" }
+  ]
+}

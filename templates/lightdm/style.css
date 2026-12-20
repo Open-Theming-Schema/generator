@@ -1,0 +1,369 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }} for the LightDM web greeter: the login screen's rules. Every
+   colour and size the sheet has a role for comes from a variable that
+   tokens.css declares. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: var(--theme-surface-root);
+    color: var(--theme-text-body);
+    font-family: var(--theme-font-interface);
+    font-size: var(--theme-font-size-prose);
+    line-height: var(--theme-font-line-height-interface);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sprite { display: none; }
+
+/* The display rules of the components below would otherwise outrank the
+   browser's own rule for [hidden], and an element the script hides would stay
+   on screen. */
+[hidden] { display: none !important; }
+
+.icon {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   Layout: the login card alone in the middle, everything else in a corner.
+   ========================================================================== */
+
+.greeter {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: var(--theme-metrics-space-8);
+}
+
+.clock {
+    position: absolute;
+    top: 8vh;
+    text-align: center;
+}
+
+.clock-time {
+    font-size: 64px;
+    font-weight: 200;
+    letter-spacing: -.01em;
+    color: var(--theme-text-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+    margin-top: var(--theme-metrics-space-3);
+    font-size: var(--theme-font-size-h3);
+    color: var(--theme-text-secondary);
+}
+
+.status-bar {
+    position: absolute;
+    left: var(--theme-metrics-space-7);
+    bottom: var(--theme-metrics-space-7);
+    display: flex;
+    gap: var(--theme-metrics-space-5);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: var(--theme-metrics-space-3);
+    margin: 0;
+    font-size: var(--theme-font-size-caption);
+    color: var(--theme-text-tertiary);
+}
+
+.actions {
+    position: absolute;
+    right: var(--theme-metrics-space-7);
+    bottom: var(--theme-metrics-space-7);
+    display: flex;
+    align-items: center;
+    gap: var(--theme-metrics-space-2);
+}
+
+/* The preference buttons sit in the top corners, laid out like the bottom row. */
+.actions-top {
+    top: var(--theme-metrics-space-7);
+    bottom: auto;
+    gap: var(--theme-metrics-space-3);
+}
+
+.actions-start {
+    left: var(--theme-metrics-space-7);
+    right: auto;
+}
+
+.actions-separator {
+    width: var(--theme-metrics-border-width);
+    height: 18px;
+    margin: 0 var(--theme-metrics-space-2);
+    background: var(--theme-border-default);
+}
+
+/* ==========================================================================
+   The login card. It stands over everything else like a dialog, so it takes
+   the modal shadow.
+   ========================================================================== */
+
+.card {
+    width: 348px;
+    padding: var(--theme-metrics-space-7);
+    background: var(--theme-surface-default);
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default);
+    border-radius: var(--theme-metrics-radius-default);
+    box-shadow: 0 8px 32px var(--theme-shadow-modal);
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: var(--theme-metrics-space-5);
+    margin-bottom: var(--theme-metrics-space-6);
+}
+
+/* The user's initials on the accent fill, or the user's picture when there
+   is one. */
+.avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--theme-accent-default);
+    color: var(--theme-text-on-fill);
+    font-size: var(--theme-font-size-h3);
+    font-weight: 600;
+    background-size: cover;
+    background-position: center;
+}
+
+.identity-text { min-width: 0; }
+
+.identity-name {
+    margin: 0;
+    font-size: var(--theme-font-size-h2);
+    font-weight: 600;
+    color: var(--theme-text-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.identity-host {
+    margin: var(--theme-metrics-space-1) 0 0;
+    font-size: var(--theme-font-size-caption);
+    color: var(--theme-text-tertiary);
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--theme-metrics-space-5);
+    margin: var(--theme-metrics-space-6) calc(var(--theme-metrics-space-7) * -1) calc(var(--theme-metrics-space-7) * -1);
+    padding: var(--theme-metrics-space-5) var(--theme-metrics-space-7);
+    border-top: var(--theme-metrics-border-width) solid var(--theme-border-default);
+}
+
+/* ==========================================================================
+   Fields: a border at rest, the focus border on hover and focus.
+   ========================================================================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field + form,
+.field + .field {
+    margin-top: var(--theme-metrics-space-5);
+}
+
+.field-inline {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--theme-metrics-space-4);
+}
+
+.field-label {
+    font-size: var(--theme-font-size-caption);
+    font-weight: 500;
+    color: var(--theme-text-secondary);
+}
+
+.input {
+    width: 100%;
+    height: var(--theme-metrics-control-height);
+    padding: var(--theme-metrics-space-4) 11px;
+    font-family: inherit;
+    font-size: var(--theme-font-size-control);
+    background: var(--theme-surface-default);
+    color: var(--theme-text-body);
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default);
+    border-radius: var(--theme-metrics-radius-small);
+    transition: border-color var(--theme-metrics-duration-fast);
+}
+
+.input::placeholder { color: var(--theme-text-tertiary); }
+
+/* The fill stays the same on hover, so the placeholder keeps its contrast. */
+.input:hover { border-color: var(--theme-border-focus); }
+
+.input:focus {
+    outline: var(--theme-metrics-focus-ring-width) solid var(--theme-accent-focus-ring);
+    outline-offset: 0;
+    border-color: var(--theme-border-focus);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.input-group .input { padding-right: var(--theme-metrics-space-8); }
+
+.input-group-action {
+    position: absolute;
+    right: var(--theme-metrics-space-3);
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: var(--theme-metrics-radius-small);
+    background: transparent;
+    color: var(--theme-text-secondary);
+    cursor: pointer;
+}
+
+.input-group-action:hover { color: var(--theme-accent-default); }
+
+.input-group-action:focus-visible {
+    outline: var(--theme-metrics-focus-ring-width) solid var(--theme-accent-focus-ring);
+    color: var(--theme-accent-default);
+}
+
+/* A closed select is drawn as a button with no fill: accent text, a border,
+   and the arrow that tokens.css declares. */
+.select {
+    height: var(--theme-metrics-control-height);
+    padding: var(--theme-metrics-space-4) 30px var(--theme-metrics-space-4) var(--theme-metrics-space-5);
+    font-family: inherit;
+    font-size: var(--theme-font-size-control);
+    font-weight: 500;
+    color: var(--theme-accent-default);
+    background-color: transparent;
+    background-image: var(--theme-select-arrow);
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    border: var(--theme-metrics-border-width) solid var(--theme-border-default);
+    border-radius: var(--theme-metrics-radius-small);
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--theme-metrics-duration-fast);
+}
+
+.select-block { width: 100%; }
+
+.select:hover { border-color: var(--theme-accent-default); }
+
+.select:focus-visible {
+    outline: var(--theme-metrics-focus-ring-width) solid var(--theme-accent-focus-ring);
+    border-color: var(--theme-border-focus);
+}
+
+.select option {
+    background: var(--theme-surface-default);
+    color: var(--theme-text-body);
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   Buttons that hold only an icon.
+   ========================================================================== */
+
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: var(--theme-metrics-icon-button-size);
+    height: var(--theme-metrics-icon-button-size);
+    border: var(--theme-metrics-border-width) solid transparent;
+    border-radius: var(--theme-metrics-radius-small);
+    background: transparent;
+    color: var(--theme-text-secondary);
+    cursor: pointer;
+    transition: color var(--theme-metrics-duration-fast), background-color var(--theme-metrics-duration-fast);
+}
+
+.icon-button:hover {
+    background: var(--theme-surface-navigation-hover);
+    color: var(--theme-text-on-navigation-hover);
+}
+
+.icon-button:focus-visible {
+    outline: var(--theme-metrics-focus-ring-width) solid var(--theme-accent-focus-ring);
+    border-color: var(--theme-border-focus);
+}
+
+.icon-button-danger:hover {
+    background: var(--theme-status-danger);
+    color: var(--theme-text-on-fill);
+}
+
+/* ==========================================================================
+   Messages. The text says what happened; the colour only adds to it.
+   ========================================================================== */
+
+.message {
+    margin: var(--theme-metrics-space-5) 0 0;
+    font-size: var(--theme-font-size-control);
+    color: var(--theme-text-secondary);
+}
+
+.message[data-type="error"] { color: var(--theme-status-danger); }
+
+/* ==========================================================================
+   States: while the password is checked the form is locked, and when the
+   session starts the greeter fades out, so the screen does not flash between
+   the login card and the session.
+   ========================================================================== */
+
+html[data-state="busy"] .input,
+html[data-state="busy"] .select,
+html[data-state="busy"] .input-group-action {
+    opacity: .5;
+    pointer-events: none;
+}
+
+.greeter {
+    transition: opacity var(--theme-metrics-duration-slow) ease-out;
+}
+
+html[data-state="starting"] .greeter { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}

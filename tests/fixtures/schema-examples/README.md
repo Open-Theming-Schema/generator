@@ -5,7 +5,8 @@
 that repository's MIT licence. The role list in [`roles/`](../../../roles/) is taken from the same commit. The reader test reads it as a smoke test, and `tests/resolve.test.mjs` builds every
 target from it: it gives few optional roles, so it shows fallbacks and the shared defaults at work.
 
-`expected/white-blue/` holds the generator's snapshots of the `qt` and `steam` targets built from it.
+`expected/white-blue/` holds the generator's snapshots of the `qt`, `steam` and `lightdm` targets built
+from it.
 `tests/snapshot.test.mjs` fails on any difference from them. They change only on purpose: when a change is
 meant to change the output, run `node tests/update-snapshots.mjs`, read the diff, and commit the new snapshots
 with the change. They are built from the MIT templates and the MIT sheet, and are under the MIT licence too.

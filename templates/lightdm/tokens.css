@@ -1,0 +1,124 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }} for the LightDM web greeter. GENERATED FILE, do not edit.
+ * Built from the {{ $style }} token sheet by the otheme lightdm target.
+ *
+ * The values the greeter's style sheet uses, as variables. Both schemes are
+ * here without light-dark(), which the web engine of some greeter builds is
+ * too old to know: the light scheme on :root, the dark scheme in a media
+ * query, and both again on a data-scheme attribute that the greeter's scheme
+ * button sets.
+ */
+
+:root {
+    --theme-font-interface: {{ font.interface }};
+
+    --theme-metrics-space-1: {{ metrics.space.1 }};
+    --theme-metrics-space-2: {{ metrics.space.2 }};
+    --theme-metrics-space-3: {{ metrics.space.3 }};
+    --theme-metrics-space-4: {{ metrics.space.4 }};
+    --theme-metrics-space-5: {{ metrics.space.5 }};
+    --theme-metrics-space-6: {{ metrics.space.6 }};
+    --theme-metrics-space-7: {{ metrics.space.7 }};
+    --theme-metrics-space-8: {{ metrics.space.8 }};
+
+    --theme-metrics-control-height: {{ metrics.control.height }};
+    --theme-metrics-icon-button-size: {{ metrics.icon-button.size }};
+    --theme-metrics-border-width: {{ metrics.border.width }};
+    --theme-metrics-focus-ring-width: {{ metrics.focus-ring.width }};
+
+    --theme-metrics-radius-small: {{ metrics.radius.small }};
+    --theme-metrics-radius-default: {{ metrics.radius.default }};
+
+    --theme-font-size-caption: {{ font.size.caption }};
+    --theme-font-size-control: {{ font.size.control }};
+    --theme-font-size-prose: {{ font.size.prose }};
+    --theme-font-size-h3: {{ font.size.h3 }};
+    --theme-font-size-h2: {{ font.size.h2 }};
+
+    --theme-font-line-height-interface: {{ font.line-height.interface }};
+
+    --theme-metrics-duration-fast: {{ metrics.duration.fast }};
+    --theme-metrics-duration-slow: {{ metrics.duration.slow }};
+
+    --theme-surface-root: {{ surface.root | in light }};
+    --theme-surface-default: {{ surface.default | in light }};
+    --theme-surface-navigation-hover: {{ surface.navigation-hover | in light }};
+    --theme-text-heading: {{ text.heading | in light }};
+    --theme-text-body: {{ text.body | in light }};
+    --theme-text-secondary: {{ text.secondary | in light }};
+    --theme-text-tertiary: {{ text.tertiary | in light }};
+    --theme-text-on-fill: {{ text.on-fill | in light }};
+    --theme-text-on-navigation-hover: {{ text.on-navigation-hover | in light }};
+    --theme-border-default: {{ border.default | in light }};
+    --theme-border-focus: {{ border.focus | in light }};
+    --theme-accent-default: {{ accent.default | in light }};
+    --theme-accent-focus-ring: {{ accent.focus-ring | in light }};
+    --theme-status-danger: {{ status.danger | in light }};
+    --theme-shadow-modal: {{ shadow.modal | in light }};
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='{{ accent.default | in light | hex | uri }}' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: light;
+}
+
+/* The system's preference decides, unless the scheme button has set one. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-scheme="light"]) {
+        --theme-surface-root: {{ surface.root | in dark }};
+        --theme-surface-default: {{ surface.default | in dark }};
+        --theme-surface-navigation-hover: {{ surface.navigation-hover | in dark }};
+        --theme-text-heading: {{ text.heading | in dark }};
+        --theme-text-body: {{ text.body | in dark }};
+        --theme-text-secondary: {{ text.secondary | in dark }};
+        --theme-text-tertiary: {{ text.tertiary | in dark }};
+        --theme-text-on-fill: {{ text.on-fill | in dark }};
+        --theme-text-on-navigation-hover: {{ text.on-navigation-hover | in dark }};
+        --theme-border-default: {{ border.default | in dark }};
+        --theme-border-focus: {{ border.focus | in dark }};
+        --theme-accent-default: {{ accent.default | in dark }};
+        --theme-accent-focus-ring: {{ accent.focus-ring | in dark }};
+        --theme-status-danger: {{ status.danger | in dark }};
+        --theme-shadow-modal: {{ shadow.modal | in dark }};
+        --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='{{ accent.default | in dark | hex | uri }}' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        color-scheme: dark;
+    }
+}
+
+:root[data-scheme="dark"] {
+    --theme-surface-root: {{ surface.root | in dark }};
+    --theme-surface-default: {{ surface.default | in dark }};
+    --theme-surface-navigation-hover: {{ surface.navigation-hover | in dark }};
+    --theme-text-heading: {{ text.heading | in dark }};
+    --theme-text-body: {{ text.body | in dark }};
+    --theme-text-secondary: {{ text.secondary | in dark }};
+    --theme-text-tertiary: {{ text.tertiary | in dark }};
+    --theme-text-on-fill: {{ text.on-fill | in dark }};
+    --theme-text-on-navigation-hover: {{ text.on-navigation-hover | in dark }};
+    --theme-border-default: {{ border.default | in dark }};
+    --theme-border-focus: {{ border.focus | in dark }};
+    --theme-accent-default: {{ accent.default | in dark }};
+    --theme-accent-focus-ring: {{ accent.focus-ring | in dark }};
+    --theme-status-danger: {{ status.danger | in dark }};
+    --theme-shadow-modal: {{ shadow.modal | in dark }};
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='{{ accent.default | in dark | hex | uri }}' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: dark;
+}
+
+:root[data-scheme="light"] {
+    --theme-surface-root: {{ surface.root | in light }};
+    --theme-surface-default: {{ surface.default | in light }};
+    --theme-surface-navigation-hover: {{ surface.navigation-hover | in light }};
+    --theme-text-heading: {{ text.heading | in light }};
+    --theme-text-body: {{ text.body | in light }};
+    --theme-text-secondary: {{ text.secondary | in light }};
+    --theme-text-tertiary: {{ text.tertiary | in light }};
+    --theme-text-on-fill: {{ text.on-fill | in light }};
+    --theme-text-on-navigation-hover: {{ text.on-navigation-hover | in light }};
+    --theme-border-default: {{ border.default | in light }};
+    --theme-border-focus: {{ border.focus | in light }};
+    --theme-accent-default: {{ accent.default | in light }};
+    --theme-accent-focus-ring: {{ accent.focus-ring | in light }};
+    --theme-status-danger: {{ status.danger | in light }};
+    --theme-shadow-modal: {{ shadow.modal | in light }};
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='{{ accent.default | in light | hex | uri }}' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: light;
+}

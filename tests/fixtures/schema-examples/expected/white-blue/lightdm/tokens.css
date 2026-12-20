@@ -1,0 +1,122 @@
+/* White Blue for the LightDM web greeter. GENERATED FILE, do not edit.
+ * Built from the White Blue token sheet by the otheme lightdm target.
+ *
+ * The values the greeter's style sheet uses, as variables. Both schemes are
+ * here without light-dark(), which the web engine of some greeter builds is
+ * too old to know: the light scheme on :root, the dark scheme in a media
+ * query, and both again on a data-scheme attribute that the greeter's scheme
+ * button sets.
+ */
+
+:root {
+    --theme-font-interface: "Noto Sans", sans-serif;
+
+    --theme-metrics-space-1: 2px;
+    --theme-metrics-space-2: 4px;
+    --theme-metrics-space-3: 6px;
+    --theme-metrics-space-4: 8px;
+    --theme-metrics-space-5: 12px;
+    --theme-metrics-space-6: 16px;
+    --theme-metrics-space-7: 24px;
+    --theme-metrics-space-8: 32px;
+
+    --theme-metrics-control-height: 32px;
+    --theme-metrics-icon-button-size: 32px;
+    --theme-metrics-border-width: 1px;
+    --theme-metrics-focus-ring-width: 3px;
+
+    --theme-metrics-radius-small: 4px;
+    --theme-metrics-radius-default: 8px;
+
+    --theme-font-size-caption: 12px;
+    --theme-font-size-control: 13px;
+    --theme-font-size-prose: 14px;
+    --theme-font-size-h3: 15px;
+    --theme-font-size-h2: 19px;
+
+    --theme-font-line-height-interface: 16px;
+
+    --theme-metrics-duration-fast: 120ms;
+    --theme-metrics-duration-slow: 300ms;
+
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-border-default: #ededed;
+    --theme-border-focus: #00acff;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-shadow-modal: #222222;
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300acff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: light;
+}
+
+/* The system's preference decides, unless the scheme button has set one. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-scheme="light"]) {
+        --theme-surface-root: #ffffff;
+        --theme-surface-default: #ffffff;
+        --theme-surface-navigation-hover: #00acff;
+        --theme-text-heading: #00acff;
+        --theme-text-body: #222222;
+        --theme-text-secondary: #222222;
+        --theme-text-tertiary: #222222;
+        --theme-text-on-fill: #ffffff;
+        --theme-text-on-navigation-hover: #ffffff;
+        --theme-border-default: #ededed;
+        --theme-border-focus: #00acff;
+        --theme-accent-default: #00acff;
+        --theme-accent-focus-ring: #00acff;
+        --theme-status-danger: #00acff;
+        --theme-shadow-modal: #222222;
+        --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300acff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+        color-scheme: dark;
+    }
+}
+
+:root[data-scheme="dark"] {
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-border-default: #ededed;
+    --theme-border-focus: #00acff;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-shadow-modal: #222222;
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300acff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: dark;
+}
+
+:root[data-scheme="light"] {
+    --theme-surface-root: #ffffff;
+    --theme-surface-default: #ffffff;
+    --theme-surface-navigation-hover: #00acff;
+    --theme-text-heading: #00acff;
+    --theme-text-body: #222222;
+    --theme-text-secondary: #222222;
+    --theme-text-tertiary: #222222;
+    --theme-text-on-fill: #ffffff;
+    --theme-text-on-navigation-hover: #ffffff;
+    --theme-border-default: #ededed;
+    --theme-border-focus: #00acff;
+    --theme-accent-default: #00acff;
+    --theme-accent-focus-ring: #00acff;
+    --theme-status-danger: #00acff;
+    --theme-shadow-modal: #222222;
+    --theme-select-arrow: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2300acff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    color-scheme: light;
+}
