@@ -210,7 +210,7 @@ test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallback
   // Text on the hover fill takes the hover text role: white on white-blue's blue.
   assert.equal(sources(trilium.used)['text.on-navigation-hover'], 'sheet');
   assert.match(css, /--theme-text-on-navigation-hover: #ffffff;/);
-  for (const name of ['--hover-item-text-color', '--icon-button-hover-color', '--quick-search-color', '--floating-button-hover-color']) {
+  for (const name of ['--hover-item-text-color', '--active-item-text-color', '--launcher-pane-vert-button-hover-color', '--right-pane-item-hover-color']) {
     assert.match(css, new RegExp(`${name}: var\\(--theme-text-on-navigation-hover\\) !important;`), name);
   }
   // The selected note in the tree is on the content surface, so it keeps the heading text under the pointer.
@@ -223,7 +223,7 @@ test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallback
   for (const path of ['metrics.space.1', 'metrics.radius.small']) assert.equal(sources(trilium.used)[path], 'default', path);
 });
 
-test('trilium: the dark scheme is a media query, and the popup shadow opacity is the floating shadow\'s alpha', () => {
+test('trilium: the dark scheme is a media query, and the popup shadow opacity is the card shadow\'s alpha', () => {
   const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
   const css = build(sheet, 'trilium').file('Halon.css');
   const media = css.indexOf('@media (prefers-color-scheme: dark) {');
@@ -231,7 +231,7 @@ test('trilium: the dark scheme is a media query, and the popup shadow opacity is
   assert.notEqual(light, dark);
   assert.match(css.slice(0, media), new RegExp(`--theme-surface-root: ${light};`));
   assert.match(css.slice(media).split('}')[0], new RegExp(`--theme-surface-root: ${dark};`));
-  const alpha = (s) => render(parse('{{ shadow.floating | alpha }}', 't'), sheet, s);
+  const alpha = (s) => render(parse('{{ shadow.card | alpha }}', 't'), sheet, s);
   assert.match(css.slice(0, media), new RegExp(`--dropdown-shadow-opacity: ${alpha('light')} !important;`));
   assert.match(css.slice(media).split('}')[0], new RegExp(`--dropdown-shadow-opacity: ${alpha('dark')} !important;`));
 });

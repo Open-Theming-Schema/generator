@@ -22,12 +22,14 @@
     "metrics.duration.fast": { "value": 120, "unit": "ms" },
     "metrics.duration.slow": { "value": 300, "unit": "ms" },
     "font.interface": ["Noto Sans", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Cantarell", "Helvetica Neue", "Arial", "sans-serif", "Apple Color Emoji", "Segoe UI Emoji"],
+    "font.monospace": ["ui-monospace", "SFMono-Regular", "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", "monospace"],
     "font.size.label": { "value": 11, "unit": "px" },
     "font.size.caption": { "value": 12, "unit": "px" },
     "font.size.control": { "value": 13, "unit": "px" },
     "font.size.prose": { "value": 14, "unit": "px" },
     "font.size.h3": { "value": 15, "unit": "px" },
     "font.size.h2": { "value": 19, "unit": "px" },
-    "font.line-height.interface": { "value": 16, "unit": "px" }
+    "font.line-height.interface": { "value": 16, "unit": "px" },
+    "font.line-height.body": 1.55
   }
 }

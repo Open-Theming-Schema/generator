@@ -11,13 +11,15 @@ targets built from it. `tests/snapshot.test.mjs` builds each target from the she
 as the schema repository's Halon example does (`surface.selected` is `{surface.navigation-hover}` in the light
 scheme and `{border.default}` in the dark scheme; `accent.visited` is `{badge-experimental}`). The role list the
 generator checks it against equals the schema repository's `main` at commit `01b1feb`. Halon has since stated the
-same two roles in its own sheet: the file equals `halon/halon.otheme.json` at Halon commit `61933b1` byte for
-byte.
+same two roles in its own sheet: the file equals `halon/halon.otheme.json` at Halon commits `61933b1` and
+`8e820cd` byte for byte.
 
 The `qt` and `steam` files under `expected/` equalled the Halon style's own build at Halon commit `c7495f7`
 (generator pull request #1), apart from the banner line that names the build. The `lightdm` and `trilium` templates,
 before their comments and variable names were made neutral, wrote Halon's `lightdm/` theme files and its
-`trilium/halon.css` byte for byte at Halon commit `61933b1`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
+`trilium/halon.css` byte for byte at Halon commit `61933b1`. The `trilium` template was later brought up to
+Halon's redrawn Trilium port: before its comments and variable names were made neutral, it wrote Halon's
+`trilium/halon.css` byte for byte at Halon commit `8e820cd`. The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh
 node tests/update-snapshots.mjs
