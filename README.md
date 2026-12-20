@@ -142,7 +142,7 @@ errors. Each names the template, the line and the placeholder, such as
 Both targets started as the build of the Halon style: their templates are Halon's Qt and Steam builds, with
 every value Halon took from its sheet turned into a placeholder. Their comments still cite sections of Halon's
 design guide. The tests check that, for Halon's sheet, the generator writes what Halon's own build wrote, byte
-for byte (see [`tests/fixtures/halon/`](tests/fixtures/halon/)).
+for byte (see [`tests/fixtures/halon/`](tests/fixtures/halon/)). Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
 
 The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
 its client, those hashes move and the templates need updating.
