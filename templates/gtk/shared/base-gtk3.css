@@ -1,0 +1,9 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* GTK 3.24.52's own Adwaita theme sheet, with its colours, shadows and gradients taken out, so every widget keeps
+ * GTK's geometry and takes no stock colour. Written by the Open Theming Schema generator; do not edit.
+ *
+ * This file is GTK's text, under the GNU Lesser General Public License, version 2.1 or later
+ * (https://gitlab.gnome.org/GNOME/gtk).
+ */
+

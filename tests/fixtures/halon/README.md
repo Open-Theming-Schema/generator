@@ -1,7 +1,7 @@
 # Halon fixtures
 
 The Halon style's token sheet, and the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,
-`lmms`, `firefox`, `vscode`, `tilix`, `base16` and `cinnamon` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
+`lmms`, `firefox`, `vscode`, `tilix`, `base16`, `cinnamon` and `gtk` targets built from it. `tests/snapshot.test.mjs` builds each target from the sheet and fails on any difference from the files under
 `expected/`.
 
 ## Where the files come from
@@ -38,9 +38,20 @@ lines and its four GTK entry files of the dark theme in a proof-only copy), wrot
 for Cinnamon byte for byte: `gtk/Halon/cinnamon/` and `gtk/Halon-Dark/cinnamon/` (`cinnamon.css` and fourteen
 images each), `gtk/Halon/index.theme`, and `gtk/Halon-Dark/index.theme` and `gtk-3.0/` and `gtk-4.0/` entry
 files, at Halon commit `f05e1edd41d6f80ea8dc7bba5651b8375fd81f32`, whose sheet equals `halon.otheme.json` byte
-for byte. The snapshot differs from Halon's files in the banner and comments of `cinnamon.css`, and in
-`index.theme`, which has a comment made from the style's name and no icon theme, cursor theme or button layout;
-the GTK entry files are left to the GTK target. Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
+for byte. The snapshot differs from Halon's files in the banner and comments of `cinnamon.css`; `index.theme`
+and the GTK entry files are now the `gtk` target's.
+The `gtk` template, before its comments, banners and colour names were made neutral (and with Halon's own
+`index.theme` lines and the token files' aliases in a proof-only copy), wrote all 28 files Halon commits for
+GTK byte for byte, at the same Halon commit `f05e1edd41d6f80ea8dc7bba5651b8375fd81f32`: in `gtk/Halon/`,
+`index.theme`, `gtk-3.0/` and `gtk-4.0/` (`gtk.css` and `gtk-dark.css` each) and `shared/` (`_tokens-*.css`,
+`_icons-*.css`, `_components.css`, `_adwaita-map.css`, `_gtk3-metrics.css`, `_gtk4-focus.css`, the six
+glyphs in `icons/` and the four stripped sheets in `base/`), and in `gtk/Halon-Dark/`, `index.theme` and the
+four entry files. The snapshot differs from Halon's files in their banners and comments, in `index.theme` as
+for Cinnamon (a comment made from the style's name and no icon theme, cursor theme or button layout), in the
+colour names, which are `theme-` and the role path (`@theme-accent-default` for Halon's `@accent`,
+`@theme-accent-visited` for `@badge-experimental`, `@theme-surface-selected` for `@row-selected`), in the token
+files, which write each colour's value where Halon's alias another colour and add `theme-status-info`, and in
+each base sheet's banner. The rules, the colour values and the imports are Halon's. Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
 generator's own output for this sheet, built from the sheet at the commit named above.
 The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
@@ -59,4 +70,6 @@ These files are under Halon's licence, the GNU General Public License version 3,
 licence. They are test data and are not part of the generator.
 
 The `cinnamon` snapshots also hold Cinnamon's stripped stock sheet, Cinnamon's own text under the GNU General
-Public License version 2 or later, at the start of each `cinnamon.css`.
+Public License version 2 or later, at the start of each `cinnamon.css`. The `gtk` snapshots hold GTK's stripped
+stock sheets, GTK's own text under the GNU Lesser General Public License version 2.1 or later, in
+`shared/base/`.

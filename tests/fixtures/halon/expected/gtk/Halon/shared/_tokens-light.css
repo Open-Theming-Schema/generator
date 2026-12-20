@@ -1,0 +1,59 @@
+/* Halon, light scheme: the colours of the schema's roles, as GTK named colours. Written by the
+   Open Theming Schema generator from the style's token sheet; do not edit, rebuild it. GTK has no var() or
+   light-dark(), so the two schemes are two files. */
+
+/* Surfaces */
+@define-color theme-surface-root             #f1f5f9;
+@define-color theme-surface-default          #ffffff;
+@define-color theme-surface-secondary        #f1f5f9;
+@define-color theme-surface-navigation       #f1f5f9;
+@define-color theme-surface-navigation-hover #e2e8f0;
+@define-color theme-surface-overlay          rgba(15, 23, 42, 0.40);
+@define-color theme-surface-selected         #e2e8f0;
+
+/* Shell chrome */
+@define-color theme-shell-default            #f1f5f9;
+@define-color theme-shell-hover              #e2e8f0;
+@define-color theme-shell-card               #ffffff;
+
+/* Text on surfaces */
+@define-color theme-text-heading             #0f172a;
+@define-color theme-text-body                #1a1a2e;
+@define-color theme-text-secondary           #475569;
+@define-color theme-text-tertiary            #64748b;
+@define-color theme-text-on-navigation       #475569;
+
+/* Text on fills */
+@define-color theme-text-on-fill             #ffffff;
+@define-color theme-text-on-light            #0f172a;
+
+/* Lines */
+@define-color theme-border-default           #e2e8f0;
+@define-color theme-border-hover             #cbd5e1;
+@define-color theme-border-control           #8792a3;
+@define-color theme-border-focus             #2563eb;
+
+/* Interaction */
+@define-color theme-accent-default           #2563eb;
+@define-color theme-accent-focus-ring        rgba(37, 99, 235, 0.15);
+@define-color theme-accent-visited           #7c3aed;
+
+/* Syntax */
+@define-color theme-syntax-type              #0e7490;
+@define-color theme-syntax-string            #15803d;
+@define-color theme-syntax-number            #a16207;
+
+/* Status */
+@define-color theme-status-success           #047857;
+@define-color theme-status-warning           #f59e0b;
+@define-color theme-status-warning-text      #c2410c;
+@define-color theme-status-danger            #dc2626;
+@define-color theme-status-info              #0369a1;
+
+/* Elevation */
+@define-color theme-shadow-base              #0f172a;
+@define-color theme-shadow-item              rgba(15, 23, 42, 0.12);
+@define-color theme-shadow-card              rgba(15, 23, 42, 0.08);
+@define-color theme-shadow-tab               rgba(15, 23, 42, 0.15);
+@define-color theme-shadow-floating          rgba(15, 23, 42, 0.20);
+@define-color theme-shadow-modal             rgba(15, 23, 42, 0.25);

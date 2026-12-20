@@ -1,0 +1,10 @@
+/* Halon, dark scheme, for GTK 4 and libadwaita, which load this file in place of gtk.css when an
+ * application or the desktop asks for a dark theme. Written by the Open Theming Schema generator from the
+ * style's token sheet; do not edit, rebuild it. The same layers as gtk.css, in the dark scheme.
+ */
+@import url("../shared/base/default4-dark.css");
+@import url("../shared/_tokens-dark.css");
+@import url("../shared/_adwaita-map.css");
+@import url("../shared/_icons-dark.css");
+@import url("../shared/_components.css");
+@import url("../shared/_gtk4-focus.css");

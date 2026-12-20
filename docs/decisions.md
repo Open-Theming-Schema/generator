@@ -114,6 +114,7 @@ or an icon, is copied into this repository.
 
 Done: `qt`, `steam`, `lightdm`, `trilium`, `lmms`, `firefox`, `vscode`, `tilix` (a terminal colour scheme),
 `base16` (written from the base16 styling guidelines, as Halon has no base16 port to prove it against),
-`cinnamon` (the first target with a stripped stock sheet). Next: GTK, the other target that starts from a
-stock sheet; it reuses the stripping tool with a list of its own. The simple targets came first so the way
-stock sheets are handled was settled after the engine had seen more targets.
+`cinnamon` (the first target with a stripped stock sheet), `gtk` (the other target that starts from stock
+sheets; it reuses the stripping tool with a list of its own). The targets this order planned are all done.
+The simple targets came first so the way stock sheets are handled was settled after the engine had seen more
+targets.

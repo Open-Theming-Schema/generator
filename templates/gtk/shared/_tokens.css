@@ -1,0 +1,61 @@
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+/* {{ $style }}, {{ $scheme }} scheme: the colours of the schema's roles, as GTK named colours. Written by the
+   Open Theming Schema generator from the style's token sheet; do not edit, rebuild it. GTK has no var() or
+   light-dark(), so the two schemes are two files. */
+
+/* Surfaces */
+@define-color theme-surface-root             {{ surface.root }};
+@define-color theme-surface-default          {{ surface.default }};
+@define-color theme-surface-secondary        {{ surface.secondary }};
+@define-color theme-surface-navigation       {{ surface.navigation }};
+@define-color theme-surface-navigation-hover {{ surface.navigation-hover }};
+@define-color theme-surface-overlay          {{ surface.overlay }};
+@define-color theme-surface-selected         {{ surface.selected }};
+
+/* Shell chrome */
+@define-color theme-shell-default            {{ shell.default? }};
+@define-color theme-shell-hover              {{ shell.hover? }};
+@define-color theme-shell-card               {{ shell.card? }};
+
+/* Text on surfaces */
+@define-color theme-text-heading             {{ text.heading }};
+@define-color theme-text-body                {{ text.body }};
+@define-color theme-text-secondary           {{ text.secondary }};
+@define-color theme-text-tertiary            {{ text.tertiary }};
+@define-color theme-text-on-navigation       {{ text.on-navigation }};
+
+/* Text on fills */
+@define-color theme-text-on-fill             {{ text.on-fill }};
+@define-color theme-text-on-light            {{ text.on-light }};
+
+/* Lines */
+@define-color theme-border-default           {{ border.default }};
+@define-color theme-border-hover             {{ border.hover }};
+@define-color theme-border-control           {{ border.control }};
+@define-color theme-border-focus             {{ border.focus }};
+
+/* Interaction */
+@define-color theme-accent-default           {{ accent.default }};
+@define-color theme-accent-focus-ring        {{ accent.focus-ring }};
+@define-color theme-accent-visited           {{ accent.visited }};
+
+/* Syntax */
+@define-color theme-syntax-type              {{ syntax.type? }};
+@define-color theme-syntax-string            {{ syntax.string? }};
+@define-color theme-syntax-number            {{ syntax.number? }};
+
+/* Status */
+@define-color theme-status-success           {{ status.success }};
+@define-color theme-status-warning           {{ status.warning }};
+@define-color theme-status-warning-text      {{ status.warning-text }};
+@define-color theme-status-danger            {{ status.danger }};
+@define-color theme-status-info              {{ status.info }};
+
+/* Elevation */
+@define-color theme-shadow-base              {{ shadow.base }};
+@define-color theme-shadow-item              {{ shadow.item }};
+@define-color theme-shadow-card              {{ shadow.card }};
+@define-color theme-shadow-tab               {{ shadow.tab }};
+@define-color theme-shadow-floating          {{ shadow.floating }};
+@define-color theme-shadow-modal             {{ shadow.modal }};

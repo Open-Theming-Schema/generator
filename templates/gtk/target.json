@@ -1,0 +1,100 @@
+{
+  "name": "gtk",
+  "description": "A theme for GTK 3, GTK 4 and libadwaita: per scheme, a theme folder holding index.theme, gtk-3.0/ and gtk-4.0/, with the files they import in the light folder's shared/: GTK 3.24.52's and GTK 4.22.4's stock sheets with their paint stripped, the colours as GTK named colours, the widget rules and the indicator glyphs.",
+  "outputLicense": "LGPL-2.1-or-later",
+  "needs": [],
+  "files": [
+    {
+      "template": "index.theme",
+      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/index.theme"
+    },
+    {
+      "template": "gtk-3.0/gtk.css",
+      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/gtk-3.0/gtk.css"
+    },
+    {
+      "template": "gtk-3.0/gtk-dark.css",
+      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/gtk-3.0/gtk-dark.css"
+    },
+    {
+      "template": "gtk-4.0/gtk.css",
+      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/gtk-4.0/gtk.css"
+    },
+    {
+      "template": "gtk-4.0/gtk-dark.css",
+      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/gtk-4.0/gtk-dark.css"
+    },
+    {
+      "template": "shared/_tokens.css",
+      "output": "{{ $style }}/shared/_tokens-{{ $scheme }}.css"
+    },
+    {
+      "template": "shared/_icons.css",
+      "output": "{{ $style }}/shared/_icons-{{ $scheme }}.css"
+    },
+    {
+      "template": "shared/icons/check.svg",
+      "output": "{{ $style }}/shared/icons/check-{{ $scheme }}.svg"
+    },
+    {
+      "template": "shared/icons/dash.svg",
+      "output": "{{ $style }}/shared/icons/dash-{{ $scheme }}.svg"
+    },
+    {
+      "template": "shared/icons/dot.svg",
+      "output": "{{ $style }}/shared/icons/dot-{{ $scheme }}.svg"
+    },
+    {
+      "template": "shared/_components.css",
+      "output": "{{ $style }}/shared/_components.css",
+      "per": "build"
+    },
+    {
+      "template": "shared/_adwaita-map.css",
+      "output": "{{ $style }}/shared/_adwaita-map.css",
+      "per": "build"
+    },
+    {
+      "template": "shared/_gtk3-metrics.css",
+      "output": "{{ $style }}/shared/_gtk3-metrics.css",
+      "per": "build"
+    },
+    {
+      "template": "shared/_gtk4-focus.css",
+      "output": "{{ $style }}/shared/_gtk4-focus.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "shared/base-gtk3.css",
+        "stock/gtk-3.24.52-light.css"
+      ],
+      "output": "{{ $style }}/shared/base/adwaita3-light.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "shared/base-gtk3.css",
+        "stock/gtk-3.24.52-dark.css"
+      ],
+      "output": "{{ $style }}/shared/base/adwaita3-dark.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "shared/base-gtk4.css",
+        "stock/gtk-4.22.4-light.css"
+      ],
+      "output": "{{ $style }}/shared/base/default4-light.css",
+      "per": "build"
+    },
+    {
+      "template": [
+        "shared/base-gtk4.css",
+        "stock/gtk-4.22.4-dark.css"
+      ],
+      "output": "{{ $style }}/shared/base/default4-dark.css",
+      "per": "build"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ import { parse, render } from '../src/template.mjs';
 import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
-const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16', 'cinnamon'];
+const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16', 'cinnamon', 'gtk'];
 const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
@@ -470,7 +470,6 @@ test('cinnamon: each cinnamon.css is the stripped stock sheet, unchanged, then t
     assert.doesNotMatch(stock, /#[0-9a-f]{3,8}\b|rgba?\(|\b(color|background-color|box-shadow)\s*:/i);
     assert.match(css.slice(at + stock.length), new RegExp(`#panel \\{\\n    background-color: ${text(sheet, scheme, 'shell.default')};`));
   }
-  assert.equal(cinnamon.file('Halon-Dark/index.theme').match(/^Name=(.*)$/m)[1], 'Halon-Dark');
   assert.match(cinnamon.file('Halon/cinnamon/checkbox.svg'), new RegExp(`fill="${text(sheet, 'light', 'accent.default')}"`));
 });
 
@@ -479,7 +478,6 @@ test('white-blue: cinnamon writes a theme folder per scheme, and leaves out the 
   const cinnamon = build(sheet, 'cinnamon');
   const paths = cinnamon.files.map((f) => f.path);
   for (const dir of ['White Blue', 'White Blue-Dark']) {
-    assert.ok(paths.includes(join(dir, 'index.theme')), dir);
     assert.ok(paths.includes(join(dir, 'cinnamon', 'cinnamon.css')), dir);
     assert.equal(paths.filter((p) => p.startsWith(join(dir, 'cinnamon')) && p.endsWith('.svg')).length, 14, dir);
   }
@@ -491,4 +489,73 @@ test('white-blue: cinnamon writes a theme folder per scheme, and leaves out the 
   assert.match(css, /#panel \{\n    color: #222222;/);
   // The shared defaults: the small icon size and the radii, which white-blue does not give.
   for (const path of ['metrics.icon.small', 'metrics.radius.small', 'font.size.control']) assert.equal(sources(cinnamon.used)[path], 'default', path);
+});
+
+// The gtk target's stripped stock sheets, without the template comments that open each.
+const gtkStock = (name) =>
+  readFileSync(join(fixtures, '..', '..', 'templates', 'gtk', 'stock', `${name}.css`), 'utf8').replace(/^(\{\{![^\n]*\}\}\n)+/, '');
+
+test('gtk: each base sheet is a stripped GTK stock sheet, unchanged, after a banner naming its licence', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const gtk = build(sheet, 'gtk');
+  for (const [base, stock] of [
+    ['adwaita3-light', 'gtk-3.24.52-light'],
+    ['adwaita3-dark', 'gtk-3.24.52-dark'],
+    ['default4-light', 'gtk-4.22.4-light'],
+    ['default4-dark', 'gtk-4.22.4-dark'],
+  ]) {
+    const css = gtk.file(`Halon/shared/base/${base}.css`);
+    const text = gtkStock(stock);
+    assert.ok(text.length > 100000, stock);
+    assert.ok(css.endsWith(text), `${base} ends with ${stock}`);
+    assert.match(css.slice(0, css.length - text.length), /GNU Lesser General Public License, version 2\.1 or later/);
+    // No colour in any declaration's value, and no colour property or named colour.
+    assert.doesNotMatch(text, /:[^;{}]*(#[0-9a-fA-F]{3,8}\b|(?<![-\w])rgba?\()|@define-color|(?<![-\w.#&])(color|background-color|box-shadow)\s*:/, stock);
+  }
+});
+
+test('gtk: the light folder holds the shared files; the dark folder imports them from it', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const gtk = build(sheet, 'gtk');
+  const paths = new Set(gtk.files.map((f) => f.path));
+  assert.equal(paths.size, 28);
+  for (const p of gtk.files.map((f) => f.path).filter((p) => /gtk-[34]\.0\//.test(p))) {
+    for (const [, url] of gtk.file(p).matchAll(/@import url\("([^"]+)"\)/g)) {
+      assert.ok(paths.has(join(dirname(p), url)), `${p} imports ${url}, which the target writes`);
+    }
+  }
+  assert.match(gtk.file('Halon/gtk-3.0/gtk.css'), /url\("\.\.\/shared\/_tokens-light\.css"\)/);
+  assert.match(gtk.file('Halon/gtk-3.0/gtk-dark.css'), /url\("\.\.\/shared\/_tokens-dark\.css"\)/);
+  assert.match(gtk.file('Halon-Dark/gtk-4.0/gtk.css'), /url\("\.\.\/\.\.\/Halon\/shared\/_tokens-dark\.css"\)/);
+  assert.equal(gtk.file('Halon-Dark/index.theme').match(/^GtkTheme=(.*)$/m)[1], 'Halon-Dark');
+  // Every colour the rules name is one the token files define, or one of GTK's own names they set.
+  const defined = new Set([...gtk.file('Halon/shared/_tokens-light.css').matchAll(/@define-color (\S+)/g)].map((m) => m[1]));
+  for (const f of ['_components.css', '_adwaita-map.css']) {
+    for (const [, name] of gtk.file(`Halon/shared/${f}`).matchAll(/@(theme-[a-z-]+)/g)) assert.ok(defined.has(name), `${f}: @${name}`);
+  }
+  assert.match(gtk.file('Halon/shared/_tokens-dark.css'), new RegExp(`@define-color theme-accent-default +${text(sheet, 'dark', 'accent.default')};`));
+  assert.match(gtk.file('Halon/shared/icons/check-dark.svg'), new RegExp(`stroke="${text(sheet, 'dark', 'text.on-fill')}"`));
+});
+
+test('gtk and cinnamon write one theme folder between them, with no file in common', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const gtk = new Set(build(sheet, 'gtk').files.map((f) => f.path));
+  for (const { path } of build(sheet, 'cinnamon').files) {
+    assert.ok(!gtk.has(path), path);
+    assert.ok(gtk.has(join(path.split('/')[0], 'index.theme')), `${path}: gtk writes its folder's index.theme`);
+  }
+});
+
+test('white-blue: gtk leaves out the shell and syntax colours it has no roles for, and takes the rest from fallbacks and defaults', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  const gtk = build(sheet, 'gtk');
+  const tokens = gtk.file(join('White Blue', 'shared', '_tokens-light.css'));
+  for (const path of ['shell.default', 'shell.hover', 'shell.card', 'syntax.type', 'syntax.string', 'syntax.number']) {
+    assert.equal(sources(gtk.used)[path], 'absent, its line left out', path);
+    assert.doesNotMatch(tokens, new RegExp(`theme-${path.replace('.', '-')} `), path);
+  }
+  assert.equal(sources(gtk.used)['surface.selected'], 'fallback surface.navigation-hover');
+  assert.equal(sources(gtk.used)['accent.visited'], 'fallback accent.default');
+  for (const path of ['metrics.radius.small', 'metrics.focus-ring.width', 'font.size.control']) assert.equal(sources(gtk.used)[path], 'default', path);
+  assert.match(gtk.file(join('White Blue-Dark', 'gtk-3.0', 'gtk.css')), /url\("\.\.\/\.\.\/White Blue\/shared\/base\/adwaita3-dark\.css"\)/);
 });
