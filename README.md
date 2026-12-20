@@ -217,6 +217,8 @@ and read their diff before committing it with the change.
 
 ## How this is built
 
+The decisions behind the design, with what was turned down, are in [docs/decisions.md](docs/decisions.md).
+
 This project is written with the help of AI coding tools, under the direction of its maintainer, and is checked
 by tests. Commits say so in an `Assisted-by:` trailer.
 
