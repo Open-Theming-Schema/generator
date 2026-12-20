@@ -6,11 +6,11 @@ The Halon style's token sheet, and the generator's snapshots of the `qt` and `st
 
 ## Where the files come from
 
-`halon.otheme.json` is a copy of `halon/halon.otheme.json` from the Halon repository,
-<https://github.com/x-tech-laboratories/Halon>, at commit `c7495f76479f3cb01db509f935d64f24a48590b3`. It is
-unchanged, but for one thing: it also states the optional roles `surface.selected` and `accent.visited`, exactly
+`halon.otheme.json` is a copy of `halon/halon.otheme.json` from the Halon style, at commit
+`c7495f76479f3cb01db509f935d64f24a48590b3`. It is unchanged, but for one thing: it also states the optional roles `surface.selected` and `accent.visited`, exactly
 as the schema repository's Halon example does (`surface.selected` is `{surface.navigation-hover}` in the light
-scheme and `{border.default}` in the dark scheme; `accent.visited` is `{badge-experimental}`).
+scheme and `{border.default}` in the dark scheme; `accent.visited` is `{badge-experimental}`). The role list the
+generator checks it against equals the schema repository's `main` at commit `01b1feb`.
 
 The files under `expected/` equalled the Halon style's own build at Halon commit `c7495f7` (generator pull
 request #1), apart from the banner line that names the build. They are now the generator's snapshots, and they

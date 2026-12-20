@@ -5,7 +5,7 @@ which roles are core, which are optional, and which role an optional role falls 
 
 | File | Copied from |
 | --- | --- |
-| `0.1.json` | `schema/0.1/roles.json` in the schema repository, <https://github.com/Open-Theming-Schema/schema>, on the branch `worktree-row-text` of pull request <https://github.com/Open-Theming-Schema/schema/pull/10>, at commit `d3165b301903ede064c6189f42b22e8e72406495`. That pull request is not merged yet: once it is, record the commit on `main` here. |
+| `0.1.json` | `schema/0.1/roles.json` in the schema repository, <https://github.com/Open-Theming-Schema/schema>, on `main` at commit `01b1febada18f75175fb2fb6d4ca41ce8b6bcc65`. |
 
 The files are unchanged copies, under the schema repository's MIT licence.
 
