@@ -1,6 +1,6 @@
 /* GENERATED FILE — do not edit.
- * Halon for Qt, light scheme. Built from gtk/Halon/shared/_tokens-light.css
- * by scripts/build-qt.mjs; edit the mapping there, then rebuild.
+ * Halon for Qt, light scheme. Built from the Halon token sheet
+ * by the otheme qt target; edit its templates, then rebuild.
  *
  * Geometry is THEME-DESIGN-GUIDE.md §4: one 32px control height, 28px rows, a
  * 34px frame, and the radius ladder. Load it over the Fusion style — it assumes

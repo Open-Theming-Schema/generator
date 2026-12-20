@@ -1,0 +1,215 @@
+/* White Blue for Steam — GENERATED FILE, do not edit.
+ * Built from the White Blue token sheet by the otheme steam target.
+ */
+/* Layer 1 — the token set, both schemes. Nothing below this block names a colour. */
+:root {
+    color-scheme: var(--white-blue-color-scheme, light dark);
+
+    --white-blue-surface-root: #ffffff;
+    --white-blue-surface-default: #ffffff;
+    --white-blue-surface-secondary: #ffffff;
+    --white-blue-surface-navigation: #ffffff;
+    --white-blue-surface-navigation-hover: #00acff;
+    --white-blue-surface-overlay: #222222;
+    --white-blue-text-heading: #00acff;
+    --white-blue-text-body: #222222;
+    --white-blue-text-secondary: #222222;
+    --white-blue-text-tertiary: #222222;
+    --white-blue-text-on-navigation: #222222;
+    --white-blue-text-on-fill: #ffffff;
+    --white-blue-text-on-light: #222222;
+    --white-blue-border-default: #ededed;
+    --white-blue-border-hover: #ededed;
+    --white-blue-border-control: #ededed;
+    --white-blue-accent: #00acff;
+    --white-blue-focus-ring: #00acff;
+    --white-blue-border-focus: #00acff;
+    --white-blue-status-success: #00acff;
+    --white-blue-status-warning: #00acff;
+    --white-blue-status-warning-text: #00acff;
+    --white-blue-status-danger: #00acff;
+    --white-blue-badge-experimental: #00acff;
+    --white-blue-shadow-base: #222222;
+    --white-blue-shadow-item: #222222;
+    --white-blue-shadow-card: #222222;
+    --white-blue-shadow-tab: #222222;
+    --white-blue-shadow-floating: #222222;
+    --white-blue-shadow-modal: #222222;
+}
+
+/* ==========================================================================
+   Ground — the page is content, so it is the raised surface, not the frame.
+   ========================================================================== */
+
+body.v6,
+body.v6.responsive_page,
+.responsive_page_frame,
+.responsive_page_content,
+.responsive_page_template_content,
+.page_content,
+.home_page_content {
+    background-color: var(--white-blue-surface-root) !important;
+    background-image: none !important;
+    color: var(--white-blue-text-body) !important;
+}
+
+/* A game's page paints its own artwork behind the fold; the page ground under
+   it still has to be a theme surface, or the fold ends in Steam's navy. */
+.game_page_background {
+    background-color: var(--white-blue-surface-root) !important;
+    background-image: none !important;
+}
+
+a {
+    color: var(--white-blue-accent) !important;
+}
+
+a:hover {
+    text-decoration: underline !important;
+}
+
+h1, h2, h3, h4, h5,
+.home_section_title,
+.page_title {
+    color: var(--white-blue-text-heading) !important;
+}
+
+::selection {
+    background: var(--white-blue-focus-ring);
+}
+
+/* ==========================================================================
+   The global header — §6.4's frame, in a web page.
+   ========================================================================== */
+
+#global_header,
+.responsive_header,
+.supernav_container,
+.responsive_page_menu_ctn {
+    background-color: var(--white-blue-surface-navigation) !important;
+    background-image: none !important;
+    border-bottom: 1px solid var(--white-blue-border-default) !important;
+    box-shadow: none !important;
+}
+
+#global_header .menuitem,
+.supernav_container .menuitem,
+.pulldown.global_action_link {
+    color: var(--white-blue-text-on-navigation) !important;
+    border-radius: 8px !important;           /* --radius-default */
+}
+
+#global_header .menuitem:hover,
+.supernav_container .menuitem:hover,
+.pulldown.global_action_link:hover {
+    background-color: var(--white-blue-surface-navigation-hover) !important;
+    color: var(--white-blue-text-heading) !important;
+    text-decoration: none !important;
+}
+
+/* The current section is the one raised card in the strip (§6.4). */
+#global_header .menuitem.supernav_active,
+.supernav_container .menuitem.supernav_active {
+    background-color: var(--white-blue-surface-default) !important;
+    color: var(--white-blue-text-heading) !important;
+    box-shadow: 0 1px 3px var(--white-blue-shadow-tab) !important;
+}
+
+/* ==========================================================================
+   Panels — anything that frames or groups content on the page.
+   ========================================================================== */
+
+.game_area_purchase_game,
+.queue_actions_ctn,
+.block,
+.home_page_content .home_ctn {
+    background-color: var(--white-blue-surface-default) !important;
+    background-image: none !important;
+    border: 1px solid var(--white-blue-border-default) !important;
+    border-radius: 8px !important;
+    color: var(--white-blue-text-body) !important;
+}
+
+/* ==========================================================================
+   Controls — §6.1's three weights, mapped onto Steam's five button classes.
+   Steam spends a fill on every one of them; here only the buying action keeps
+   one, because a page where three buttons are filled has no primary action.
+   ========================================================================== */
+
+.btnv6_blue_hoverfade,
+.btn_blue_steamui,
+.btnv6_white_transparent,
+.btn_green_steamui,
+.btn_addtocart,
+.header_installsteam_btn {
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--white-blue-border-default) !important;
+    border-radius: 4px !important;
+    color: var(--white-blue-text-body) !important;
+    box-shadow: none !important;
+}
+
+.btnv6_blue_hoverfade:hover,
+.btn_blue_steamui:hover,
+.btnv6_white_transparent:hover,
+.header_installsteam_btn:hover {
+    background: transparent !important;
+    border-color: var(--white-blue-accent) !important;
+    color: var(--white-blue-text-heading) !important;
+    text-decoration: none !important;
+}
+
+.btnv6_blue_hoverfade span,
+.btnv6_white_transparent span,
+.btn_green_steamui span,
+.btn_blue_steamui span,
+.header_installsteam_btn_content {
+    background: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+}
+
+/* Add to cart and buy are the page's one primary action (§6.1's filled weight). */
+.btn_addtocart,
+.btn_green_steamui {
+    background: var(--white-blue-accent) !important;
+    border-color: var(--white-blue-accent) !important;
+    color: var(--white-blue-text-on-fill) !important;
+}
+
+.btn_addtocart:hover,
+.btn_green_steamui:hover {
+    background: var(--white-blue-accent) !important;
+    opacity: .85 !important;
+    color: var(--white-blue-text-on-fill) !important;
+}
+
+/* Discounts are a status, not decoration: they carry a meaning, so they keep a
+   fill — the positive one, since a discount is good news (§6.7). */
+.discount_block,
+.discount_pct {
+    background: var(--white-blue-status-success) !important;
+    color: var(--white-blue-text-on-fill) !important;
+    border-radius: 4px !important;           /* --radius-small */
+}
+
+.discount_final_price {
+    color: var(--white-blue-text-heading) !important;
+}
+
+.discount_original_price {
+    color: var(--white-blue-text-tertiary) !important;
+}
+
+/* ==========================================================================
+   Footer — the last strip on the page, so it belongs to the frame.
+   ========================================================================== */
+
+#footer,
+#footer_text,
+.footer_content {
+    background-color: var(--white-blue-surface-secondary) !important;
+    border-top: 1px solid var(--white-blue-border-default) !important;
+    color: var(--white-blue-text-secondary) !important;
+}

@@ -1,0 +1,6 @@
+/* White Blue for Steam — GENERATED FILE, do not edit. */
+
+/* The whole palette is light-dark() pairs, so pinning color-scheme picks a side. */
+:root {
+    --white-blue-color-scheme: dark;
+}
