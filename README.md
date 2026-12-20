@@ -3,17 +3,158 @@
 Turns a token sheet written to the [Open Theming Schema](https://github.com/Open-Theming-Schema/schema) into
 themes for desktop toolkits and programs.
 
-**Status: not started.** This repository holds no working code yet.
-
-## What it will do
-
-- Read any token sheet that follows the schema: colours, and the metrics a sheet may carry.
-- Write a restyled theme for the programs where a palette is not enough, such as GTK, Qt and icon themes.
-- Write a base16 scheme from the same sheet, so that [Stylix](https://github.com/nix-community/stylix) and other
-  base16 tools can theme every program this generator has no port for.
+**Status: first working version.** It reads sheets written to schema 0.1 and has two targets, `qt` and
+`steam`. Parts of the template language are marked PROVISIONAL below: they work, and they may change. Targets
+for GTK and icon themes, and a base16 scheme for [Stylix](https://github.com/nix-community/stylix) and other
+base16 tools, are planned and not started.
 
 It is one implementation of the schema, not a part of it. A program can read token sheets without this
 generator.
+
+## How it works
+
+A style supplies only its sheet. The generator owns the shape of each target: a target is a folder of
+templates, written in the target's own language, that say how that kind of theme is built from the schema's
+roles. Building a target fills the sheet's values into its templates.
+
+A template cannot run code. It can insert a token, pass it through a fixed set of filters, and keep or drop a
+block by scheme. Templates name roles by path and hold no value that the sheet has a role for.
+
+## Running it
+
+It needs Node 24 or later and nothing else: no packages to install.
+
+```sh
+node bin/otheme.mjs build --sheet my-style.otheme.json --target qt --out build/qt
+```
+
+Or, after `npm link`, `otheme build ...`. The options:
+
+| Option | Meaning |
+| --- | --- |
+| `--sheet <file>` | The token sheet to read. |
+| `--target <name or folder>` | A target under [`templates/`](templates/), such as `qt` or `steam`, or the path to a target folder. |
+| `--scheme <light, dark or all>` | The scheme to write. `all`, the default, writes every scheme the sheet has. |
+| `--out <dir>` | The folder to write into. |
+| `--check` | Write nothing. Fail if a file in `--out` differs from what would be written, or is missing. |
+
+The generator renders every file in memory before it writes any. An error, such as an unknown token path,
+writes nothing.
+
+### Reading a sheet
+
+The reader follows the schema's spec: a sheet is one self-contained resolver file, and its schema version is the
+text at `sets.base.$extensions["org.open-theming-schema"].schema`. A sheet of a version the generator does not
+read is refused, with a message that says so. For each scheme, the reader takes the sources in
+`resolutionOrder`, merges them token by token, gives each token the `$type` of its nearest group, resolves every
+`{group.token}` alias (an alias to a token of another type, a missing target or a cycle is an error), and checks
+each value against its type.
+
+Every token is then available by its dotted path: the schema's roles (`surface.default`), the reserved vendor
+group (`vendor.<program>.<token>`), and a style's own extra tokens.
+
+## How a target is laid out
+
+```
+templates/<name>/
+  target.json        the manifest
+  ...                the templates it names
+```
+
+`target.json` has these fields, and no others:
+
+| Field | Meaning |
+| --- | --- |
+| `name` | The target's name. |
+| `description` | What the target writes. |
+| `outputLicense` | The licence of the files the target writes, as an SPDX identifier. |
+| `needs` | External inputs the target needs beyond the sheet, such as icon files. Optional. PROVISIONAL: no target needs one yet, so a target that lists any is refused. |
+| `files` | The files to write, in order. |
+
+Each entry of `files` has:
+
+| Field | Meaning |
+| --- | --- |
+| `template` | The template's path inside the target folder, or a list of paths. A list is joined as is, with nothing between the parts, so a part carries its own trailing blank line where one is wanted. |
+| `output` | The output path, relative to `--out`. It is itself a template, so it can hold `{{ $style }}`, `{{ $scheme }}`, filters and scheme blocks. |
+| `per` | `"scheme"` (the default): the file is written once for each scheme being built. `"build"`: the file is written once, whatever schemes are being built. PROVISIONAL. |
+
+In a `"build"` file there is no current scheme: a plain token placeholder reads the sheet's default scheme, and
+the `light-dark` filter reads both.
+
+Template files start with their licence in comment placeholders, which write nothing:
+
+```
+{{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
+{{! SPDX-License-Identifier: MIT }}
+```
+
+## Placeholders
+
+| Form | Writes |
+| --- | --- |
+| `{{ path }}` | The token at that path, in its default text form. |
+| `{{ path \| filter \| filter ... }}` | The token passed through filters, left to right. |
+| `{{ $style }}` | The sheet's `name`. PROVISIONAL. |
+| `{{ $scheme }}` | The scheme being written: `light` or `dark`. An error in a `"build"` file. PROVISIONAL. |
+| `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
+| `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
+
+The default text form of each type:
+
+| Type | Form | Example |
+| --- | --- | --- |
+| color | `#rrggbb` when opaque, `rgba(r, g, b, a.aa)` when translucent | `#2563eb`, `rgba(37, 99, 235, 0.15)` |
+| dimension | number and unit | `32px` |
+| duration | number and unit | `120ms` |
+| number | the number | `1.55` |
+| fontFamily | the names joined by `, `, a name with a space in double quotes | `"Noto Sans", sans-serif` |
+
+Colour channels are written as whole bytes, rounded from the sheet's `components`.
+
+## Filters
+
+| Filter | Takes | Gives |
+| --- | --- | --- |
+| `hex` | colour | `#rrggbb`, or `#rrggbbaa` when translucent. |
+| `rgba` | colour | `rgba(r, g, b, a.aa)`, always. |
+| `rgba <opacity>` | colour | The same, with the alpha multiplied by the opacity, such as `rgba 0.85`. The argument is PROVISIONAL. |
+| `value` | dimension, duration or number | The number without its unit. |
+| `at <opacity> over <path>` | colour | The colour drawn at that opacity over the opaque colour at `<path>`, as an opaque colour. The colour's own alpha is multiplied in. The result is a colour, so more filters can follow. |
+| `argb [<opacity>]` | colour | `#aarrggbb`, alpha first and always present, as Qt colour scheme files want it. The optional opacity multiplies the alpha. PROVISIONAL. |
+| `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
+| `slug` | text | Lower case, every run of other characters turned into one `-`: `White Blue` becomes `white-blue`. PROVISIONAL. |
+
+An opacity is a number from 0 to 1. The `at` filter takes the colours at the precision a written colour has
+(whole bytes, alpha to two places), so its result equals blending the written colours.
+
+An unknown path, an unknown filter, a filter given the wrong type or wrong arguments, and an unclosed block are
+errors. Each names the template, the line and the placeholder, such as
+`qt/style.qss:12: unknown token path accent.nope, in {{ accent.nope }}`.
+
+## Targets
+
+| Target | Writes |
+| --- | --- |
+| [`qt`](templates/qt/) | Per scheme: a Qt style sheet to load over the Fusion style, colour schemes for qt5ct and qt6ct (`colors/qt5ct/`, `colors/qt6ct/`), and the indicator images the style sheet names (`assets/<scheme>/`). |
+| [`steam`](templates/steam/) | A theme for the Steam client's Millennium loader: `libraryroot.custom.css`, `friends.custom.css` and `webkit.css`, each holding both schemes as `light-dark()` pairs, and `scheme-light.css` and `scheme-dark.css`, which pin one. |
+
+Both targets started as the build of the Halon style: their templates are Halon's Qt and Steam builds, with
+every value Halon took from its sheet turned into a placeholder. Their comments still cite sections of Halon's
+design guide. The tests check that, for Halon's sheet, the generator writes what Halon's own build wrote, byte
+for byte (see [`tests/fixtures/halon/`](tests/fixtures/halon/)).
+
+The Steam templates name Steam's classes by the content hashes of one Steam client build. When Steam rebuilds
+its client, those hashes move and the templates need updating.
+
+## Tests
+
+```sh
+npm test
+```
+
+runs `node --test`. The tests cover the reader, each filter, the error cases, the command, and the
+byte-for-byte comparison with Halon's build.
 
 ## How this is built
 
@@ -24,4 +165,5 @@ by tests. Commits say so in an `Assisted-by:` trailer.
 
 The generator is under the [Mozilla Public License 2.0](LICENSE). The templates in [`templates/`](templates/),
 whose text ends up inside the themes the generator writes, are under the [MIT licence](templates/LICENSE), so a
-generated theme carries no conditions from this project.
+generated theme carries no conditions from this project. The files in `tests/fixtures/` are test data under
+their own licences; each folder's README names it.
