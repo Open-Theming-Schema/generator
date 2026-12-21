@@ -95,6 +95,14 @@ request, where the difference shows in review.
 The byte for byte comparison is not kept as a test, because it would forbid every later change to a template,
 such as rewriting a comment or using a new role.
 
+## The generator keeps a style's themes alike
+
+A style's themes for different programs are kept from drifting apart by the generator itself: every value comes
+from the one sheet, which role each widget takes is written once in each target's templates, and the snapshot
+tests fail when the output changes. Whether a theme looks right is something the tests cannot tell, so
+screenshots of each target are the visual check. Turned down: a ban on literal values and a separate table of
+which role each widget takes, as measures of their own, because the generator already does what they would.
+
 ## Variables a theme declares are named after roles
 
 Where a target declares CSS variables of its own, they are named `--theme-<role path with dashes>`, for

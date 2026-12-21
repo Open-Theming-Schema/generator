@@ -180,9 +180,12 @@ errors. Each names the template, the line and the placeholder, such as
 
 Every target but `base16` started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
-what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0; its copyright holder agreed to publish this text as templates under the MIT licence.
+what each rule does, and the CSS variables are named after the schema's roles. Halon is licensed GPL-3.0-or-later; its copyright holder agreed to publish this text as templates under the MIT licence.
 The stripped stock sheets in the `cinnamon` and `gtk` targets are not Halon's text but Cinnamon's and GTK's, and keep
 their programs' licences.
+
+In the `qt` target, fields, buttons, combo boxes and spin boxes are outlined in `border.default`; only check boxes,
+radio buttons and the slider handle use `border.control`.
 
 The `steam` target declares one CSS variable per role it uses, named `--theme-` and the role path with dots as
 dashes, such as `--theme-surface-default` or `--theme-text-on-navigation-hover`, and `--theme-color-scheme`,
