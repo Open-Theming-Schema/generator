@@ -285,11 +285,13 @@ The `base16` target writes one scheme per scheme in the tinted-theming common sc
 `name`, `author`, `description`, `variant` and a `palette` of sixteen colours), as the
 [builder spec](https://github.com/tinted-theming/home/blob/main/builder.md) version 0.11.2 and the
 [styling guidelines](https://github.com/tinted-theming/home/blob/main/styling.md) version 0.4.2 describe it. The
-colours are lower-case hex with a leading `#`, which the spec allows. Halon has no base16 port, so this target
-was not moved from a style's build and has no byte for byte proof: its mapping, below, is a proposal, open to
-review. Each slot reads the role whose use matches the slot's use in the styling guidelines, and every role is
-core or falls back to one, so every sheet gives a complete scheme. It reads no `syntax` or `terminal` role,
-since a sheet without them could not fill the slots.
+colours are lower-case hex with a leading `#`, which the spec allows. This target is a first version: Halon has
+no base16 port, so it was not moved from a style's build and is not proven against any build. Each slot reads
+the role whose use matches the slot's use in the styling guidelines. The six hues are the `terminal` colours,
+and every role it reads is core or falls back to one, so every sheet gives a complete scheme. Each colour is
+drawn at full opacity over `surface.default` (`at 1 over surface.default`), so a translucent role is written as
+the opaque colour it shows on the default surface and every slot is `#rrggbb`. A translucent `surface.default`
+cannot be drawn over itself, and the build stops with an error.
 
 | Slot | Guideline use | Role |
 | --- | --- | --- |
@@ -301,18 +303,20 @@ since a sheet without them could not fill the slots.
 | `base05` | Default foreground | `text.body` |
 | `base06` | Light foreground | `text.heading` |
 | `base07` | Lightest foreground | `text.heading` |
-| `base08` | Red: variables, deleted lines | `status.danger` |
+| `base08` | Red: variables, deleted lines | `terminal.red` |
 | `base09` | Orange: numbers, constants | `status.warning` |
-| `base0A` | Yellow: classes, search matches | `status.warning-text` |
-| `base0B` | Green: strings, inserted lines | `status.success` |
-| `base0C` | Cyan: escapes, regular expressions | `status.info` |
-| `base0D` | Blue: functions, headings | `accent.default` |
-| `base0E` | Magenta: keywords, changed lines | `accent.visited` |
-| `base0F` | Dark red or brown: deprecated code | `status.danger` |
+| `base0A` | Yellow: classes, search matches | `terminal.yellow` |
+| `base0B` | Green: strings, inserted lines | `terminal.green` |
+| `base0C` | Cyan: escapes, regular expressions | `terminal.cyan` |
+| `base0D` | Blue: functions, headings | `terminal.blue` |
+| `base0E` | Magenta: keywords, changed lines | `terminal.magenta` |
+| `base0F` | Dark red or brown: deprecated code | `terminal.red` |
 
 The schema has no text stronger than the heading text and no dark red or brown, so `base07` repeats `base06`
-and `base0F` repeats `base08`. The yellow is the warning text and the orange the warning fill, as the warning
-text is the one written as text. The `author` is the release file's, or else `The authors of <style name>`; the
+and `base0F` repeats `base08`. The orange is the warning fill. `base00` to `base07` may not run in order of
+brightness, for example where a style's secondary surface is darker than its default surface. For a sheet
+without `terminal` colours, the yellow falls back to `status.warning`, so the orange and the yellow are the
+same colour. The `author` is the release file's, or else `The authors of <style name>`; the
 `description` is a literal around the style's and the scheme's names. The file has no `slug`, which is
 optional: a builder makes one from the name.
 

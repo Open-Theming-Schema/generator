@@ -478,8 +478,8 @@ const SLOTS = [...Array(16).keys()].map((i) => `base0${i.toString(16).toUpperCas
 const BASE16_ROLES = [
   'surface.default', 'surface.secondary', 'surface.selected', 'text.tertiary',
   'text.secondary', 'text.body', 'text.heading', 'text.heading',
-  'status.danger', 'status.warning', 'status.warning-text', 'status.success',
-  'status.info', 'accent.default', 'accent.visited', 'status.danger',
+  'terminal.red', 'status.warning', 'terminal.yellow', 'terminal.green',
+  'terminal.cyan', 'terminal.blue', 'terminal.magenta', 'terminal.red',
 ];
 
 test('base16: one scheme file per scheme, its sixteen colours read from roles every sheet has', () => {
@@ -494,8 +494,20 @@ test('base16: one scheme file per scheme, its sixteen colours read from roles ev
     assert.deepEqual(SLOTS.map((slot) => s[slot]), BASE16_ROLES.map((role) => text(sheet, scheme, role)));
     for (const slot of SLOTS) assert.match(s[slot], /^#[0-9a-f]{6}$/);
   }
-  // It reads no optional colour group: the syntax and terminal roles of a sheet that has them go unused.
-  assert.deepEqual(b16.used.filter((u) => /^(syntax|terminal|shell|chart)\./.test(u.path)), []);
+  // The six hues are Halon's own terminal colours; it reads no other optional colour group.
+  assert.equal(sources(b16.used)['terminal.magenta'], 'sheet');
+  assert.deepEqual(b16.used.filter((u) => /^(syntax|shell|chart)\./.test(u.path)), []);
+});
+
+test('base16: a translucent colour is written as the opaque colour it shows on the default surface', () => {
+  const doc = JSON.parse(readFileSync(join(fixtures, 'halon', 'halon.otheme.json'), 'utf8'));
+  // Halon's light terminal.red at half opacity: #dc2626 over its default surface, #ffffff.
+  doc.modifiers.scheme.contexts.light[0].terminal.red.$value = rgb('#dc2626', 0.5);
+  const sheet = readSheet(doc, 'halon with a translucent red');
+  const s = base16(build(sheet, 'base16').file('Halon.yaml'));
+  assert.equal(s.base08, '#ee9393');
+  assert.equal(s.base0F, '#ee9393');
+  for (const slot of SLOTS) assert.match(s[slot], /^#[0-9a-f]{6}$/, slot);
 });
 
 test('white-blue: base16 writes all sixteen colours, from the sheet and its fallbacks', () => {
@@ -507,7 +519,11 @@ test('white-blue: base16 writes all sixteen colours, from the sheet and its fall
   assert.equal(light.base00, '#ffffff');
   assert.equal(light.base05, '#222222');
   assert.equal(sources(b16.used)['surface.selected'], 'fallback surface.navigation-hover');
-  assert.equal(sources(b16.used)['accent.visited'], 'fallback accent.default');
+  // No terminal colours: each hue takes its fallback, and the yellow is the orange.
+  assert.equal(sources(b16.used)['terminal.red'], 'fallback status.danger');
+  assert.equal(sources(b16.used)['terminal.magenta'], 'fallback accent.default');
+  assert.equal(sources(b16.used)['terminal.yellow'], 'fallback status.warning');
+  assert.equal(light.base0A, light.base09);
   assert.equal(base16(b16.file('White-Blue-Dark.yaml')).variant, 'dark');
 });
 
