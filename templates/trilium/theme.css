@@ -71,7 +71,7 @@
     --theme-border-focus: {{ border.focus | in light }};
     --theme-accent-default: {{ accent.default | in light }};
     --theme-accent-focus-ring: {{ accent.focus-ring | in light }};
-    --theme-accent-visited: {{ accent.visited | in light }};
+    --theme-vendor-trilium-badge-execute: {{ vendor.trilium.badge-execute or accent.visited | in light }};
     --theme-status-success: {{ status.success | in light }};
     --theme-status-warning: {{ status.warning | in light }};
     --theme-status-danger: {{ status.danger | in light }};
@@ -102,7 +102,7 @@
         --theme-border-focus: {{ border.focus | in dark }};
         --theme-accent-default: {{ accent.default | in dark }};
         --theme-accent-focus-ring: {{ accent.focus-ring | in dark }};
-        --theme-accent-visited: {{ accent.visited | in dark }};
+        --theme-vendor-trilium-badge-execute: {{ vendor.trilium.badge-execute or accent.visited | in dark }};
         --theme-status-success: {{ status.success | in dark }};
         --theme-status-warning: {{ status.warning | in dark }};
         --theme-status-danger: {{ status.danger | in dark }};
@@ -448,7 +448,9 @@
     --badge-read-only-background-color: var(--theme-status-danger) !important;
     --badge-clipped-note-background-color: var(--theme-accent-default) !important;
     --badge-doc-url-background-color: var(--theme-accent-default) !important;
-    --badge-execute-background-color: var(--theme-accent-visited) !important;
+    /* The execute badge: the sheet's own vendor.trilium.badge-execute, or
+       accent.visited when the sheet has none. */
+    --badge-execute-background-color: var(--theme-vendor-trilium-badge-execute) !important;
     --badge-share-background-color: var(--theme-text-secondary) !important;
     --badge-snippet-background-color: var(--theme-text-secondary) !important;
     --badge-office-preview-background-color: var(--theme-text-secondary) !important;
@@ -795,6 +797,23 @@ span.fancytree-node.fancytree-active:hover {
 
 #left-pane span.fancytree-node .tree-item-button:hover {
     color: var(--theme-accent-default) !important;
+}
+
+/* A card that takes the hover fill under the pointer takes the text role
+   for it. Trilium has no variable for that text. A part of the card that
+   sets its own colour keeps it. */
+.tn-card-frame.tn-card-highlight-on-hover:hover,
+.tn-card-body .tn-card-section.tn-card-highlight-on-hover:hover,
+.tn-card-body .tn-card-adders > button.tn-card-adder.btn:hover,
+.note-list .note-book-card:hover {
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+/* A text note's toolbar button with its dropdown open is drawn on the hover
+   fill; CKEditor writes the text of a button that is on in
+   --ck-color-button-on-color. */
+.ck.ck-toolbar .ck-button.ck-dropdown__button {
+    --ck-color-button-on-color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* A header inside a container that is already rounded takes no corners of

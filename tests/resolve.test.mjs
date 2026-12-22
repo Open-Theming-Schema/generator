@@ -110,13 +110,18 @@ test('an optional placeholder leaves out its line when the sheet has no value', 
 });
 
 for (const name of TARGETS) {
-  test(`${name}: every token it uses is a schema role, and each resolves for a sheet that gives only the core roles`, () => {
+  test(`${name}: every token it uses is a schema role or its own vendor token, and each resolves for a sheet that gives only the core roles`, () => {
     const sheet = readSheet(coreOnly(roleList('0.1')), 'core-only');
     const { used } = build(sheet, name);
     const roles = roleList('0.1');
     for (const u of used) {
+      if (u.path.startsWith('vendor.')) {
+        // Its own vendor sub-group only, read with or: the core-only sheet gives none, so the role is used.
+        assert.ok(u.path.startsWith(`vendor.${name}.`), `${name} reads ${u.path}, another program's vendor token`);
+        for (const how of Object.values(u.from)) assert.match(how, /^absent, [a-z0-9.-]+ used instead$/, u.path);
+        continue;
+      }
       assert.ok(u.role, `${name} reads ${u.path}, which is not a schema role`);
-      assert.ok(!u.path.startsWith('vendor.'), `${name} reads the vendor token ${u.path}`);
       for (const [scheme, how] of Object.entries(u.from)) {
         if (how.startsWith('absent')) {
           assert.ok(COLOUR_GROUPS_WITHOUT_DEFAULTS.includes(roles[u.path].group), `${scheme}: ${u.path} is absent`);
@@ -216,9 +221,11 @@ test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallback
   // The selected note in the tree is on the content surface, so it keeps the heading text under the pointer.
   assert.match(css, /span\.fancytree-node\.fancytree-active:hover \{\n    color: var\(--theme-text-heading\) !important;/);
 
-  // The fallback: the execute badge reads accent.visited, which white-blue leaves to accent.default.
+  // The fallback: white-blue gives no vendor.trilium.badge-execute, so the execute badge reads
+  // accent.visited, which white-blue leaves to accent.default.
+  assert.equal(sources(trilium.used)['vendor.trilium.badge-execute'], 'absent, accent.visited used instead');
   assert.equal(sources(trilium.used)['accent.visited'], 'fallback accent.default');
-  assert.match(css, /--badge-execute-background-color: var\(--theme-accent-visited\) !important;/);
+  assert.match(css, /--badge-execute-background-color: var\(--theme-vendor-trilium-badge-execute\) !important;/);
   // The shared defaults: spacing and corners, which white-blue does not give.
   for (const path of ['metrics.space.1', 'metrics.radius.small']) assert.equal(sources(trilium.used)[path], 'default', path);
 });

@@ -10,6 +10,8 @@
 //   {{#scheme dark}} ... {{/scheme}}             kept only when writing that scheme
 //   {{ syntax.type? }}                           optional: when the sheet has no value, the line is left out
 //   {{ surface.root | in dark }}                 the token in a named scheme, whatever scheme is being written
+//   {{ vendor.trilium.badge-execute or accent.visited | hex }}
+//                                                the vendor token if the sheet gives it, else the role
 //   {{! a comment }}                             writes nothing; a line holding only comments is dropped
 
 import { hexText, rgbaText, rgbaByteText, argbText, over, text } from './values.mjs';
@@ -204,9 +206,21 @@ function parseExpr(raw, where, inner) {
   };
   const [first, ...rest] = raw.split('|').map((s) => s.trim());
   if (first === '') fail('the placeholder is empty');
+  // PROVISIONAL: `<vendor path> or <role path>`, the vendor token if the sheet gives it, else the role.
+  let or = null;
+  let lead = first;
+  const words = first.split(/\s+/);
+  if (words.includes('or')) {
+    if (words.length !== 3 || words[1] !== 'or') fail('or is written: <vendor token path> or <role path>');
+    if (!PATH.test(words[0]) || !PATH.test(words[2])) fail('or joins two token paths');
+    if (!words[0].startsWith('vendor.')) fail(`the path before or must be a vendor token, not ${words[0]}`);
+    if (words[2].startsWith('vendor.')) fail(`the path after or must be a schema role, not ${words[2]}`);
+    lead = words[0];
+    or = words[2];
+  }
   // A path ending in ? is optional: when the sheet has no value for it, the line is left out.
-  const optional = first.endsWith('?');
-  const head = optional ? first.slice(0, -1) : first;
+  const optional = lead.endsWith('?');
+  const head = optional ? lead.slice(0, -1) : lead;
   if (optional && !PATH.test(head)) fail(`only a token path can be optional, not ${first}`);
   if (!(head === '$style' || head === '$scheme' || PATH.test(head))) fail(`${head} is not a token path or a variable`);
   const filters = rest.map((f) => {
@@ -226,7 +240,37 @@ function parseExpr(raw, where, inner) {
   if (inAt > 0) fail('in must be the first filter');
   if (inAt === 0 && ld !== -1) fail('in and light-dark cannot be used together');
   if (inAt === 0 && (head === '$style' || head === '$scheme')) fail('in reads a token path, not a variable');
-  return { head, optional, filters };
+  return { head, or, optional, filters };
+}
+
+// The token paths a placeholder reads: { head, or, over: [paths of at ... over] }, or null for a variable.
+function reads(expr) {
+  if (expr.head === '$style' || expr.head === '$scheme') return null;
+  return { head: expr.head, or: expr.or, over: expr.filters.filter((f) => f.name === 'at').map((f) => f.args.path) };
+}
+
+// Checks what a target's parsed template reads from the vendor group: a vendor token only in the target's
+// own sub-group, vendor.<target>., and only with `or` and a schema role to fall back to. `roles` is
+// { path: role } of the sheet's schema version.
+export function checkVendorReads(parts, target, roles) {
+  const own = `vendor.${target}.`;
+  for (const p of parts) {
+    if (p.kind !== 'value') continue;
+    const r = reads(p.expr);
+    if (!r) continue;
+    const fail = (msg) => {
+      throw new TemplateError(`${p.where}: ${msg}, in {{${p.inner}}}`);
+    };
+    for (const path of r.over) {
+      if (path.startsWith('vendor.')) fail(`at ... over reads a role, not the vendor token ${path}`);
+    }
+    if (r.or) {
+      if (!r.head.startsWith(own)) fail(`the target ${target} may read only its own vendor sub-group, ${own}, not ${r.head}`);
+      if (!roles[r.or]) fail(`${r.or} is not a schema role; the path after or must be one`);
+    } else if (r.head.startsWith('vendor.')) {
+      fail(`a vendor token needs a schema role to fall back to: write {{ ${r.head} or <role> }}`);
+    }
+  }
 }
 
 // Thrown when an optional path has no value: render leaves out the line that holds it.
@@ -260,6 +304,10 @@ function evaluate(expr, ctx, scheme) {
   else if (expr.head === '$scheme') {
     if (!ctx.scheme) throw new Error('$scheme is not set: this file is not written per scheme');
     v = { type: 'text', value: ctx.scheme };
+  } else if (expr.or) {
+    // The vendor token when the sheet gives it, else the role, resolved as any role is.
+    v = ctx.sheet.getOr ? ctx.sheet.getOr(scheme, expr.head, expr.or) : ctx.sheet.get(scheme, expr.head) ?? lookup(expr.or);
+    if (!v) throw new Error(`unknown token path ${expr.or}`);
   } else if (expr.optional) {
     v = ctx.sheet.get(scheme, expr.head);
     if (!v) throw new Absent();
