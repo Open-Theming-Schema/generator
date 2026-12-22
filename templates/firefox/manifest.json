@@ -2,12 +2,14 @@
 {{! SPDX-License-Identifier: MIT }}
 {{! A Firefox static theme: a WebExtension manifest whose "theme" key is the light scheme and whose }}
 {{! "dark_theme" key is the dark one. Firefox picks between them by its own appearance setting. }}
-{{! A theme can set colours only; the sizes are in userChrome.css. }}
+{{! A theme can set colours only; the sizes are in userChrome.css. The version, the description and the }}
+{{! add-on id come from the release file, when one is given; with no id, the line that sets it is left out. }}
 {
     "manifest_version": 2,
-    "name": "{{ $style }}",
-    "version": "1.0",
-    "description": "{{ $style }}, a light and a dark scheme built from its token sheet.",
+    "name": "{{ $style | json }}",
+    "version": "{{ $release.target.version | json }}",
+    "description": "{{ $release.description | json }}",
+    "browser_specific_settings": { "gecko": { "id": "{{ $release.target.id? | json }}" } },
     "icons": {
         "48": "icon.svg",
         "96": "icon.svg"

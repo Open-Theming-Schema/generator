@@ -6,8 +6,8 @@
 {{! default as in Tilix. The sixteen palette colours are the optional terminal roles; Tilix needs all }}
 {{! sixteen, so a sheet without them writes an empty palette, and Tilix will not load the scheme. }}
 {
-    "name": "{{ $style }}{{#scheme dark}} Dark{{/scheme}}",
-    "comment": "{{ $style }} {{ $scheme }} scheme, built from its token sheet",
+    "name": "{{ $style | json }}{{#scheme dark}} Dark{{/scheme}}",
+    "comment": "{{ $style | json }} {{ $scheme }} scheme, built from its token sheet",
     "use-theme-colors": false,
     "foreground-color": "{{ text.body | hex | upper }}",
     "background-color": "{{ surface.default | hex | upper }}",

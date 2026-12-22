@@ -2,20 +2,24 @@
 // SPDX-FileCopyrightText: Open Theming Schema contributors
 // SPDX-License-Identifier: MPL-2.0
 
-// otheme build --sheet <file.otheme.json> --target <name or folder> --scheme <light|dark|all> --out <dir> [--check] [--explain]
+// otheme build --sheet <file.otheme.json> --target <name or folder> --scheme <light|dark|all> --out <dir>
+//              [--release <file>] [--check] [--explain]
 
 import { parseArgs } from 'node:util';
 import { loadSheet, SheetError } from '../src/sheet.mjs';
 import { findTarget, loadTarget, buildTarget, sheetView, writeFiles, checkFiles, TargetError, TemplateError } from '../src/target.mjs';
+import { loadRelease, ReleaseError } from '../src/release.mjs';
 
 const USAGE = `Usage:
   otheme build --sheet <file.otheme.json> --target <name or folder> --out <dir>
-               [--scheme light|dark|all] [--check] [--explain]
+               [--scheme light|dark|all] [--release <file>] [--check] [--explain]
 
   --sheet   the token sheet to read
   --target  a target name under templates/ (such as qt or lightdm), or the path to a target folder
   --scheme  the scheme to write; all (the default) writes every scheme the sheet has
   --out     the folder to write into
+  --release a release file: the style's author, description, licence, and per target values such
+            as an add-on id and version; without it, each target writes generic values
   --check   write nothing; fail if a file in --out differs from what would be written
   --explain also list each token the target used, and where its value came from: the sheet,
             a fallback role, the generator's shared default, or absent (its line left out)`;
@@ -31,6 +35,7 @@ export function main(argv) {
         target: { type: 'string' },
         scheme: { type: 'string', default: 'all' },
         out: { type: 'string' },
+        release: { type: 'string' },
         check: { type: 'boolean', default: false },
         explain: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
@@ -52,8 +57,9 @@ export function main(argv) {
     const sheet = loadSheet(values.sheet);
     const target = loadTarget(findTarget(values.target));
     const schemes = values.scheme === 'all' ? sheet.schemes : [values.scheme];
+    const release = values.release ? loadRelease(values.release) : null;
     const view = sheetView(sheet);
-    const files = buildTarget(target, sheet, schemes, view);
+    const files = buildTarget(target, sheet, schemes, view, release);
     if (values.explain) console.log(explainText(target.name, view.explain()));
     if (values.check) {
       const stale = checkFiles(values.out, files);
@@ -66,7 +72,7 @@ export function main(argv) {
     console.log(`${target.name}: wrote ${files.length} files to ${values.out}`);
     return 0;
   } catch (e) {
-    if (e instanceof SheetError || e instanceof TargetError || e instanceof TemplateError) return fail(e.message);
+    if (e instanceof SheetError || e instanceof TargetError || e instanceof TemplateError || e instanceof ReleaseError) return fail(e.message);
     throw e;
   }
 }

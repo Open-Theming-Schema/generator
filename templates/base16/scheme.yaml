@@ -9,9 +9,9 @@
 {{! the accent, magenta the visited accent; base0F, a dark red or brown, has no role of its own and repeats }}
 {{! the danger colour. }}
 system: "base16"
-name: "{{ $style }}{{#scheme dark}} Dark{{/scheme}}"
-author: "The authors of {{ $style }}"
-description: "{{ $style }} {{ $scheme }} scheme, built from its token sheet"
+name: "{{ $style | json }}{{#scheme dark}} Dark{{/scheme}}"
+author: "{{ $release.author | json }}"
+description: "{{ $style | json }} {{ $scheme }} scheme, built from its token sheet"
 variant: "{{ $scheme }}"
 palette:
   base00: "{{ surface.default | hex }}"
