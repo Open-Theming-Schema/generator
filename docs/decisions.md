@@ -43,10 +43,13 @@ this repository. A style supplies only its sheet.
 Turned down: each style bringing its own templates, because nothing would be shared. Overrides of parts of a
 template, because they are a second mechanism to keep stable and they break quietly when a template changes.
 
-## A target reads schema roles only
+## A target reads schema roles, and its own vendor sub-group with a role to fall back to
 
-A target does not read a style's own tokens or the tokens of a `vendor` group. A test fails if one does. A
-target that reads a style's own token fails for every other sheet.
+A target reads schema roles. It may also read its own program's sub-group of the `vendor` group,
+`vendor.<target name>.`, always with a schema role to fall back to, written
+`{{ vendor.<target name>.<token> or <role> }}`. The engine refuses a vendor token in another sub-group, a
+vendor token without `or`, and a path after `or` that is not a schema role. A test fails if a target reads a
+style's own token or another program's vendor sub-group.
 
 ## How a role is resolved
 

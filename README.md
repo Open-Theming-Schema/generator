@@ -125,6 +125,7 @@ Template files start with their licence in comment placeholders, which write not
 | `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
 | `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
 | `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path can be optional. PROVISIONAL. |
+| `{{ vendor.<target>.<token> or <role> }}`, with filters after it | The vendor token when the sheet gives it; otherwise the role, resolved as any role is (the sheet, its fallback, the shared default). The vendor token must be in the target's own sub-group, `vendor.<target name>.`, and the path after `or` must be a schema role. A target that reads a vendor token without `or` is refused. `--explain` lists the vendor token as `sheet`, or as `absent, <role> used instead`. PROVISIONAL. |
 
 The default text form of each type:
 
@@ -195,13 +196,15 @@ The `lightdm` target names its variables the same way, and adds `--theme-select-
 an image in the accent colour. The web engine of some greeter builds is too old for CSS `light-dark()`, so
 `tokens.css` states each scheme in a block of its own: the light scheme on `:root`, the dark scheme in a
 `prefers-color-scheme` media query, and both again on a `data-scheme` attribute that the greeter's scheme button
-sets. The page's icons are inline SVG, so the theme needs no font or image file. PROVISIONAL: the greeter keeps
-the scheme button's choice in `localStorage` under the key `greeter-scheme`.
+sets. The page's icons are inline SVG, so the theme needs no font or image file. The user's picture or initials
+are drawn in a square with the default corner radius, `metrics.radius.default`. The greeter keeps the scheme
+button's choice in `localStorage` under the key `greeter-scheme`.
 
 The `trilium` target sets the variables Trilium defines for a theme, under Trilium's own names, from variables
 named after the roles the same way, and writes rules by selector where Trilium has no variable. The dark scheme
-is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. PROVISIONAL: the
-schema has no role for a second, distinct badge colour, so the "execute" badge reads `accent.visited`.
+is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. The "execute"
+badge reads `vendor.trilium.badge-execute`, and `accent.visited` when the sheet has none. A card under the
+pointer and a text note's toolbar button with its dropdown open take the hover fill and `text.on-navigation-hover`.
 
 The `lmms` target is a Qt style sheet that also sets the colours LMMS exposes as `qproperty-*` declarations on
 its own widgets: the piano roll and song editor grids, the clips, the meters and the knobs. Piano keys are

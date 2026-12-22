@@ -69,7 +69,7 @@
     --theme-border-focus: #2563eb;
     --theme-accent-default: #2563eb;
     --theme-accent-focus-ring: rgba(37, 99, 235, 0.15);
-    --theme-accent-visited: #7c3aed;
+    --theme-vendor-trilium-badge-execute: #7c3aed;
     --theme-status-success: #047857;
     --theme-status-warning: #f59e0b;
     --theme-status-danger: #dc2626;
@@ -100,7 +100,7 @@
         --theme-border-focus: #60a5fa;
         --theme-accent-default: #60a5fa;
         --theme-accent-focus-ring: rgba(96, 165, 250, 0.28);
-        --theme-accent-visited: #a78bfa;
+        --theme-vendor-trilium-badge-execute: #a78bfa;
         --theme-status-success: #10b981;
         --theme-status-warning: #f59e0b;
         --theme-status-danger: #f87171;
@@ -446,7 +446,9 @@
     --badge-read-only-background-color: var(--theme-status-danger) !important;
     --badge-clipped-note-background-color: var(--theme-accent-default) !important;
     --badge-doc-url-background-color: var(--theme-accent-default) !important;
-    --badge-execute-background-color: var(--theme-accent-visited) !important;
+    /* The execute badge: the sheet's own vendor.trilium.badge-execute, or
+       accent.visited when the sheet has none. */
+    --badge-execute-background-color: var(--theme-vendor-trilium-badge-execute) !important;
     --badge-share-background-color: var(--theme-text-secondary) !important;
     --badge-snippet-background-color: var(--theme-text-secondary) !important;
     --badge-office-preview-background-color: var(--theme-text-secondary) !important;
@@ -793,6 +795,23 @@ span.fancytree-node.fancytree-active:hover {
 
 #left-pane span.fancytree-node .tree-item-button:hover {
     color: var(--theme-accent-default) !important;
+}
+
+/* A card that takes the hover fill under the pointer takes the text role
+   for it. Trilium has no variable for that text. A part of the card that
+   sets its own colour keeps it. */
+.tn-card-frame.tn-card-highlight-on-hover:hover,
+.tn-card-body .tn-card-section.tn-card-highlight-on-hover:hover,
+.tn-card-body .tn-card-adders > button.tn-card-adder.btn:hover,
+.note-list .note-book-card:hover {
+    color: var(--theme-text-on-navigation-hover) !important;
+}
+
+/* A text note's toolbar button with its dropdown open is drawn on the hover
+   fill; CKEditor writes the text of a button that is on in
+   --ck-color-button-on-color. */
+.ck.ck-toolbar .ck-button.ck-dropdown__button {
+    --ck-color-button-on-color: var(--theme-text-on-navigation-hover) !important;
 }
 
 /* A header inside a container that is already rounded takes no corners of

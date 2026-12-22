@@ -134,14 +134,14 @@ body {
 }
 
 /* The user's initials on the accent fill, or the user's picture when there
-   is one. */
+   is one, in a square with the default corner radius. */
 .avatar {
     display: grid;
     place-items: center;
     flex: none;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
+    border-radius: var(--theme-metrics-radius-default);
     background: var(--theme-accent-default);
     color: var(--theme-text-on-fill);
     font-size: var(--theme-font-size-h3);

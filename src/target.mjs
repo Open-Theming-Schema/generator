@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, render, TemplateError } from './template.mjs';
+import { parse, render, checkVendorReads, TemplateError } from './template.mjs';
 import { roleList, typed } from './sheet.mjs';
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
@@ -124,6 +124,18 @@ export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
       note(path, scheme, 'absent, its line left out');
       return undefined;
     },
+    // PROVISIONAL: a vendor token the sheet may give, else a schema role, resolved as get resolves it.
+    getOr(scheme, path, role) {
+      const found = sheet.lookup(scheme, path);
+      if (found) {
+        const want = sheet.roles[role]?.$type;
+        if (want && found.type !== want) throw new Error(`${path} is a ${found.type}, and ${role}, its fallback, a ${want}`);
+        note(path, scheme, 'sheet');
+        return { type: found.type, value: found.value };
+      }
+      note(path, scheme, `absent, ${role} used instead`);
+      return this.get(scheme, role);
+    },
     // [{ path, role (whether it is a schema role), from: { scheme: how } }], sorted by path.
     explain: () =>
       [...used.keys()].sort().map((path) => ({ path, role: path in sheet.roles, from: Object.fromEntries(used.get(path)) })),
@@ -136,13 +148,18 @@ export function buildTarget(target, sheet, schemes, view = sheetView(sheet)) {
   for (const s of schemes) if (!sheet.schemes.includes(s)) throw new TargetError(`the sheet has no ${s} scheme`);
   const cache = new Map();
   const parsed = (t) => {
-    if (!cache.has(t)) cache.set(t, parse(readFileSync(join(target.dir, t), 'utf8'), `${target.name}/${t}`));
+    if (!cache.has(t)) {
+      const parts = parse(readFileSync(join(target.dir, t), 'utf8'), `${target.name}/${t}`);
+      checkVendorReads(parts, target.name, sheet.roles);
+      cache.set(t, parts);
+    }
     return cache.get(t);
   };
   const out = [];
   const seen = new Map();
   for (const f of target.files) {
     const pathParts = parse(f.output, `${target.name}/target.json ${f.at}.output`);
+    checkVendorReads(pathParts, target.name, sheet.roles);
     for (const scheme of f.per === 'scheme' ? schemes : [null]) {
       const path = render(pathParts, view, scheme);
       const norm = normalize(path);
