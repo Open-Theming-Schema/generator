@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'no
 import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, render, checkReads, TemplateError, RELEASE } from './template.mjs';
-import { roleList, typed, SCHEMA_VERSIONS } from './sheet.mjs';
+import { roleList, SCHEMA_VERSIONS } from './sheet.mjs';
 import { GENERAL_KEYS, KEY, ReleaseError } from './release.mjs';
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
@@ -187,48 +187,22 @@ function checkReleaseReads(target, parts) {
   return parts;
 }
 
-// The shared defaults in templates/defaults.json, for one schema version: { path: { type, value } }.
-// Every entry must be an optional role of that version with no fallback, and not a colour.
-export const DEFAULTS = join(TEMPLATES, 'defaults.json');
-export function loadDefaults(version, file = DEFAULTS) {
-  let doc;
-  try {
-    doc = JSON.parse(readFileSync(file, 'utf8'));
-  } catch (e) {
-    throw new TargetError(`${file}: ${e.message}`);
-  }
-  if (doc.schema !== version) return {};
-  const roles = roleList(version);
-  const out = {};
-  for (const [path, value] of Object.entries(doc.defaults ?? {})) {
-    const role = roles[path];
-    const fail = (msg) => {
-      throw new TargetError(`${file}: ${path}: ${msg}`);
-    };
-    if (!role) fail(`not a role of schema ${version}`);
-    if (role.core) fail('a core role; a sheet must give it');
-    if (role.fallback) fail(`has the fallback ${role.fallback}, so it needs no default`);
-    if (role.$type === 'color') fail('a colour role; colours get no default');
-    try {
-      out[path] = { type: role.$type, value: typed(path, role.$type, value) };
-    } catch (e) {
-      fail(e.message);
-    }
-  }
-  return out;
-}
+// The shared defaults are read with the sheet, in sheet.mjs, so that an alias and a template reach a role the
+// same way.
+export { DEFAULTS, loadDefaults } from './sheet.mjs';
 
 // What a target reads from a sheet: the sheet's own value, then the role's fallback chain, then the shared
 // default. A vendor token the target's manifest declares is read the same way, its declared fallback first in
 // its chain. Records where each value came from, for `otheme build --explain`.
-export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
+export function sheetView(sheet) {
   const used = new Map();
   const vendor = {};
   const note = (path, scheme, how) => {
     if (!used.has(path)) used.set(path, new Map());
     used.get(path).set(scheme, how);
   };
-  // The value of a path, or of the first path of its fallback chain that has one: { type, value, how }.
+  // The value of a path, or of the first path of its fallback chain that has one, or the shared default:
+  // { type, value, how }.
   const resolve = (scheme, path) => {
     const decl = vendor[path];
     const own = sheet.get(scheme, path);
@@ -238,12 +212,10 @@ export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
     }
     const start = decl ? decl.fallback : path;
     const found = sheet.lookup(scheme, start);
-    if (found) {
-      const via = found.from === 'fallback' ? found.via : decl ? start : null;
-      return { type: found.type, value: found.value, how: via ? `fallback ${via}` : 'sheet' };
-    }
-    if (defaults[start]) return { ...defaults[start], how: 'default' };
-    return undefined;
+    if (!found) return undefined;
+    if (found.from === 'default') return { type: found.type, value: found.value, how: 'default' };
+    const via = found.from === 'fallback' ? found.via : decl ? start : null;
+    return { type: found.type, value: found.value, how: via ? `fallback ${via}` : 'sheet' };
   };
   return {
     name: sheet.name,

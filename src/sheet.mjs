@@ -5,7 +5,9 @@
 // combines its sources in resolutionOrder for one scheme, merges them token by token, gives each token
 // the $type of its nearest group, resolves every {group.token} alias, and checks each value against its
 // type. Every token is exposed by its dotted path: schema roles, the vendor group and a style's own tokens.
-// lookup() also follows an optional role's fallback chain, from the schema's role list in roles/.
+// An optional role the sheet leaves out is reached through its fallback chain, from the schema's role list in
+// roles/, and then the generator's shared default in templates/defaults.json. An alias and lookup() reach a
+// role the same way.
 
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -13,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 export const SCHEMA_VERSIONS = ['0.1'];
 const MARKER = 'org.open-theming-schema';
-const ROLES = join(dirname(fileURLToPath(import.meta.url)), '..', 'roles');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ROLES = join(ROOT, 'roles');
 
 const isObject = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const isToken = (x) => isObject(x) && '$value' in x;
@@ -108,32 +111,88 @@ export function typed(path, type, value) {
   }
 }
 
-// Resolves aliases in a flat map. Throws on a missing target, a type mismatch or a cycle.
-function resolveAll(flat) {
-  const done = {};
+// The shared defaults in templates/defaults.json, for one schema version: { path: { type, value } }.
+// Every entry must be an optional role of that version with no fallback, and not a colour.
+export const DEFAULTS = join(ROOT, 'templates', 'defaults.json');
+export function loadDefaults(version, file = DEFAULTS) {
+  let doc;
+  try {
+    doc = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new SheetError(`${file}: ${e.message}`);
+  }
+  if (doc.schema !== version) return {};
+  const roles = roleList(version);
+  const out = {};
+  for (const [path, value] of Object.entries(doc.defaults ?? {})) {
+    const role = roles[path];
+    const fail = (msg) => {
+      throw new SheetError(`${file}: ${path}: ${msg}`);
+    };
+    if (!role) fail(`not a role of schema ${version}`);
+    if (role.core) fail('a core role; a sheet must give it');
+    if (role.fallback) fail(`has the fallback ${role.fallback}, so it needs no default`);
+    if (role.$type === 'color') fail('a colour role; colours get no default');
+    try {
+      out[path] = { type: role.$type, value: typed(path, role.$type, value) };
+    } catch (e) {
+      fail(e.message);
+    }
+  }
+  return out;
+}
+
+// Resolves the aliases in a flat map, for one scheme. Returns { own, reach }: `own` is { path: { type, value } }
+// for every token the sheet gives, and reach(path) is the value a reader takes for a path (see lookup below).
+// An alias reaches its target with reach() too, so an alias to an optional role the sheet leaves out takes
+// that role's fallback or default. Throws on a missing target, a type mismatch or a cycle, fallbacks included.
+function resolveAll(flat, roles, defaults) {
+  const own = {};
   const walk = (path, trail) => {
-    if (path in done) return done[path];
+    if (path in own) return own[path];
     if (trail.includes(path)) throw new SheetError(`alias cycle: ${[...trail, path].join(' -> ')}`);
     const tok = flat[path];
-    if (!tok) throw new SheetError(`${trail.at(-1)}: alias target ${path} does not exist`);
     const target = aliasOf(tok.value);
     let res;
     if (target) {
-      const to = walk(target, [...trail, path]);
+      const to = reach(target, [...trail, path]);
+      if (!to) {
+        throw new SheetError(
+          target in roles
+            ? `${path}: alias target ${target} is a role the sheet leaves out, and no fallback or default gives it a value`
+            : `${path}: alias target ${target} does not exist`,
+        );
+      }
       if (to.type !== tok.type) throw new SheetError(`${path} (${tok.type}) aliases ${target} (${to.type})`);
       res = { type: tok.type, value: to.value };
     } else {
       res = { type: tok.type, value: typed(path, tok.type, tok.value) };
     }
-    done[path] = res;
+    own[path] = res;
     return res;
   };
+  // The sheet's value of a path; else, for an optional role, the first value along its fallback chain; else the
+  // shared default of the role the chain ends at. `trail` is the chain of tokens being resolved, for cycles.
+  const reach = (path, trail = []) => {
+    for (let at = path, steps = trail; ; ) {
+      if (at in flat) {
+        const res = walk(at, steps);
+        return at === path ? { ...res, from: 'sheet' } : { ...res, from: 'fallback', via: at };
+      }
+      if (steps.includes(at)) throw new SheetError(`alias cycle: ${[...steps, at].join(' -> ')}`);
+      const next = roles[at]?.fallback;
+      if (!next) return defaults[at] ? { ...defaults[at], from: 'default' } : undefined;
+      steps = [...steps, at];
+      at = next;
+    }
+  };
   for (const p of Object.keys(flat)) walk(p, []);
-  return done;
+  return { own, reach };
 }
 
-// Reads a sheet from a parsed object. `label` names it in errors, usually the file name.
-export function readSheet(doc, label = 'the sheet') {
+// Reads a sheet from a parsed object. `label` names it in errors, usually the file name. `defaults` are the
+// shared defaults, { path: { type, value } }; left out, those of templates/defaults.json.
+export function readSheet(doc, label = 'the sheet', { defaults } = {}) {
   if (!isObject(doc)) throw new SheetError(`${label}: not a JSON object`);
   const version = doc.sets?.base?.$extensions?.[MARKER]?.schema;
   if (version === undefined) {
@@ -147,6 +206,7 @@ export function readSheet(doc, label = 'the sheet') {
     );
   }
   const roles = roleList(version);
+  defaults ??= loadDefaults(version);
   if (typeof doc.name !== 'string' || doc.name === '') throw new SheetError(`${label}: the sheet has no name`);
   const scheme = doc.modifiers?.scheme;
   if (!isObject(scheme?.contexts)) throw new SheetError(`${label}: the sheet has no modifiers.scheme.contexts`);
@@ -176,13 +236,13 @@ export function readSheet(doc, label = 'the sheet') {
   };
 
   const cache = new Map();
-  const tokens = (name) => {
+  const resolved = (name) => {
     if (!schemes.includes(name)) throw new SheetError(`${label}: the sheet has no ${name} scheme`);
     if (!cache.has(name)) {
       let tree = {};
       for (const src of sourcesFor(name)) tree = merge(tree, src);
       try {
-        cache.set(name, resolveAll(flatten(tree, undefined, '', {})));
+        cache.set(name, resolveAll(flatten(tree, undefined, '', {}), roles, defaults));
       } catch (e) {
         if (e instanceof SheetError) throw new SheetError(`${label} (${name}): ${e.message}`);
         throw e;
@@ -190,21 +250,20 @@ export function readSheet(doc, label = 'the sheet') {
     }
     return cache.get(name);
   };
+  const tokens = (name) => resolved(name).own;
 
-  // One token in one scheme as the spec's reader sees it: the sheet's own value, or, for an optional role
-  // the sheet leaves out, the value of its fallback chain (spec section 3.3). Returns { type, value, from }
-  // with from 'sheet' or 'fallback', and for a fallback `via`, the role the value was taken from; or
-  // undefined.
+  // One token in one scheme as the spec's reader sees it: the sheet's own value; or, for an optional role the
+  // sheet leaves out, the value of its fallback chain (spec section 3.3); or the shared default. Returns
+  // { type, value, from } with from 'sheet', 'fallback' or 'default', and for a fallback `via`, the role the
+  // value was taken from; or undefined.
   const lookup = (name, path) => {
-    const all = tokens(name);
-    if (all[path]) return { ...all[path], from: 'sheet' };
-    for (let role = roles[path], seen = [path]; role?.fallback; role = roles[role.fallback]) {
-      if (seen.includes(role.fallback)) throw new SheetError(`roles/${version}.json: fallback cycle at ${role.fallback}`);
-      seen.push(role.fallback);
-      const tok = all[role.fallback];
-      if (tok) return { ...tok, from: 'fallback', via: role.fallback };
+    const { reach } = resolved(name);
+    try {
+      return reach(path);
+    } catch (e) {
+      if (e instanceof SheetError) throw new SheetError(`${label} (${name}): ${path}: ${e.message}`);
+      throw e;
     }
-    return undefined;
   };
 
   return {
