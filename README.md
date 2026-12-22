@@ -124,6 +124,7 @@ templates/<name>/
 | `outputLicense` | The licence of the files the target writes, as an SPDX identifier. |
 | `needs` | External inputs the target needs beyond the sheet, such as icon files. Optional. PROVISIONAL: no target needs one yet, so a target that lists any is refused. |
 | `release` | The release values the target reads, each with its generic value: `author`, `description` and `license` from the general part, and under `target` the keys of the target's own part. A generic value is a template, which can hold `{{ $style }}`, or `null` for none. Optional. PROVISIONAL. |
+| `vendor` | The tokens of the target's own vendor sub-group that a style can set, each by its key, with the token's path `vendor.<target name>.<key>`. Each is written as an optional role is in the schema's role list: `$type`, `fallback` (a schema role of the same type) and `description`, all three required. Optional. |
 | `files` | The files to write, in order. |
 
 Each entry of `files` has:
@@ -158,7 +159,6 @@ Template files start with their licence in comment placeholders, which write not
 | `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
 | `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path or a release value can be optional. PROVISIONAL. |
 | `{{ $release.<key> }}`, `{{ $release.target.<key> }}` | A value of the release file's general part, or of the current target's part, or else the target's generic value. The target's manifest must declare the key. With `?`, as `{{ $release.target.id? }}`, the line is left out when there is no value; without it, no value is an error. PROVISIONAL. |
-| `{{ vendor.<target>.<token> or <role> }}`, with filters after it | The vendor token when the sheet gives it; otherwise the role, resolved as any role is (the sheet, its fallback, the shared default). The vendor token must be in the target's own sub-group, `vendor.<target name>.`, and the path after `or` must be a schema role. A target that reads a vendor token without `or` is refused. `--explain` lists the vendor token as `sheet`, or as `absent, <role> used instead`. PROVISIONAL. |
 
 The default text form of each type:
 
@@ -196,7 +196,15 @@ An opacity is a number from 0 to 1. The `at` filter takes the colours at the pre
 
 An unknown path, an unknown filter, a filter given the wrong type or wrong arguments, and an unclosed block are
 errors. Each names the template, the line and the placeholder, such as
-`qt/style.qss:12: unknown token path accent.nope, in {{ accent.nope }}`.
+`qt/style.qss:12: unknown filter nope, in {{ accent.default | nope }}`.
+
+A target's templates read schema roles and the vendor tokens its manifest declares, and nothing else. A
+declared vendor token is read by its path, `{{ vendor.trilium.badge-execute }}`, and resolved as an optional
+role is: the sheet's value, else its fallback, resolved the normal way (the sheet, the role's own fallback, the
+shared default). A sheet's value of another type than the declared one is an error. `--explain` lists it as
+`sheet`, or as `fallback <role>`, naming the role the value came from. Building a target fails when a
+template reads a token that is neither, such as a style's own token or another program's vendor token, or
+names a vendor token as the background of `at ... over`, which takes a schema role.
 
 ## Targets
 
@@ -243,7 +251,8 @@ button's choice in `localStorage` under the key `greeter-scheme`.
 The `trilium` target sets the variables Trilium defines for a theme, under Trilium's own names, from variables
 named after the roles the same way, and writes rules by selector where Trilium has no variable. The dark scheme
 is a `prefers-color-scheme` media query, the one on which Trilium's `next` base changes scheme. The "execute"
-badge reads `vendor.trilium.badge-execute`, and `accent.visited` when the sheet has none. A card under the
+badge reads `vendor.trilium.badge-execute`, and `accent.visited` when the sheet has none. The target's manifest
+lists the vendor tokens a style can set for Trilium, under `vendor`. A card under the
 pointer and a text note's toolbar button with its dropdown open take the hover fill and `text.on-navigation-hover`.
 
 The `lmms` target is a Qt style sheet that also sets the colours LMMS exposes as `qproperty-*` declarations on

@@ -7,15 +7,17 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, render, checkVendorReads, TemplateError, RELEASE } from './template.mjs';
-import { roleList, typed } from './sheet.mjs';
+import { parse, render, checkReads, TemplateError, RELEASE } from './template.mjs';
+import { roleList, typed, SCHEMA_VERSIONS } from './sheet.mjs';
 import { GENERAL_KEYS, KEY, ReleaseError } from './release.mjs';
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
 
 export class TargetError extends Error {}
 
-const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'release', 'files'];
+const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'release', 'vendor', 'files'];
+const VENDOR_FIELDS = ['$type', 'fallback', 'description'];
+const VENDOR_KEY = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
 const FILE_FIELDS = ['template', 'output', 'per', 'schemes', 'with'];
 const SCHEME = /^[a-z][a-z0-9-]*$/;
 
@@ -49,6 +51,7 @@ export function loadTarget(dir) {
   // PROVISIONAL: no target reads external inputs yet, so a target that needs one is refused.
   if (needs.length) fail(`this target needs ${needs.join(', ')}, and this version of the generator supplies no external inputs`);
   const release = checkReleaseField(m.release ?? {}, fail);
+  const vendor = checkVendorField(m.name, m.vendor ?? {}, fail);
   if (!Array.isArray(m.files) || m.files.length === 0) fail('files must be a non-empty list');
   const files = m.files.map((f, i) => {
     const at = `files[${i}]`;
@@ -79,7 +82,32 @@ export function loadTarget(dir) {
     if (only && per !== 'scheme') fail(`${at}: schemes is for a file written per scheme`);
     return { templates, output: f.output, per, only, with: list('with'), at };
   });
-  return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, release, files };
+  return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, release, vendor, files };
+}
+
+// The manifest's `vendor` field: the tokens of the target's own vendor sub-group that a style may set, each
+// written as an optional role is in the schema's role list, with a `$type`, a `fallback` (a schema role of the
+// same type in every schema version the generator reads) and a `description`. Returns
+// { 'vendor.<target name>.<key>': { type, fallback, description } }.
+function checkVendorField(target, v, fail) {
+  if (v === null || typeof v !== 'object' || Array.isArray(v)) fail('vendor must be an object');
+  const out = {};
+  for (const [key, d] of Object.entries(v)) {
+    const at = `vendor.${key}`;
+    if (!VENDOR_KEY.test(key)) fail(`${at}: ${key} is not a token name`);
+    if (d === null || typeof d !== 'object' || Array.isArray(d)) fail(`${at} must be an object`);
+    for (const k of Object.keys(d)) if (!VENDOR_FIELDS.includes(k)) fail(`${at}: unknown field ${k}`);
+    for (const k of VENDOR_FIELDS) {
+      if (typeof d[k] !== 'string' || d[k] === '') fail(`${at}: ${k} is required and must be a non-empty string`);
+    }
+    for (const version of SCHEMA_VERSIONS) {
+      const role = roleList(version)[d.fallback];
+      if (!role) fail(`${at}: its fallback ${d.fallback} is not a role of schema ${version}`);
+      if (role.$type !== d.$type) fail(`${at} is a ${d.$type}, and its fallback ${d.fallback} a ${role.$type}`);
+    }
+    out[`vendor.${target}.${key}`] = { type: d.$type, fallback: d.fallback, description: d.description };
+  }
+  return out;
 }
 
 // PROVISIONAL: the manifest's `release` field names the release values the target reads, each with its
@@ -191,45 +219,58 @@ export function loadDefaults(version, file = DEFAULTS) {
 }
 
 // What a target reads from a sheet: the sheet's own value, then the role's fallback chain, then the shared
-// default. Records where each value came from, for `otheme build --explain`.
+// default. A vendor token the target's manifest declares is read the same way, its declared fallback first in
+// its chain. Records where each value came from, for `otheme build --explain`.
 export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
   const used = new Map();
+  const vendor = {};
   const note = (path, scheme, how) => {
     if (!used.has(path)) used.set(path, new Map());
     used.get(path).set(scheme, how);
+  };
+  // The value of a path, or of the first path of its fallback chain that has one: { type, value, how }.
+  const resolve = (scheme, path) => {
+    const decl = vendor[path];
+    const own = sheet.get(scheme, path);
+    if (decl && own) {
+      if (own.type !== decl.type) throw new Error(`${path} is a ${own.type} in the sheet, and the target declares it a ${decl.type}`);
+      return { ...own, how: 'sheet' };
+    }
+    const start = decl ? decl.fallback : path;
+    const found = sheet.lookup(scheme, start);
+    if (found) {
+      const via = found.from === 'fallback' ? found.via : decl ? start : null;
+      return { type: found.type, value: found.value, how: via ? `fallback ${via}` : 'sheet' };
+    }
+    if (defaults[start]) return { ...defaults[start], how: 'default' };
+    return undefined;
   };
   return {
     name: sheet.name,
     schemes: sheet.schemes,
     defaultScheme: sheet.defaultScheme,
+    // The vendor tokens a target's manifest declares: { path: { type, fallback } }.
+    declare(tokens) {
+      Object.assign(vendor, tokens);
+    },
     get(scheme, path) {
-      const found = sheet.lookup(scheme, path);
+      const found = resolve(scheme, path);
       if (found) {
-        note(path, scheme, found.from === 'fallback' ? `fallback ${found.via}` : 'sheet');
+        note(path, scheme, found.how);
         return { type: found.type, value: found.value };
-      }
-      if (defaults[path]) {
-        note(path, scheme, 'default');
-        return defaults[path];
       }
       note(path, scheme, 'absent, its line left out');
       return undefined;
     },
-    // PROVISIONAL: a vendor token the sheet may give, else a schema role, resolved as get resolves it.
-    getOr(scheme, path, role) {
-      const found = sheet.lookup(scheme, path);
-      if (found) {
-        const want = sheet.roles[role]?.$type;
-        if (want && found.type !== want) throw new Error(`${path} is a ${found.type}, and ${role}, its fallback, a ${want}`);
-        note(path, scheme, 'sheet');
-        return { type: found.type, value: found.value };
-      }
-      note(path, scheme, `absent, ${role} used instead`);
-      return this.get(scheme, role);
-    },
-    // [{ path, role (whether it is a schema role), from: { scheme: how } }], sorted by path.
+    // [{ path, role (whether it is a schema role), vendor (whether it is a declared vendor token), from: { scheme: how } }],
+    // sorted by path.
     explain: () =>
-      [...used.keys()].sort().map((path) => ({ path, role: path in sheet.roles, from: Object.fromEntries(used.get(path)) })),
+      [...used.keys()].sort().map((path) => ({
+        path,
+        role: path in sheet.roles,
+        vendor: path in vendor,
+        from: Object.fromEntries(used.get(path)),
+      })),
   };
 }
 
@@ -239,11 +280,12 @@ export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
 export function buildTarget(target, sheet, schemes, view = sheetView(sheet), release = null) {
   for (const s of schemes) if (!sheet.schemes.includes(s)) throw new TargetError(`the sheet has no ${s} scheme`);
   const values = releaseFor(target, release, view);
+  view.declare(target.vendor);
   const cache = new Map();
   const parsed = (t) => {
     if (!cache.has(t)) {
       const parts = parse(readFileSync(join(target.dir, t), 'utf8'), `${target.name}/${t}`);
-      checkVendorReads(parts, target.name, sheet.roles);
+      checkReads(parts, target.name, sheet.roles, target.vendor);
       cache.set(t, checkReleaseReads(target, parts));
     }
     return cache.get(t);
@@ -252,7 +294,7 @@ export function buildTarget(target, sheet, schemes, view = sheetView(sheet), rel
   const seen = new Map();
   for (const f of target.files) {
     const pathParts = checkReleaseReads(target, parse(f.output, `${target.name}/target.json ${f.at}.output`));
-    checkVendorReads(pathParts, target.name, sheet.roles);
+    checkReads(pathParts, target.name, sheet.roles, target.vendor);
     for (const scheme of schemesFor(f, schemes)) {
       const path = render(pathParts, view, scheme, values);
       const norm = normalize(path);

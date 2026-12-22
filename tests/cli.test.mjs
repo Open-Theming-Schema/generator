@@ -62,7 +62,7 @@ test('a template error writes nothing and names the template, line and placehold
   });
   const res = run('build', '--sheet', halon, '--target', tgt, '--out', out);
   assert.equal(res.status, 1);
-  assert.match(res.stderr, /demo\/b\.css:2: unknown token path accent\.nope, in \{\{ accent\.nope \}\}/);
+  assert.match(res.stderr, /demo\/b\.css:2: accent\.nope is not a schema role; a target reads schema roles and the vendor tokens its manifest declares, in \{\{ accent\.nope \}\}/);
   assert.throws(() => readdirSync(out), /ENOENT/);
 });
 

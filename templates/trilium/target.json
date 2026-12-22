@@ -3,6 +3,13 @@
   "description": "A theme for Trilium Notes, on Trilium's \"next\" theme base: one style sheet, holding both schemes, to paste into a CSS code note labelled #appThemeBase=next and #appTheme=<the style's name>.",
   "outputLicense": "MIT",
   "needs": [],
+  "vendor": {
+    "badge-execute": {
+      "$type": "color",
+      "fallback": "accent.visited",
+      "description": "The fill of the badge that runs a script or SQL note."
+    }
+  },
   "files": [
     { "template": "theme.css", "output": "{{ $style | dashed }}.css", "per": "build" }
   ]
