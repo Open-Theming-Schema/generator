@@ -43,13 +43,18 @@ this repository. A style supplies only its sheet.
 Turned down: each style bringing its own templates, because nothing would be shared. Overrides of parts of a
 template, because they are a second mechanism to keep stable and they break quietly when a template changes.
 
-## A target reads schema roles, and its own vendor sub-group with a role to fall back to
+## A target reads schema roles and the vendor tokens its manifest declares
 
-A target reads schema roles. It may also read its own program's sub-group of the `vendor` group,
-`vendor.<target name>.`, always with a schema role to fall back to, written
-`{{ vendor.<target name>.<token> or <role> }}`. The engine refuses a vendor token in another sub-group, a
-vendor token without `or`, and a path after `or` that is not a schema role. A test fails if a target reads a
-style's own token or another program's vendor sub-group.
+A target reads schema roles, and the vendor tokens of its own program that its manifest declares, in the
+`vendor` field of `target.json`. Each declared token has a schema role as its fallback, in the form the schema
+uses for an optional role: a `$type`, a `fallback` and a `description`. The engine resolves it as it resolves
+an optional role. It refuses a template that reads any other token, such as a style's own token or another
+program's vendor token, a fallback that is not a schema role of the same type, and a sheet's value of another
+type than the declared one. Tests check each of these.
+
+Turned down: an "or else" form in templates, because the fallback would be repeated at each use, and the
+tokens a style can set would be listed nowhere. A token file of the target's that the sheet overrides,
+because it is a second fallback mechanism beside the schema's.
 
 ## Release facts are kept in a release file beside the sheet
 

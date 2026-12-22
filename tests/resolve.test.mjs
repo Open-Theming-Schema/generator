@@ -116,9 +116,10 @@ for (const name of TARGETS) {
     const roles = roleList('0.1');
     for (const u of used) {
       if (u.path.startsWith('vendor.')) {
-        // Its own vendor sub-group only, read with or: the core-only sheet gives none, so the role is used.
+        // Only a vendor token its own manifest declares: the core-only sheet gives none, so its fallback is used.
         assert.ok(u.path.startsWith(`vendor.${name}.`), `${name} reads ${u.path}, another program's vendor token`);
-        for (const how of Object.values(u.from)) assert.match(how, /^absent, [a-z0-9.-]+ used instead$/, u.path);
+        assert.ok(u.vendor, `${name} reads ${u.path}, which its manifest does not declare`);
+        for (const how of Object.values(u.from)) assert.match(how, /^(fallback [a-z0-9.-]+|default)$/, u.path);
         continue;
       }
       assert.ok(u.role, `${name} reads ${u.path}, which is not a schema role`);
@@ -223,8 +224,7 @@ test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallback
 
   // The fallback: white-blue gives no vendor.trilium.badge-execute, so the execute badge reads
   // accent.visited, which white-blue leaves to accent.default.
-  assert.equal(sources(trilium.used)['vendor.trilium.badge-execute'], 'absent, accent.visited used instead');
-  assert.equal(sources(trilium.used)['accent.visited'], 'fallback accent.default');
+  assert.equal(sources(trilium.used)['vendor.trilium.badge-execute'], 'fallback accent.default');
   assert.match(css, /--badge-execute-background-color: var\(--theme-vendor-trilium-badge-execute\) !important;/);
   // The shared defaults: spacing and corners, which white-blue does not give.
   for (const path of ['metrics.space.1', 'metrics.radius.small']) assert.equal(sources(trilium.used)[path], 'default', path);

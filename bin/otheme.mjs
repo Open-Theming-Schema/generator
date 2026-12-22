@@ -81,10 +81,11 @@ export function main(argv) {
 // PROVISIONAL: the option's name and this format.
 export function explainText(name, used) {
   const width = Math.max(...used.map((u) => u.path.length));
-  const lines = used.map(({ path, role, from }) => {
+  const lines = used.map(({ path, role, vendor, from }) => {
     const hows = [...new Set(Object.values(from))];
     const how = hows.length === 1 ? hows[0] : Object.entries(from).map(([s, h]) => `${s}: ${h}`).join('; ');
-    return `  ${path.padEnd(width)}  ${how}${role ? '' : ' (not a schema role)'}`;
+    const kind = role ? '' : vendor ? ' (a vendor token the target declares)' : ' (not a schema role)';
+    return `  ${path.padEnd(width)}  ${how}${kind}`;
   });
   return [`${name}: the tokens it used, and where each value came from`, ...lines].join('\n');
 }
