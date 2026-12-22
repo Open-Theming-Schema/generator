@@ -4,29 +4,29 @@
 {{! base00 to base07 run from the background to the strongest text: the content surface, the secondary }}
 {{! surface (status bars, the current line), the selected row, the tertiary text (comments), then the }}
 {{! secondary, body and heading text; heading text is also base07, as the schema has nothing stronger. }}
-{{! base08 to base0F are the accent colours, read from core roles so every sheet gives all sixteen: red }}
-{{! the danger colour, orange the warning fill, yellow the warning text, green success, cyan info, blue }}
-{{! the accent, magenta the visited accent; base0F, a dark red or brown, has no role of its own and repeats }}
-{{! the danger colour. }}
+{{! base08 to base0F are the colours: red, green, yellow, blue, magenta and cyan are the terminal colours, }}
+{{! which every sheet gives through their fallbacks; orange is the warning fill; base0F, a dark red or brown, }}
+{{! has no role of its own and repeats the red. Every slot is drawn at full opacity over the content }}
+{{! surface, so a translucent colour is written as the opaque colour it shows there. }}
 system: "base16"
 name: "{{ $style | json }}{{#scheme dark}} Dark{{/scheme}}"
 author: "{{ $release.author | json }}"
 description: "{{ $style | json }} {{ $scheme }} scheme, built from its token sheet"
 variant: "{{ $scheme }}"
 palette:
-  base00: "{{ surface.default | hex }}"
-  base01: "{{ surface.secondary | hex }}"
-  base02: "{{ surface.selected | hex }}"
-  base03: "{{ text.tertiary | hex }}"
-  base04: "{{ text.secondary | hex }}"
-  base05: "{{ text.body | hex }}"
-  base06: "{{ text.heading | hex }}"
-  base07: "{{ text.heading | hex }}"
-  base08: "{{ status.danger | hex }}"
-  base09: "{{ status.warning | hex }}"
-  base0A: "{{ status.warning-text | hex }}"
-  base0B: "{{ status.success | hex }}"
-  base0C: "{{ status.info | hex }}"
-  base0D: "{{ accent.default | hex }}"
-  base0E: "{{ accent.visited | hex }}"
-  base0F: "{{ status.danger | hex }}"
+  base00: "{{ surface.default | at 1 over surface.default | hex }}"
+  base01: "{{ surface.secondary | at 1 over surface.default | hex }}"
+  base02: "{{ surface.selected | at 1 over surface.default | hex }}"
+  base03: "{{ text.tertiary | at 1 over surface.default | hex }}"
+  base04: "{{ text.secondary | at 1 over surface.default | hex }}"
+  base05: "{{ text.body | at 1 over surface.default | hex }}"
+  base06: "{{ text.heading | at 1 over surface.default | hex }}"
+  base07: "{{ text.heading | at 1 over surface.default | hex }}"
+  base08: "{{ terminal.red | at 1 over surface.default | hex }}"
+  base09: "{{ status.warning | at 1 over surface.default | hex }}"
+  base0A: "{{ terminal.yellow | at 1 over surface.default | hex }}"
+  base0B: "{{ terminal.green | at 1 over surface.default | hex }}"
+  base0C: "{{ terminal.cyan | at 1 over surface.default | hex }}"
+  base0D: "{{ terminal.blue | at 1 over surface.default | hex }}"
+  base0E: "{{ terminal.magenta | at 1 over surface.default | hex }}"
+  base0F: "{{ terminal.red | at 1 over surface.default | hex }}"
