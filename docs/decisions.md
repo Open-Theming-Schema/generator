@@ -75,6 +75,9 @@ A role is looked up in this order:
 
 If none gives a value, the build stops with an error that names the template, the line and the placeholder.
 
+An alias in the sheet to a role the sheet leaves out is resolved in the same order, so a template and an
+alias always get the same value for a role.
+
 There is one set of defaults for every target, so two targets cannot disagree about a missing size. The
 defaults cover sizes, text sizes and font lists. No colour has a default: a colour the sheet does not give and
 that has no fallback is left out, and a line that needs it is written with the optional form `{{ path? }}`.

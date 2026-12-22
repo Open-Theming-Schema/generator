@@ -48,7 +48,8 @@ text at `sets.base.$extensions["org.open-theming-schema"].schema`. A sheet of a 
 read is refused, with a message that says so. For each scheme, the reader takes the sources in
 `resolutionOrder`, merges them token by token, gives each token the `$type` of its nearest group, resolves every
 `{group.token}` alias (an alias to a token of another type, a missing target or a cycle is an error), and checks
-each value against its type.
+each value against its type. An alias to an optional role the sheet leaves out resolves as that role does when
+a template asks for it (see below).
 
 Every token is then available by its dotted path: the schema's roles (`surface.default`), the reserved vendor
 group (`vendor.<program>.<token>`), and a style's own extra tokens.
@@ -57,7 +58,8 @@ group (`vendor.<program>.<token>`), and a style's own extra tokens.
 
 A sheet must give every core role. It may leave out an optional role. The generator carries the schema's role
 list for each version it reads, in [`roles/`](roles/), so it knows which roles are optional and which role each
-one falls back to. When a template asks for a role, the value comes from the first of these that has one:
+one falls back to. When a template asks for a role, or an alias in the sheet names one, the value comes from the
+first of these that has one:
 
 1. The sheet's own value.
 2. The role's fallback chain, as the schema's spec says (section 3.3): `surface.selected` falls back to
@@ -65,7 +67,9 @@ one falls back to. When a template asks for a role, the value comes from the fir
    A chain always ends at a core role.
 3. The generator's shared default, in [`templates/defaults.json`](templates/defaults.json).
 
-If none has a value, the build fails with the usual `unknown token path` error.
+If none has a value, the build fails: for a template, with the usual `unknown token path` error; for an alias,
+with an error that names the alias and the role. A cycle through fallbacks, such as `accent.default` aliasing
+`accent.visited` in a sheet that leaves `accent.visited` out, is reported as an alias cycle.
 
 The shared defaults are for optional roles with no fallback, such as the metrics and the font sizes. The
 generator owns the shape of its targets, so it holds one set of defaults, used by every target, and two targets

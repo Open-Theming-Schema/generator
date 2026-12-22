@@ -69,7 +69,8 @@ test('an optional role the sheet leaves out takes its fallback; the sheet\'s own
   assert.deepEqual(s.lookup('light', 'surface.selected'), { ...s.get('light', 'surface.navigation-hover'), from: 'fallback', via: 'surface.navigation-hover' });
   assert.equal(s.lookup('light', 'accent.visited').from, 'sheet');
   assert.equal(s.get('light', 'surface.selected'), undefined, 'get reads only what the sheet gives');
-  assert.equal(s.lookup('light', 'metrics.row.height'), undefined, 'no fallback and not given');
+  assert.equal(s.lookup('light', 'metrics.row.height').from, 'default', 'no fallback and not given: the shared default');
+  assert.equal(s.lookup('light', 'syntax.type'), undefined, 'a colour with no fallback and not given');
 });
 
 test('the shared defaults: only optional roles with no fallback, no colours, values of the role\'s type', () => {
@@ -98,6 +99,67 @@ test('the shared defaults: only optional roles with no fallback, no colours, val
     rmSync(dir, { recursive: true, force: true });
   }
   assert.ok(DEFAULTS.endsWith(join('templates', 'defaults.json')));
+});
+
+// The White-blue example sheet with extra base tokens laid over it.
+const whiteBlueWith = (extra) => {
+  const doc = JSON.parse(readFileSync(join(fixtures, 'schema-examples', 'white-blue.otheme.json'), 'utf8'));
+  doc.sets.base.sources.push(extra);
+  return readSheet(doc, 'white-blue');
+};
+const colourAlias = (key, target) => ({ vendor: { demo: { [key]: { $type: 'color', $value: `{${target}}` } } } });
+
+test('white-blue: an alias to an optional role the sheet leaves out takes the role\'s fallback, in each scheme', () => {
+  const s = whiteBlueWith(colourAlias('tint', 'accent.visited'));
+  for (const scheme of ['light', 'dark']) {
+    assert.equal(s.get(scheme, 'accent.visited'), undefined, 'white-blue gives no accent.visited');
+    const { type, value } = s.lookup(scheme, 'accent.visited');
+    assert.deepEqual(s.get(scheme, 'vendor.demo.tint'), { type, value }, scheme);
+    assert.deepEqual(s.get(scheme, 'vendor.demo.tint'), s.get(scheme, 'accent.default'), scheme);
+  }
+});
+
+test('white-blue: an alias follows a fallback chain whose next role is also left out', () => {
+  // terminal.magenta falls back to accent.visited, which falls back to accent.default.
+  const s = whiteBlueWith(colourAlias('tint', 'terminal.magenta'));
+  for (const scheme of ['light', 'dark']) {
+    assert.equal(s.lookup(scheme, 'terminal.magenta').via, 'accent.default', scheme);
+    assert.deepEqual(s.get(scheme, 'vendor.demo.tint'), s.get(scheme, 'accent.default'), scheme);
+  }
+});
+
+test('white-blue: an alias to an optional role with no fallback takes the shared default; a colour gets none', () => {
+  const s = whiteBlueWith({ vendor: { demo: { gap: { $type: 'dimension', $value: '{metrics.space.4}' } } } });
+  assert.deepEqual(s.get('light', 'vendor.demo.gap'), loadDefaults('0.1')['metrics.space.4']);
+  assert.throws(
+    () => whiteBlueWith(colourAlias('tint', 'syntax.type')).tokens('light'),
+    /vendor\.demo\.tint: alias target syntax\.type is a role the sheet leaves out, and no fallback or default gives it a value/,
+  );
+});
+
+test('an alias to a path that is neither in the sheet nor a schema role is still an error', () => {
+  assert.throws(
+    () => whiteBlueWith(colourAlias('tint', 'accent.nowhere')).tokens('light'),
+    /white-blue \(light\): vendor\.demo\.tint: alias target accent\.nowhere does not exist/,
+  );
+});
+
+test('an alias cycle through a fallback is still an error', () => {
+  // accent.visited is left out and falls back to accent.default, which aliases it.
+  const doc = JSON.parse(readFileSync(join(fixtures, 'schema-examples', 'white-blue.otheme.json'), 'utf8'));
+  doc.sets.base.sources[0].accent.default.$value = '{accent.visited}';
+  assert.throws(() => readSheet(doc).tokens('light'), /alias cycle: (.* -> )?accent\.default -> accent\.visited -> accent\.default$/);
+});
+
+test('a target reads a vendor token that aliases a left-out role, and --explain names the sheet', () => {
+  const s = whiteBlueWith(colourAlias('tint', 'accent.visited'));
+  const view = sheetView(s);
+  assert.deepEqual(view.get('light', 'vendor.demo.tint'), s.get('light', 'accent.default'));
+  assert.deepEqual(view.get('light', 'accent.visited'), s.get('light', 'accent.default'));
+  assert.deepEqual(view.explain().map((u) => [u.path, u.from.light]), [
+    ['accent.visited', 'fallback accent.default'],
+    ['vendor.demo.tint', 'sheet'],
+  ]);
 });
 
 test('an optional placeholder leaves out its line when the sheet has no value', () => {
