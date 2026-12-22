@@ -73,8 +73,8 @@ cannot disagree about the default row height. The file has a default for each su
 and no other. Its values are those of the Halon example in the schema repository. A default may only be given
 for an optional role with no fallback, and never for a colour.
 
-The colour groups with no fallback (`shell`, `syntax`, `chart`, `terminal`) get no default: the generator does
-not invent colours. A template that can do without one marks the path optional, `{{ syntax.type? }}`, and the
+The colour groups with no fallback (`shell`, `syntax`, `chart`) get no default: the generator does not invent
+colours. The `terminal` roles each have a fallback, so every sheet gives all sixteen. A template that can do without one marks the path optional, `{{ syntax.type? }}`, and the
 line that holds it is left out when the sheet has no value (see Placeholders).
 
 `--explain` shows, for each token a build used, which of these gave its value.
@@ -267,18 +267,19 @@ The `vscode` target writes a folder to put in VS Code's extensions folder. Its t
 forms VS Code reads, and translucent colours are a role with an opacity, `hex 0.12`. A selected row in lists,
 the suggestion widget and the command palette is `surface.selected` with `text.on-selected`; the status bar
 while debugging and the purple of charts read `accent.visited`. The syntax colours read `syntax.type`,
-`syntax.string` and `syntax.number`, and the integrated terminal's sixteen ANSI colours the `terminal` roles; a
-sheet without them leaves those lines out, so VS Code colours that code in the editor's text colour (keywords,
-comments and names still take the accent, tertiary and heading text) and keeps its own terminal colours. The
-manifest's `name`, `version`, `publisher`, `description` and `license` come from the release file. Without one,
-the `name` is `color-theme`, the `version` `1.0.0`, the description is made from the style's name, and there is
-no publisher or licence: VS Code loads a folder without a publisher, and the marketplace needs one.
+`syntax.string` and `syntax.number`; a sheet without them leaves those lines out, so VS Code colours that code in
+the editor's text colour (keywords, comments and names still take the accent, tertiary and heading text). The
+integrated terminal's sixteen ANSI colours are the `terminal` roles, which every sheet gives through their
+fallbacks. The manifest's `name`, `version`, `publisher`, `description` and `license` come from the release file.
+Without one, the `name` is `color-theme`, the `version` `1.0.0`, the description is made from the style's name,
+and there is no publisher or licence: VS Code loads a folder without a publisher, and the marketplace needs one.
 
 The `tilix` target writes one colour scheme per scheme, its colours in upper-case hex. The terminal is a
 content surface: the body text on `surface.default`, the cursor and the selection `accent.default` behind
-`text.on-fill`, and the badge `accent.visited`. Its sixteen palette colours are the `terminal` roles, which are
-optional: a sheet without them writes an empty palette, and Tilix, which needs all sixteen, will not load the
-scheme.
+`text.on-fill`, and the badge `accent.visited`. Its sixteen palette colours are the `terminal` roles. Tilix needs
+all sixteen, and every sheet gives them: a role the sheet leaves out takes its fallback (a bright colour its
+normal colour, a normal colour a text, status or accent role), so the file is always valid JSON with sixteen
+colours.
 
 The `base16` target writes one scheme per scheme in the tinted-theming common scheme format (`system`,
 `name`, `author`, `description`, `variant` and a `palette` of sixteen colours), as the
