@@ -10,7 +10,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { loadSheet } from '../src/sheet.mjs';
-import { findTarget, loadTarget, buildTarget } from '../src/target.mjs';
 import { cases, targets, build } from './snapshots.mjs';
 
 const listFiles = (dir) =>
@@ -22,7 +21,7 @@ const listFiles = (dir) =>
 const hint = 'if the change is meant, run node tests/update-snapshots.mjs';
 
 for (const c of cases) {
-  for (const name of targets) {
+  for (const name of c.targets ?? targets) {
     test(`${c.name} ${name}: equal to the snapshot`, async (t) => {
       const expectedDir = join(c.expected, name);
       const built = build(c, name);
@@ -36,10 +35,9 @@ for (const c of cases) {
 
     test(`${c.name} ${name}: one scheme writes that scheme's files and the shared ones`, () => {
       const sheet = loadSheet(c.sheet);
-      const target = loadTarget(findTarget(name));
-      const all = buildTarget(target, sheet, sheet.schemes);
+      const all = build(c, name);
       for (const scheme of sheet.schemes) {
-        for (const f of buildTarget(target, sheet, [scheme])) {
+        for (const f of build(c, name, [scheme])) {
           assert.equal(f.contents, all.find((a) => a.path === f.path).contents, `${scheme}: ${f.path}`);
         }
       }

@@ -11,7 +11,7 @@
 // {{ $style }} for VS Code, {{ $scheme }} scheme. Built from the {{ $style }} token sheet
 // by the otheme vscode target; change the sheet, then rebuild.
 {
-    "name": "{{ $style }}{{#scheme light}} Light{{/scheme}}{{#scheme dark}} Dark{{/scheme}}",
+    "name": "{{ $style | json }}{{#scheme light}} Light{{/scheme}}{{#scheme dark}} Dark{{/scheme}}",
     "type": "{{ $scheme }}",
     "semanticHighlighting": true,
     "colors": {

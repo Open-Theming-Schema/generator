@@ -1,0 +1,9 @@
+{
+  "author": "The Halon authors",
+  "description": "Slate and blue, one accent, hairline structure. WCAG 2.1 AA in both schemes.",
+  "license": "GPL-3.0-or-later",
+  "targets": {
+    "firefox": { "id": "halon@halon.theme", "version": "1.0.3" },
+    "vscode": { "publisher": "halon", "name": "halon-theme", "version": "1.0.0" }
+  }
+}

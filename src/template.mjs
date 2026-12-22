@@ -7,6 +7,7 @@
 //   {{ surface.default }}                        a token, in its default text form
 //   {{ accent.default | at 0.5 over surface.secondary | argb }}
 //   {{ $style }}  {{ $scheme }}                  the sheet's name; the scheme being written
+//   {{ $release.author }}  {{ $release.target.version }}   a release value, or the target's generic one
 //   {{#scheme dark}} ... {{/scheme}}             kept only when writing that scheme
 //   {{ syntax.type? }}                           optional: when the sheet has no value, the line is left out
 //   {{ surface.root | in dark }}                 the token in a named scheme, whatever scheme is being written
@@ -20,6 +21,8 @@ export class TemplateError extends Error {}
 
 const PATH = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/;
 const OPACITY = /^(?:0|1|0?\.\d+|1\.0+)$/;
+// A release value: a key of the release file's general part, or of the current target's part.
+export const RELEASE = /^\$release\.((?:target\.)?[A-Za-z0-9_-]+)$/;
 
 // Splits a template into text and placeholder parts, each placeholder with its line.
 export function parse(source, label) {
@@ -164,6 +167,12 @@ const FILTERS = {
     parse: (args) => none('uri', args),
     apply: (v) => ({ type: 'text', value: encodeURIComponent(text(v)) }),
   },
+  // PROVISIONAL: the value's text escaped for use inside a JSON string, such as a style name holding a
+  // double quote. The same text is valid inside a YAML double-quoted string.
+  json: {
+    parse: (args) => none('json', args),
+    apply: (v) => ({ type: 'text', value: JSON.stringify(text(v)).slice(1, -1) }),
+  },
   // PROVISIONAL: the value's text in upper case, such as #2563EB from hex | upper.
   upper: {
     parse: (args) => none('upper', args),
@@ -221,8 +230,8 @@ function parseExpr(raw, where, inner) {
   // A path ending in ? is optional: when the sheet has no value for it, the line is left out.
   const optional = lead.endsWith('?');
   const head = optional ? lead.slice(0, -1) : lead;
-  if (optional && !PATH.test(head)) fail(`only a token path can be optional, not ${first}`);
-  if (!(head === '$style' || head === '$scheme' || PATH.test(head))) fail(`${head} is not a token path or a variable`);
+  if (optional && !PATH.test(head) && !RELEASE.test(head)) fail(`only a token path or a release value can be optional, not ${first}`);
+  if (!(head === '$style' || head === '$scheme' || RELEASE.test(head) || PATH.test(head))) fail(`${head} is not a token path or a variable`);
   const filters = rest.map((f) => {
     const [name, ...args] = f.split(/\s+/).filter(Boolean);
     if (!name) fail('a filter is empty');
@@ -239,13 +248,14 @@ function parseExpr(raw, where, inner) {
   const inAt = filters.findIndex((f) => f.name === 'in');
   if (inAt > 0) fail('in must be the first filter');
   if (inAt === 0 && ld !== -1) fail('in and light-dark cannot be used together');
-  if (inAt === 0 && (head === '$style' || head === '$scheme')) fail('in reads a token path, not a variable');
+  if (inAt === 0 && head.startsWith('$')) fail('in reads a token path, not a variable');
+  if (ld !== -1 && RELEASE.test(head)) fail('light-dark reads a token path, not a release value');
   return { head, or, optional, filters };
 }
 
 // The token paths a placeholder reads: { head, or, over: [paths of at ... over] }, or null for a variable.
 function reads(expr) {
-  if (expr.head === '$style' || expr.head === '$scheme') return null;
+  if (expr.head.startsWith('$')) return null;
   return { head: expr.head, or: expr.or, over: expr.filters.filter((f) => f.name === 'at').map((f) => f.args.path) };
 }
 
@@ -277,7 +287,7 @@ export function checkVendorReads(parts, target, roles) {
 class Absent extends Error {}
 
 // One placeholder's value in one scheme. `ctx` = { sheet, scheme (null when the file is not written per
-// scheme), where, inner }.
+// scheme), release }.
 function evaluate(expr, ctx, scheme) {
   const last = expr.filters.at(-1);
   if (last?.name === 'light-dark') {
@@ -308,6 +318,14 @@ function evaluate(expr, ctx, scheme) {
     // The vendor token when the sheet gives it, else the role, resolved as any role is.
     v = ctx.sheet.getOr ? ctx.sheet.getOr(scheme, expr.head, expr.or) : ctx.sheet.get(scheme, expr.head) ?? lookup(expr.or);
     if (!v) throw new Error(`unknown token path ${expr.or}`);
+  } else if (RELEASE.test(expr.head)) {
+    const key = RELEASE.exec(expr.head)[1];
+    const value = ctx.release?.get(key, ctx.scheme);
+    if (value === undefined) {
+      if (expr.optional) throw new Absent();
+      throw new Error(`no release value ${key}: the release file does not give it, and the target has no generic value for it`);
+    }
+    v = { type: 'text', value };
   } else if (expr.optional) {
     v = ctx.sheet.get(scheme, expr.head);
     if (!v) throw new Absent();
@@ -316,8 +334,9 @@ function evaluate(expr, ctx, scheme) {
   return v;
 }
 
-// Renders parsed parts. `scheme` is the scheme being written, or null for a file written once.
-export function render(parts, sheet, scheme) {
+// Renders parsed parts. `scheme` is the scheme being written, or null for a file written once. `release`,
+// when given, answers get(key, scheme) with a release value's text, or undefined when there is none.
+export function render(parts, sheet, scheme, release) {
   // A file written once reads plain tokens in the sheet's default scheme.
   const reading = scheme ?? sheet.defaultScheme;
   let out = '';
@@ -340,7 +359,7 @@ export function render(parts, sheet, scheme) {
       } else if (p.kind === 'close') {
         keep = true;
       } else if (keep && !dropping) {
-        out += text(evaluate(p.expr, { sheet, scheme }, reading));
+        out += text(evaluate(p.expr, { sheet, scheme, release }, reading));
       }
     } catch (e) {
       if (e instanceof Absent) {

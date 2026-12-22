@@ -1,0 +1,28 @@
+{
+    "name": "halon-theme",
+    "displayName": "Halon",
+    "description": "Slate and blue, one accent, hairline structure. WCAG 2.1 AA in both schemes.",
+    "version": "1.0.0",
+    "publisher": "halon",
+    "license": "GPL-3.0-or-later",
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "Halon Light",
+                "uiTheme": "vs",
+                "path": "./themes/light-color-theme.json"
+            },
+            {
+                "label": "Halon Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/dark-color-theme.json"
+            }
+        ]
+    }
+}

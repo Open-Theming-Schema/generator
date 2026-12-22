@@ -1,14 +1,16 @@
 {{! SPDX-FileCopyrightText: Open Theming Schema contributors }}
 {{! SPDX-License-Identifier: MIT }}
-{{! The extension manifest: a theme extension with a light and a dark theme. It has no publisher, so }}
-{{! VS Code loads the folder as an extension of an undefined publisher; the marketplace needs one, and }}
-{{! a style's own name, publisher and version are release facts, not roles. The style's name is written }}
-{{! as it is, so a name holding a double quote makes the file invalid JSON. }}
+{{! The extension manifest: a theme extension with a light and a dark theme. Its name, description, }}
+{{! version, publisher and licence come from the release file, when one is given. With no publisher, the }}
+{{! line is left out and VS Code loads the folder as an extension of an undefined publisher; the }}
+{{! marketplace needs one. }}
 {
-    "name": "color-theme",
-    "displayName": "{{ $style }}",
-    "description": "{{ $style }}, a light and a dark scheme built from its token sheet.",
-    "version": "1.0.0",
+    "name": "{{ $release.target.name | json }}",
+    "displayName": "{{ $style | json }}",
+    "description": "{{ $release.description | json }}",
+    "version": "{{ $release.target.version | json }}",
+    "publisher": "{{ $release.target.publisher? | json }}",
+    "license": "{{ $release.license? | json }}",
     "engines": {
         "vscode": "^1.75.0"
     },
@@ -18,12 +20,12 @@
     "contributes": {
         "themes": [
             {
-                "label": "{{ $style }} Light",
+                "label": "{{ $style | json }} Light",
                 "uiTheme": "vs",
                 "path": "./themes/light-color-theme.json"
             },
             {
-                "label": "{{ $style }} Dark",
+                "label": "{{ $style | json }} Dark",
                 "uiTheme": "vs-dark",
                 "path": "./themes/dark-color-theme.json"
             }

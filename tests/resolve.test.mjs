@@ -105,7 +105,7 @@ test('an optional placeholder leaves out its line when the sheet has no value', 
   const r = (src) => render(parse(src, 't.css'), s, 'light');
   assert.equal(r('x\n  --b: {{ a.b? }};\n  --c: {{ a.c? }};\ny\n'), 'x\n  --b: #000000;\ny\n');
   assert.equal(r('{{ a.c? | hex }} first\nsecond'), 'second');
-  assert.throws(() => r('{{ $style? }}'), /only a token path can be optional/);
+  assert.throws(() => r('{{ $style? }}'), /only a token path or a release value can be optional/);
   assert.throws(() => r('{{ a.c }}'), /unknown token path a\.c/);
 });
 

@@ -51,6 +51,15 @@ A target reads schema roles. It may also read its own program's sub-group of the
 vendor token without `or`, and a path after `or` that is not a schema role. A test fails if a target reads a
 style's own token or another program's vendor sub-group.
 
+## Release facts are kept in a release file beside the sheet
+
+Facts about a style's release, such as its author, an add-on id or a version, are not colours or metrics, so
+they are not schema roles. A style keeps them in a release file beside its sheet, read by the generator only.
+The sheet and the schema do not change. A target's manifest names the release values it reads and their
+generic values, used when the release file gives none.
+
+Turned down: the facts as metadata in the sheet. A command-line option per value.
+
 ## How a role is resolved
 
 A role is looked up in this order:

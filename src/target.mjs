@@ -7,14 +7,15 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, normalize, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, render, checkVendorReads, TemplateError } from './template.mjs';
+import { parse, render, checkVendorReads, TemplateError, RELEASE } from './template.mjs';
 import { roleList, typed } from './sheet.mjs';
+import { GENERAL_KEYS, KEY, ReleaseError } from './release.mjs';
 
 export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'templates');
 
 export class TargetError extends Error {}
 
-const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'files'];
+const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'release', 'files'];
 const FILE_FIELDS = ['template', 'output', 'per'];
 
 // Finds a target by name (a folder under templates/) or by path to its folder.
@@ -46,6 +47,7 @@ export function loadTarget(dir) {
   if (!Array.isArray(needs)) fail('needs must be a list');
   // PROVISIONAL: no target reads external inputs yet, so a target that needs one is refused.
   if (needs.length) fail(`this target needs ${needs.join(', ')}, and this version of the generator supplies no external inputs`);
+  const release = checkReleaseField(m.release ?? {}, fail);
   if (!Array.isArray(m.files) || m.files.length === 0) fail('files must be a non-empty list');
   const files = m.files.map((f, i) => {
     const at = `files[${i}]`;
@@ -65,7 +67,84 @@ export function loadTarget(dir) {
     if (per !== 'scheme' && per !== 'build') fail(`${at}: per must be "scheme" or "build"`);
     return { templates, output: f.output, per, at };
   });
-  return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, files };
+  return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, release, files };
+}
+
+// PROVISIONAL: the manifest's `release` field names the release values the target reads, each with its
+// generic value: a template (which can hold {{ $style }}), or null for none. Returns { key: generic }, with
+// the target part's keys as `target.<key>`.
+function checkReleaseField(r, fail) {
+  if (r === null || typeof r !== 'object' || Array.isArray(r)) fail('release must be an object');
+  const generic = (k, v) => {
+    if (v !== null && typeof v !== 'string') fail(`release.${k} must be a generic value (a template) or null`);
+    if (v === null) return v;
+    let parts;
+    try {
+      parts = parse(v, `release.${k}`);
+    } catch (e) {
+      fail(e.message);
+    }
+    if (parts.some((p) => p.kind === 'value' && RELEASE.test(p.expr.head))) fail(`release.${k}: a generic value cannot read a release value`);
+    return v;
+  };
+  const out = {};
+  for (const [k, v] of Object.entries(r)) {
+    if (k === 'target') {
+      if (v === null || typeof v !== 'object' || Array.isArray(v)) fail('release.target must be an object');
+      for (const [tk, tv] of Object.entries(v)) {
+        if (!KEY.test(tk)) fail(`release.target: ${tk} is not a key name`);
+        out[`target.${tk}`] = generic(`target.${tk}`, tv);
+      }
+    } else if (GENERAL_KEYS.includes(k)) out[k] = generic(k, v);
+    else fail(`release: unknown key ${k}; the keys are ${GENERAL_KEYS.join(', ')} and target`);
+  }
+  return out;
+}
+
+// The release values a build of `target` reads: the release file's, where it gives them, else the target's
+// generic ones. Checks every target part of the release file against the target it names: a key that target
+// does not declare, or a target that does not exist, is an error. Returns { get(key, scheme) }.
+export function releaseFor(target, release, view) {
+  const declared = (t) => Object.keys(t.release).filter((k) => k.startsWith('target.')).map((k) => k.slice(7));
+  for (const [name, part] of Object.entries(release?.targets ?? {})) {
+    let other = name === target.name ? target : null;
+    if (!other) {
+      const dir = /^[a-z0-9][a-z0-9-]*$/.test(name) ? join(TEMPLATES, name) : null;
+      if (!dir || !existsSync(join(dir, 'target.json'))) throw new ReleaseError(`${release.label}: targets.${name}: there is no target ${name}`);
+      other = loadTarget(dir);
+    }
+    const keys = declared(other);
+    for (const k of Object.keys(part)) {
+      if (!keys.includes(k)) {
+        const has = keys.length ? `; it reads ${keys.join(', ')}` : '; it reads none';
+        throw new ReleaseError(`${release.label}: targets.${name}.${k}: the ${name} target reads no release value ${k}${has}`);
+      }
+    }
+  }
+  const given = { ...(release?.general ?? {}) };
+  for (const [k, v] of Object.entries(release?.targets?.[target.name] ?? {})) given[`target.${k}`] = v;
+  const generics = new Map();
+  return {
+    get(key, scheme) {
+      if (key in given) return given[key];
+      const g = target.release[key];
+      if (g === null || g === undefined) return undefined;
+      if (!generics.has(key)) generics.set(key, parse(g, `${target.name}/target.json release.${key}`));
+      return render(generics.get(key), view, scheme);
+    },
+  };
+}
+
+// Fails when a template reads a release value its target does not declare.
+function checkReleaseReads(target, parts) {
+  for (const p of parts) {
+    if (p.kind !== 'value' || !RELEASE.test(p.expr.head)) continue;
+    const key = RELEASE.exec(p.expr.head)[1];
+    if (!(key in target.release)) {
+      throw new TemplateError(`${p.where}: the target does not declare the release value ${key} in target.json, in {{${p.inner}}}`);
+    }
+  }
+  return parts;
 }
 
 // The shared defaults in templates/defaults.json, for one schema version: { path: { type, value } }.
@@ -143,25 +222,27 @@ export function sheetView(sheet, defaults = loadDefaults(sheet.version)) {
 }
 
 // Renders every file of a target for the given schemes. Returns [{ path, contents }], paths relative
-// to the output folder. `view` is a sheetView of the sheet; pass one to read what the build used.
-export function buildTarget(target, sheet, schemes, view = sheetView(sheet)) {
+// to the output folder. `view` is a sheetView of the sheet; pass one to read what the build used. `release`
+// is a release file read by loadRelease, or null for the target's generic release values.
+export function buildTarget(target, sheet, schemes, view = sheetView(sheet), release = null) {
   for (const s of schemes) if (!sheet.schemes.includes(s)) throw new TargetError(`the sheet has no ${s} scheme`);
+  const values = releaseFor(target, release, view);
   const cache = new Map();
   const parsed = (t) => {
     if (!cache.has(t)) {
       const parts = parse(readFileSync(join(target.dir, t), 'utf8'), `${target.name}/${t}`);
       checkVendorReads(parts, target.name, sheet.roles);
-      cache.set(t, parts);
+      cache.set(t, checkReleaseReads(target, parts));
     }
     return cache.get(t);
   };
   const out = [];
   const seen = new Map();
   for (const f of target.files) {
-    const pathParts = parse(f.output, `${target.name}/target.json ${f.at}.output`);
+    const pathParts = checkReleaseReads(target, parse(f.output, `${target.name}/target.json ${f.at}.output`));
     checkVendorReads(pathParts, target.name, sheet.roles);
     for (const scheme of f.per === 'scheme' ? schemes : [null]) {
-      const path = render(pathParts, view, scheme);
+      const path = render(pathParts, view, scheme, values);
       const norm = normalize(path);
       if (isAbsolute(path) || norm.startsWith('..') || norm === '.') {
         throw new TargetError(`${target.file}: ${f.at}: output ${path} is outside the output folder`);
@@ -171,7 +252,7 @@ export function buildTarget(target, sheet, schemes, view = sheetView(sheet)) {
       }
       if (seen.has(norm)) throw new TargetError(`${target.file}: ${f.at} and ${seen.get(norm)} both write ${path}`);
       seen.set(norm, f.at);
-      const contents = f.templates.map((t) => render(parsed(t), view, scheme)).join('');
+      const contents = f.templates.map((t) => render(parsed(t), view, scheme, values)).join('');
       out.push({ path: norm, contents });
     }
   }
@@ -197,4 +278,4 @@ export function checkFiles(outDir, files) {
   return stale;
 }
 
-export { TemplateError };
+export { TemplateError, ReleaseError };

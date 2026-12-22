@@ -3,6 +3,10 @@
   "description": "A theme for Firefox: a static theme add-on (manifest.json and its icon.svg) holding both schemes, which Firefox picks between by its own appearance setting, and userChrome.css, an optional sheet for the profile's chrome/ folder that sets the sizes a theme add-on cannot.",
   "outputLicense": "MIT",
   "needs": [],
+  "release": {
+    "description": "{{ $style }}, a light and a dark scheme built from its token sheet.",
+    "target": { "id": null, "version": "1.0" }
+  },
   "files": [
     { "template": "manifest.json", "output": "manifest.json", "per": "build" },
     { "template": "icon.svg", "output": "icon.svg", "per": "build" },

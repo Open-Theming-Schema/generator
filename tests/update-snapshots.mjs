@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { cases, targets, build } from './snapshots.mjs';
 
 for (const c of cases) {
-  for (const target of targets) {
+  for (const target of c.targets ?? targets) {
     const dir = join(c.expected, target);
     const files = build(c, target);
     rmSync(dir, { recursive: true, force: true });

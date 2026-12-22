@@ -53,6 +53,11 @@ colour names, which are `theme-` and the role path (`@theme-accent-default` for 
 files, which write each colour's value where Halon's alias another colour and add `theme-status-info`, and in
 each base sheet's banner. The rules, the colour values and the imports are Halon's. Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
 generator's own output for this sheet, built from the sheet at the commit named above.
+`halon.release.json` is a release file for the Halon style, used to build the targets that read release values
+into `expected-release/`. Its Firefox add-on id and version are those of Halon's `firefox/manifest.json`, and
+its VS Code publisher, name and version those of Halon's `vscode/package.json`, at Halon commit
+`1b714e03c8258f9c390b98ab61eebb6011c532db`. Its description is that of Halon's `vscode/package.json`; its
+licence is Halon's, GPL-3.0-or-later, and its author a test value.
 The files are now the generator's snapshots, and they change only on purpose: when a change to a template or to the engine is meant to change the output, run
 
 ```sh

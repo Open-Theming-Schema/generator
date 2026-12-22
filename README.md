@@ -34,6 +34,7 @@ Or, after `npm link`, `otheme build ...`. The options:
 | `--target <name or folder>` | A target under [`templates/`](templates/), such as `qt` or `lightdm`, or the path to a target folder. |
 | `--scheme <light, dark or all>` | The scheme to write. `all`, the default, writes every scheme the sheet has. |
 | `--out <dir>` | The folder to write into. |
+| `--release <file>` | A release file: the style's author, description and licence, and values for single targets, such as an add-on id and a version. See Release files. Without it, each target writes generic values. |
 | `--check` | Write nothing. Fail if a file in `--out` differs from what would be written, or is missing. |
 | `--explain` | Also list each token the target used and where its value came from: the sheet, a fallback (naming the role it came from), the shared default, or absent. PROVISIONAL: the name and the format. |
 
@@ -78,6 +79,34 @@ line that holds it is left out when the sheet has no value (see Placeholders).
 
 `--explain` shows, for each token a build used, which of these gave its value.
 
+### Release files
+
+Facts about a style's release, such as an add-on id or a version, are not colours or metrics, so they are not
+roles and the sheet does not hold them. A style states them in a release file beside its sheet, such as
+`halon.release.json`, and passes it with `--release`. Only the generator reads it.
+
+```json
+{
+  "author": "The Halon authors",
+  "description": "Slate and blue, one accent, hairline structure.",
+  "license": "GPL-3.0-or-later",
+  "targets": {
+    "firefox": { "id": "halon@halon.theme", "version": "1.0.3" },
+    "vscode": { "publisher": "halon", "name": "halon-theme", "version": "1.0.0" }
+  }
+}
+```
+
+The general part, `author`, `description` and `license`, is for every target. `targets` holds one part per
+target, named by the target, with the keys that target reads: for `firefox` the add-on `id` and `version`,
+for `vscode` the `publisher`, `name` and `version`. Every key is optional and every value is a string. An
+unknown key, a part for a target that does not exist, or a key a target does not read is an error, whichever
+target is being built.
+
+A value the release file does not give takes the target's generic value, stated in its manifest. Some have
+none, such as Firefox's add-on id and VS Code's publisher: without one, the line that would hold it is left
+out. A build without `--release` writes the generic values only.
+
 ## How a target is laid out
 
 ```
@@ -94,6 +123,7 @@ templates/<name>/
 | `description` | What the target writes. |
 | `outputLicense` | The licence of the files the target writes, as an SPDX identifier. |
 | `needs` | External inputs the target needs beyond the sheet, such as icon files. Optional. PROVISIONAL: no target needs one yet, so a target that lists any is refused. |
+| `release` | The release values the target reads, each with its generic value: `author`, `description` and `license` from the general part, and under `target` the keys of the target's own part. A generic value is a template, which can hold `{{ $style }}`, or `null` for none. Optional. PROVISIONAL. |
 | `files` | The files to write, in order. |
 
 Each entry of `files` has:
@@ -124,7 +154,8 @@ Template files start with their licence in comment placeholders, which write not
 | `{{ $scheme }}` | The scheme being written: `light` or `dark`. An error in a `"build"` file. PROVISIONAL. |
 | `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
 | `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
-| `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path can be optional. PROVISIONAL. |
+| `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path or a release value can be optional. PROVISIONAL. |
+| `{{ $release.<key> }}`, `{{ $release.target.<key> }}` | A value of the release file's general part, or of the current target's part, or else the target's generic value. The target's manifest must declare the key. With `?`, as `{{ $release.target.id? }}`, the line is left out when there is no value; without it, no value is an error. PROVISIONAL. |
 | `{{ vendor.<target>.<token> or <role> }}`, with filters after it | The vendor token when the sheet gives it; otherwise the role, resolved as any role is (the sheet, its fallback, the shared default). The vendor token must be in the target's own sub-group, `vendor.<target name>.`, and the path after `or` must be a schema role. A target that reads a vendor token without `or` is refused. `--explain` lists the vendor token as `sheet`, or as `absent, <role> used instead`. PROVISIONAL. |
 
 The default text form of each type:
@@ -154,6 +185,7 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `alpha` | colour | The colour's alpha to two places, such as `0.20`. PROVISIONAL. |
 | `upper` | anything | The value's text in upper case, such as `#2563EB` from `hex \| upper`. PROVISIONAL. |
 | `uri` | anything | The value's text, percent-encoded for use inside a URL, such as `%232563eb` from `hex \| uri` in a `data:` URI. PROVISIONAL. |
+| `json` | anything | The value's text escaped for use inside a JSON string, such as `Say \"Hi\"` from a style named `Say "Hi"`. The same text is valid inside a YAML double-quoted string. PROVISIONAL. |
 | `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
 
 An opacity is a number from 0 to 1. The `at` filter takes the colours at the precision a written colour has
@@ -218,9 +250,10 @@ The `firefox` target writes a static theme add-on: its manifest's `theme` key is
 `dark_theme` key the dark one, and Firefox picks between them by its own appearance setting. A theme add-on can
 set colours only, so the sizes are in `userChrome.css`, which names no colour and declares the sizes it uses as
 `--theme-` variables. Using it needs `toolkit.legacyUserProfileCustomizations.stylesheets` set to `true`.
-The manifest's `version` is `1.0` for every style, and it has no add-on id: Firefox gives an add-on loaded for
-testing one of its own, and addons.mozilla.org gives one when it signs it. The style's name is written into the
-manifest as it is, so a name holding a double quote makes it invalid JSON.
+The manifest's `version` and `description` and the add-on id (`browser_specific_settings.gecko.id`) come from
+the release file. Without one, the version is `1.0`, the description is made from the style's name, and there is
+no add-on id: Firefox gives an add-on loaded for testing one of its own, and addons.mozilla.org gives one when it
+signs it.
 
 The `vscode` target writes a folder to put in VS Code's extensions folder. Its themes use `hex`, the only
 forms VS Code reads, and translucent colours are a role with an opacity, `hex 0.12`. A selected row in lists,
@@ -229,9 +262,9 @@ while debugging and the purple of charts read `accent.visited`. The syntax colou
 `syntax.string` and `syntax.number`, and the integrated terminal's sixteen ANSI colours the `terminal` roles; a
 sheet without them leaves those lines out, so VS Code colours that code in the editor's text colour (keywords,
 comments and names still take the accent, tertiary and heading text) and keeps its own terminal colours. The
-manifest's `name` is `color-theme` and its `version` `1.0.0` for every style, and it has no publisher: VS Code
-loads a folder without one, and the marketplace needs one. The style's name is written into both files as it
-is, so a name holding a double quote makes them invalid JSON.
+manifest's `name`, `version`, `publisher`, `description` and `license` come from the release file. Without one,
+the `name` is `color-theme`, the `version` `1.0.0`, the description is made from the style's name, and there is
+no publisher or licence: VS Code loads a folder without a publisher, and the marketplace needs one.
 
 The `tilix` target writes one colour scheme per scheme, its colours in upper-case hex. The terminal is a
 content surface: the body text on `surface.default`, the cursor and the selection `accent.default` behind
@@ -270,10 +303,9 @@ since a sheet without them could not fill the slots.
 
 The schema has no text stronger than the heading text and no dark red or brown, so `base07` repeats `base06`
 and `base0F` repeats `base08`. The yellow is the warning text and the orange the warning fill, as the warning
-text is the one written as text. The `author` is a literal, `The authors of <style name>`, since the generator
-reads no author from a sheet; the `description` is a literal around the style's and the scheme's names. The
-file has no `slug`, which is optional: a builder makes one from the name. The style's name is written as it is,
-so a name holding a double quote makes the file invalid YAML.
+text is the one written as text. The `author` is the release file's, or else `The authors of <style name>`; the
+`description` is a literal around the style's and the scheme's names. The file has no `slug`, which is
+optional: a builder makes one from the name.
 
 The `cinnamon` target writes a whole Cinnamon theme. Cinnamon uses a theme's sheet in place of its own, so
 a widget the theme does not style would be drawn with no style at all. Each `cinnamon.css` therefore starts
@@ -360,7 +392,8 @@ snapshots.
 The snapshot tests build every target from two fixture sheets, the Halon style's
 ([`tests/fixtures/halon/`](tests/fixtures/halon/)) and the schema's white-blue example
 ([`tests/fixtures/schema-examples/`](tests/fixtures/schema-examples/)), and fail on any difference from the
-files kept under each fixture's `expected/` folder. When a change is meant to change what a target writes,
+files kept under each fixture's `expected/` folder. The targets that read release values are also built from
+the Halon sheet with its release file, `halon.release.json`, into `expected-release/`. When a change is meant to change what a target writes,
 rewrite the snapshots with
 
 ```sh
