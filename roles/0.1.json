@@ -347,112 +347,128 @@
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour black."
+      "description": "The ANSI colour black.",
+      "fallback": "text.on-light"
     },
     {
       "path": "terminal.red",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour red."
+      "description": "The ANSI colour red.",
+      "fallback": "status.danger"
     },
     {
       "path": "terminal.green",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour green."
+      "description": "The ANSI colour green.",
+      "fallback": "status.success"
     },
     {
       "path": "terminal.yellow",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour yellow."
+      "description": "The ANSI colour yellow.",
+      "fallback": "status.warning"
     },
     {
       "path": "terminal.blue",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour blue."
+      "description": "The ANSI colour blue.",
+      "fallback": "accent.default"
     },
     {
       "path": "terminal.magenta",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour magenta."
+      "description": "The ANSI colour magenta.",
+      "fallback": "accent.visited"
     },
     {
       "path": "terminal.cyan",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour cyan."
+      "description": "The ANSI colour cyan.",
+      "fallback": "status.info"
     },
     {
       "path": "terminal.white",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour white."
+      "description": "The ANSI colour white.",
+      "fallback": "text.secondary"
     },
     {
       "path": "terminal.bright-black",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright black."
+      "description": "The ANSI colour bright black.",
+      "fallback": "terminal.black"
     },
     {
       "path": "terminal.bright-red",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright red."
+      "description": "The ANSI colour bright red.",
+      "fallback": "terminal.red"
     },
     {
       "path": "terminal.bright-green",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright green."
+      "description": "The ANSI colour bright green.",
+      "fallback": "terminal.green"
     },
     {
       "path": "terminal.bright-yellow",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright yellow."
+      "description": "The ANSI colour bright yellow.",
+      "fallback": "terminal.yellow"
     },
     {
       "path": "terminal.bright-blue",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright blue."
+      "description": "The ANSI colour bright blue.",
+      "fallback": "terminal.blue"
     },
     {
       "path": "terminal.bright-magenta",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright magenta."
+      "description": "The ANSI colour bright magenta.",
+      "fallback": "terminal.magenta"
     },
     {
       "path": "terminal.bright-cyan",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright cyan."
+      "description": "The ANSI colour bright cyan.",
+      "fallback": "terminal.cyan"
     },
     {
       "path": "terminal.bright-white",
       "$type": "color",
       "core": false,
       "group": "terminal",
-      "description": "The ANSI colour bright white."
+      "description": "The ANSI colour bright white.",
+      "fallback": "terminal.white"
     },
     {
       "path": "metrics.space.1",

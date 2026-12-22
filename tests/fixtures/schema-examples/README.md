@@ -2,7 +2,7 @@
 
 `white-blue.otheme.json` is a copy of `examples/white-blue/white-blue.otheme.json` from the schema repository,
 <https://github.com/Open-Theming-Schema/schema>, on `main` at commit `adb79d62e82b65341f9741b43216dd62b3c54f91`, under
-that repository's MIT licence. The role list in [`roles/`](../../../roles/) is taken from the same commit. The reader test reads it as a smoke test, and `tests/resolve.test.mjs` builds every
+that repository's MIT licence. The role list in [`roles/`](../../../roles/) names the commit it is taken from in its own README. The reader test reads it as a smoke test, and `tests/resolve.test.mjs` builds every
 target from it: it gives few optional roles, so it shows fallbacks and the shared defaults at work.
 
 `expected/white-blue/` holds the generator's snapshots of the `qt`, `steam`, `lightdm`, `trilium`,

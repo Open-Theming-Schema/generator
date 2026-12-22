@@ -18,7 +18,7 @@ import { makeSheet, coreOnly, rgb } from './helpers.mjs';
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), 'fixtures');
 const TARGETS = ['qt', 'steam', 'lightdm', 'trilium', 'lmms', 'firefox', 'vscode', 'tilix', 'base16', 'cinnamon', 'gtk'];
-const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart', 'terminal'];
+const COLOUR_GROUPS_WITHOUT_DEFAULTS = ['shell', 'syntax', 'chart'];
 
 const build = (sheet, name, schemes = ['light', 'dark']) => {
   const view = sheetView(sheet);
@@ -341,7 +341,7 @@ test('firefox: "theme" reads the light scheme and "dark_theme" the dark one, wha
 // A VS Code theme file is JSON with comments: the banner's line comments are stripped before parsing.
 const jsonc = (s) => JSON.parse(s.replace(/^\/\/.*\n/gm, ''));
 
-test('white-blue: vscode writes a manifest and one theme per scheme, leaving out the syntax and terminal colours it has no roles for', () => {
+test('white-blue: vscode writes a manifest and one theme per scheme, leaving out the syntax colours it has no roles for', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const vscode = build(sheet, 'vscode');
   assert.deepEqual(vscode.files.map((f) => f.path).sort(), ['package.json', 'themes/dark-color-theme.json', 'themes/light-color-theme.json']);
@@ -362,11 +362,16 @@ test('white-blue: vscode writes a manifest and one theme per scheme, leaving out
   assert.equal(theme.colors['list.activeSelectionBackground'], '#00acff');
   assert.equal(theme.colors['list.activeSelectionForeground'], '#ffffff');
   assert.equal(theme.colors['list.hoverForeground'], '#ffffff');
-  // White-blue gives no syntax or terminal colours: those lines are left out and VS Code keeps its own.
-  for (const path of ['syntax.type', 'syntax.string', 'syntax.number', 'terminal.black', 'terminal.bright-white']) {
+  // White-blue gives no syntax colours: those lines are left out and VS Code keeps its own.
+  for (const path of ['syntax.type', 'syntax.string', 'syntax.number']) {
     assert.equal(sources(vscode.used)[path], 'absent, its line left out', path);
   }
-  assert.ok(!('terminal.ansiBlack' in theme.colors) && !('symbolIcon.classForeground' in theme.colors));
+  assert.ok(!('symbolIcon.classForeground' in theme.colors));
+  // It gives no terminal colours either: each takes its fallback, so all sixteen ANSI colours are written.
+  assert.equal(sources(vscode.used)['terminal.black'], 'fallback text.on-light');
+  assert.equal(sources(vscode.used)['terminal.bright-white'], 'fallback text.secondary');
+  assert.equal(theme.colors['terminal.ansiRed'], '#00acff');
+  assert.equal(Object.keys(theme.colors).filter((k) => /^terminal\.ansi/.test(k)).length, 16);
   assert.equal(theme.colors['terminal.background'], '#ffffff');
   const strings = theme.tokenColors.find((t) => t.scope.includes('string'));
   assert.deepEqual(strings.settings, {});
@@ -406,7 +411,26 @@ test('tilix: one scheme file per scheme, in upper-case hex, its palette the term
   assert.equal(JSON.parse(tilix.file('Halon.json')).palette[4], upper('light', 'terminal.blue'));
 });
 
-test('white-blue: tilix writes valid JSON with an empty palette, as the sheet gives no terminal roles', () => {
+// Tilix needs all sixteen palette colours: each scheme file must parse as JSON with exactly sixteen.
+const tilixPalettes = (sheet) => {
+  const tilix = build(sheet, 'tilix');
+  return tilix.files.map((f) => {
+    const scheme = JSON.parse(f.contents);
+    assert.equal(scheme.palette.length, 16, f.path);
+    for (const c of scheme.palette) assert.match(c, /^#[0-9A-F]{6}$/, f.path);
+    return scheme.palette;
+  });
+};
+const TERMINAL = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+
+test('tilix: Halon gives valid JSON with sixteen palette colours, all from its own terminal roles', () => {
+  const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  assert.equal(tilixPalettes(sheet).length, 2);
+  const { used } = build(sheet, 'tilix');
+  for (const u of used.filter((x) => x.path.startsWith('terminal.'))) assert.equal(sources([u])[u.path], 'sheet', u.path);
+});
+
+test('white-blue: tilix writes valid JSON with sixteen palette colours, from the terminal roles\' fallbacks', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const tilix = build(sheet, 'tilix');
   const light = JSON.parse(tilix.file('White-Blue.json'));
@@ -414,8 +438,36 @@ test('white-blue: tilix writes valid JSON with an empty palette, as the sheet gi
   assert.equal(light['cursor-background-color'], '#00ACFF');
   assert.equal(light['highlight-foreground-color'], '#FFFFFF');
   assert.equal(sources(tilix.used)['accent.visited'], 'fallback accent.default');
-  assert.deepEqual(light.palette, []);
-  assert.equal(sources(tilix.used)['terminal.black'], 'absent, its line left out');
+  for (const palette of tilixPalettes(sheet)) {
+    assert.deepEqual(palette, ['#222222', ...Array(6).fill('#00ACFF'), '#222222', '#222222', ...Array(6).fill('#00ACFF'), '#222222']);
+  }
+  const from = sources(tilix.used);
+  assert.equal(from['terminal.black'], 'fallback text.on-light');
+  assert.equal(from['terminal.red'], 'fallback status.danger');
+  assert.equal(from['terminal.magenta'], 'fallback accent.default');
+  assert.equal(from['terminal.cyan'], 'fallback status.info');
+  assert.equal(from['terminal.white'], 'fallback text.secondary');
+  assert.equal(from['terminal.bright-red'], 'fallback status.danger');
+});
+
+test('tilix: a sheet missing only terminal.bright-white gives valid JSON, its bright white the white', () => {
+  const doc = JSON.parse(readFileSync(join(fixtures, 'halon', 'halon.otheme.json'), 'utf8'));
+  let removed = 0;
+  const parts = [...doc.sets.base.sources, ...Object.values(doc.modifiers.scheme.contexts).flat()];
+  for (const part of parts) {
+    if (part.terminal && 'bright-white' in part.terminal) {
+      delete part.terminal['bright-white'];
+      removed++;
+    }
+  }
+  assert.ok(removed > 0, 'the fixture gives terminal.bright-white');
+  const sheet = readSheet(doc, 'halon without bright-white');
+  for (const palette of tilixPalettes(sheet)) {
+    assert.equal(palette[15], palette[7]);
+  }
+  const from = sources(build(sheet, 'tilix').used);
+  assert.equal(from['terminal.bright-white'], 'fallback terminal.white');
+  for (const n of TERMINAL) assert.equal(from[`terminal.${n}`], 'sheet', n);
 });
 
 // A base16 scheme file as { key: value }, its palette flattened: each line is `key: "value"`, the palette's
