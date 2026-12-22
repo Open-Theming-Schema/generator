@@ -178,6 +178,12 @@ const FILTERS = {
     parse: (args) => none('upper', args),
     apply: (v) => ({ type: 'text', value: text(v).toUpperCase() }),
   },
+  // PROVISIONAL: the value's text with each run of white space made one hyphen, for a file or folder name,
+  // such as White-Blue from White Blue.
+  dashed: {
+    parse: (args) => none('dashed', args),
+    apply: (v) => ({ type: 'text', value: text(v).replace(/\s+/g, '-') }),
+  },
   // PROVISIONAL: reads the token in the named scheme. Applied by evaluate, as the first filter.
   in: {
     parse: (args) => {
@@ -354,7 +360,7 @@ export function render(parts, sheet, scheme, release) {
         }
       } else if (p.kind === 'open') {
         if (!scheme) throw new Error('a scheme block needs a file written per scheme');
-        if (!sheet.schemes.includes(p.scheme)) throw new Error(`the sheet has no ${p.scheme} scheme`);
+        // A block for a scheme the sheet does not have is never kept, so a one-scheme sheet builds.
         keep = p.scheme === scheme;
       } else if (p.kind === 'close') {
         keep = true;

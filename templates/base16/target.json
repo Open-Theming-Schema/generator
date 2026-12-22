@@ -5,6 +5,6 @@
   "needs": [],
   "release": { "author": "The authors of {{ $style }}" },
   "files": [
-    { "template": "scheme.yaml", "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.yaml" }
+    { "template": "scheme.yaml", "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}.yaml" }
   ]
 }

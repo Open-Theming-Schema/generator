@@ -16,7 +16,8 @@ export const TEMPLATES = join(dirname(fileURLToPath(import.meta.url)), '..', 'te
 export class TargetError extends Error {}
 
 const FIELDS = ['name', 'description', 'outputLicense', 'needs', 'release', 'files'];
-const FILE_FIELDS = ['template', 'output', 'per'];
+const FILE_FIELDS = ['template', 'output', 'per', 'schemes', 'with'];
+const SCHEME = /^[a-z][a-z0-9-]*$/;
 
 // Finds a target by name (a folder under templates/) or by path to its folder.
 export function findTarget(nameOrPath) {
@@ -65,7 +66,18 @@ export function loadTarget(dir) {
     if (typeof f.output !== 'string' || f.output === '') fail(`${at}: output must be a path`);
     const per = f.per ?? 'scheme';
     if (per !== 'scheme' && per !== 'build') fail(`${at}: per must be "scheme" or "build"`);
-    return { templates, output: f.output, per, at };
+    // PROVISIONAL: `schemes` limits a per-scheme file to the schemes it names; `with` writes a file only when
+    // every scheme it names is being built.
+    const list = (k) => {
+      if (f[k] === undefined) return null;
+      if (!Array.isArray(f[k]) || f[k].length === 0 || f[k].some((s) => typeof s !== 'string' || !SCHEME.test(s))) {
+        fail(`${at}: ${k} must be a non-empty list of scheme names`);
+      }
+      return f[k];
+    };
+    const only = list('schemes');
+    if (only && per !== 'scheme') fail(`${at}: schemes is for a file written per scheme`);
+    return { templates, output: f.output, per, only, with: list('with'), at };
   });
   return { dir, file, name: m.name, description: m.description, outputLicense: m.outputLicense, release, files };
 }
@@ -241,7 +253,7 @@ export function buildTarget(target, sheet, schemes, view = sheetView(sheet), rel
   for (const f of target.files) {
     const pathParts = checkReleaseReads(target, parse(f.output, `${target.name}/target.json ${f.at}.output`));
     checkVendorReads(pathParts, target.name, sheet.roles);
-    for (const scheme of f.per === 'scheme' ? schemes : [null]) {
+    for (const scheme of schemesFor(f, schemes)) {
       const path = render(pathParts, view, scheme, values);
       const norm = normalize(path);
       if (isAbsolute(path) || norm.startsWith('..') || norm === '.') {
@@ -257,6 +269,14 @@ export function buildTarget(target, sheet, schemes, view = sheetView(sheet), rel
     }
   }
   return out;
+}
+
+// The schemes a file is written for, of those being built: null once for a file written per build, none when
+// a scheme its `with` names is not being built.
+function schemesFor(f, schemes) {
+  if (f.with && !f.with.every((s) => schemes.includes(s))) return [];
+  if (f.per !== 'scheme') return [null];
+  return f.only ? schemes.filter((s) => f.only.includes(s)) : schemes;
 }
 
 export function writeFiles(outDir, files) {

@@ -7,5 +7,5 @@ Comment={{ $style }}, {{ $scheme }} scheme
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
-GtkTheme={{ $style }}{{#scheme dark}}-Dark{{/scheme}}
-MetacityTheme={{ $style }}{{#scheme dark}}-Dark{{/scheme}}
+GtkTheme={{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}
+MetacityTheme={{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}

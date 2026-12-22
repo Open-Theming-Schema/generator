@@ -41,6 +41,7 @@
     "-barlevel-overdrive-color",
     "-barlevel-amplify-color"
   ],
+  "dropUrls": ["corner-ripple.png"],
   "borders": ["border", "border-top", "border-right", "border-bottom", "border-left"],
   "background": "image"
 }

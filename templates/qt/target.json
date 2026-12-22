@@ -6,15 +6,15 @@
   "files": [
     {
       "template": "style.qss",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.qss"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}.qss"
     },
     {
       "template": "colors-qt5.conf",
-      "output": "colors/qt5ct/{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.conf"
+      "output": "colors/qt5ct/{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}.conf"
     },
     {
       "template": "colors-qt6.conf",
-      "output": "colors/qt6ct/{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.conf"
+      "output": "colors/qt6ct/{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}.conf"
     },
     {
       "template": "assets/check-on.svg",

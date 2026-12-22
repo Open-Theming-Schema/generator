@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readSheet, loadSheet, roleList, SCHEMA_VERSIONS } from '../src/sheet.mjs';
 import { findTarget, loadTarget, buildTarget, sheetView, loadDefaults, DEFAULTS } from '../src/target.mjs';
@@ -138,7 +138,7 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   const steam = build(sheet, 'steam');
 
   // The sheet: its accent, and in steam its 35px rows.
-  for (const scheme of ['White Blue', 'White Blue-Dark']) assert.match(qt.file(`${scheme}.qss`), /#00acff/);
+  for (const scheme of ['White-Blue', 'White-Blue-Dark']) assert.match(qt.file(`${scheme}.qss`), /#00acff/);
   assert.match(steam.file('libraryroot.custom.css'), /--theme-accent-default: #00acff;/);
   assert.match(steam.file('libraryroot.custom.css'), /height: 35px !important;/);
 
@@ -146,12 +146,12 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
   for (const t of [qt, steam]) assert.equal(sources(t.used)['accent.visited'], 'fallback accent.default');
   assert.equal(sources(qt.used)['surface.selected'], 'fallback surface.navigation-hover');
   // White-blue's surface.navigation-hover is #00acff in both schemes.
-  assert.match(qt.file('White Blue.qss'), /selection-background-color: #00acff;/);
+  assert.match(qt.file('White-Blue.qss'), /selection-background-color: #00acff;/);
 
   // Text on a selected row and on a hovered menu item is the sheet's on-fill white, not the accent.
   assert.equal(sources(qt.used)['text.on-selected'], 'sheet');
   assert.equal(sources(qt.used)['text.on-navigation-hover'], 'sheet');
-  for (const scheme of ['White Blue', 'White Blue-Dark']) {
+  for (const scheme of ['White-Blue', 'White-Blue-Dark']) {
     const qss = qt.file(`${scheme}.qss`);
     const rule = (selector) => qss.slice(qss.indexOf(`\n${selector} {`)).split('}')[0];
     assert.match(rule('QAbstractItemView::item:selected'), /^    color: #ffffff;/m);
@@ -172,7 +172,7 @@ test('white-blue: both targets build in both schemes from the sheet, its fallbac
 
   // The shared defaults: the title bar and the small radius, which white-blue does not give.
   assert.equal(sources(qt.used)['metrics.title-bar.height'], 'default');
-  assert.match(qt.file('White Blue.qss'), /min-height: 34px;/);
+  assert.match(qt.file('White-Blue.qss'), /min-height: 34px;/);
   assert.equal(sources(steam.used)['metrics.radius.small'], 'default');
   assert.match(steam.file('libraryroot.custom.css'), /4px/);
 
@@ -207,7 +207,7 @@ test('white-blue: lightdm writes both schemes in one file, with the sheet\'s val
 test('white-blue: trilium sets Trilium\'s variables from the sheet, its fallbacks and the defaults', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const trilium = build(sheet, 'trilium');
-  const css = trilium.file('White Blue.css');
+  const css = trilium.file('White-Blue.css');
   assert.match(css, /#appTheme=White Blue/);
   assert.match(css, /--theme-accent-default: #00acff;/);
   assert.match(css, /--main-background-color: var\(--theme-surface-default\) !important;/);
@@ -271,8 +271,8 @@ test('halon: surface.selected and accent.visited come from its own sheet, the ro
 test('white-blue: lmms writes one style sheet per scheme, and leaves out the clip colours it has no syntax roles for', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const lmms = build(sheet, 'lmms');
-  assert.deepEqual(lmms.files.map((f) => f.path).sort(), ['White Blue-Dark/style.css', 'White Blue/style.css']);
-  const css = lmms.file('White Blue/style.css');
+  assert.deepEqual(lmms.files.map((f) => f.path).sort(), ['White-Blue-Dark/style.css', 'White-Blue/style.css']);
+  const css = lmms.file('White-Blue/style.css');
   assert.match(css, /White Blue for LMMS, light scheme/);
   assert.match(css, /qproperty-highlight: #00acff;/);
   // Qt reads an rgba() alpha from 0 to 255.
@@ -409,7 +409,7 @@ test('tilix: one scheme file per scheme, in upper-case hex, its palette the term
 test('white-blue: tilix writes valid JSON with an empty palette, as the sheet gives no terminal roles', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const tilix = build(sheet, 'tilix');
-  const light = JSON.parse(tilix.file('White Blue.json'));
+  const light = JSON.parse(tilix.file('White-Blue.json'));
   assert.equal(light.name, 'White Blue');
   assert.equal(light['cursor-background-color'], '#00ACFF');
   assert.equal(light['highlight-foreground-color'], '#FFFFFF');
@@ -449,14 +449,14 @@ test('base16: one scheme file per scheme, its sixteen colours read from roles ev
 test('white-blue: base16 writes all sixteen colours, from the sheet and its fallbacks', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const b16 = build(sheet, 'base16');
-  const light = base16(b16.file('White Blue.yaml'));
+  const light = base16(b16.file('White-Blue.yaml'));
   assert.equal(light.name, 'White Blue');
   for (const slot of SLOTS) assert.match(light[slot], /^#[0-9a-f]{6}$/);
   assert.equal(light.base00, '#ffffff');
   assert.equal(light.base05, '#222222');
   assert.equal(sources(b16.used)['surface.selected'], 'fallback surface.navigation-hover');
   assert.equal(sources(b16.used)['accent.visited'], 'fallback accent.default');
-  assert.equal(base16(b16.file('White Blue-Dark.yaml')).variant, 'dark');
+  assert.equal(base16(b16.file('White-Blue-Dark.yaml')).variant, 'dark');
 });
 
 // The cinnamon target's stripped stock sheet, without the template comments that open it.
@@ -484,13 +484,13 @@ test('white-blue: cinnamon writes a theme folder per scheme, and leaves out the 
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const cinnamon = build(sheet, 'cinnamon');
   const paths = cinnamon.files.map((f) => f.path);
-  for (const dir of ['White Blue', 'White Blue-Dark']) {
+  for (const dir of ['White-Blue', 'White-Blue-Dark']) {
     assert.ok(paths.includes(join(dir, 'cinnamon', 'cinnamon.css')), dir);
     assert.equal(paths.filter((p) => p.startsWith(join(dir, 'cinnamon')) && p.endsWith('.svg')).length, 14, dir);
   }
-  const css = cinnamon.file(join('White Blue', 'cinnamon', 'cinnamon.css'));
+  const css = cinnamon.file(join('White-Blue', 'cinnamon', 'cinnamon.css'));
   assert.match(css, /White Blue, light scheme, for Cinnamon/);
-  assert.match(cinnamon.file(join('White Blue', 'cinnamon', 'checkbox.svg')), /fill="#00acff"/);
+  assert.match(cinnamon.file(join('White-Blue', 'cinnamon', 'checkbox.svg')), /fill="#00acff"/);
   // White-blue gives no shell colours: the panel keeps no colour of its own, and no stock one either.
   for (const path of ['shell.default', 'shell.hover', 'shell.card']) assert.equal(sources(cinnamon.used)[path], 'absent, its line left out', path);
   assert.match(css, /#panel \{\n    color: #222222;/);
@@ -521,19 +521,19 @@ test('gtk: each base sheet is a stripped GTK stock sheet, unchanged, after a ban
   }
 });
 
-test('gtk: the light folder holds the shared files; the dark folder imports them from it', () => {
+test('gtk: each theme folder holds the files its entry files import; the light folder also holds the dark variant', () => {
   const sheet = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
   const gtk = build(sheet, 'gtk');
-  const paths = new Set(gtk.files.map((f) => f.path));
-  assert.equal(paths.size, 28);
-  for (const p of gtk.files.map((f) => f.path).filter((p) => /gtk-[34]\.0\//.test(p))) {
-    for (const [, url] of gtk.file(p).matchAll(/@import url\("([^"]+)"\)/g)) {
-      assert.ok(paths.has(join(dirname(p), url)), `${p} imports ${url}, which the target writes`);
-    }
-  }
+  const paths = gtk.files.map((f) => f.path);
+  assert.equal(paths.length, 39);
   assert.match(gtk.file('Halon/gtk-3.0/gtk.css'), /url\("\.\.\/shared\/_tokens-light\.css"\)/);
   assert.match(gtk.file('Halon/gtk-3.0/gtk-dark.css'), /url\("\.\.\/shared\/_tokens-dark\.css"\)/);
-  assert.match(gtk.file('Halon-Dark/gtk-4.0/gtk.css'), /url\("\.\.\/\.\.\/Halon\/shared\/_tokens-dark\.css"\)/);
+  assert.match(gtk.file('Halon-Dark/gtk-4.0/gtk.css'), /url\("\.\.\/shared\/_tokens-dark\.css"\)/);
+  // The dark folder holds only the dark scheme's files, and the same text as the light folder's copies.
+  assert.deepEqual(paths.filter((p) => p.startsWith('Halon-Dark/') && /-light\./.test(p)), []);
+  for (const p of paths.filter((p) => p.startsWith('Halon-Dark/shared/'))) {
+    assert.equal(gtk.file(p), gtk.file(p.replace('Halon-Dark/', 'Halon/')), p);
+  }
   assert.equal(gtk.file('Halon-Dark/index.theme').match(/^GtkTheme=(.*)$/m)[1], 'Halon-Dark');
   // Every colour the rules name is one the token files define, or one of GTK's own names they set.
   const defined = new Set([...gtk.file('Halon/shared/_tokens-light.css').matchAll(/@define-color (\S+)/g)].map((m) => m[1]));
@@ -542,6 +542,61 @@ test('gtk: the light folder holds the shared files; the dark folder imports them
   }
   assert.match(gtk.file('Halon/shared/_tokens-dark.css'), new RegExp(`@define-color theme-accent-default +${text(sheet, 'dark', 'accent.default')};`));
   assert.match(gtk.file('Halon/shared/icons/check-dark.svg'), new RegExp(`stroke="${text(sheet, 'dark', 'text.on-fill')}"`));
+});
+
+// The files a GTK or Cinnamon theme names by @import or url(), each resolved from the file that names it:
+// [{ from, ref, path }]. data: URIs are left out.
+const references = (files) =>
+  files.flatMap(({ path, contents }) =>
+    !path.endsWith('.css')
+      ? []
+      : [...contents.matchAll(/@import\s+url\(\s*"([^"]+)"\s*\)|url\(\s*["']?([^"')]+)["']?\s*\)/g)]
+          .map((m) => m[1] ?? m[2])
+          .filter((ref) => !ref.startsWith('data:'))
+          .map((ref) => ({ from: path, ref, path: normalize(join(dirname(path), ref)) })),
+  );
+
+// A sheet with the light scheme only.
+const lightOnly = () => {
+  const doc = JSON.parse(readFileSync(join(fixtures, 'halon', 'halon.otheme.json'), 'utf8'));
+  delete doc.modifiers.scheme.contexts.dark;
+  return readSheet(doc);
+};
+
+test('gtk and cinnamon: every @import and url() in a built theme names a file the build writes', () => {
+  const halon = loadSheet(join(fixtures, 'halon', 'halon.otheme.json'));
+  const builds = [
+    ['halon, both schemes', halon, ['light', 'dark']],
+    ['halon, light only', halon, ['light']],
+    ['halon, dark only', halon, ['dark']],
+    ['a sheet with one scheme', lightOnly(), ['light']],
+  ];
+  for (const [label, sheet, schemes] of builds) {
+    assert.deepEqual(sheet.schemes.filter((s) => schemes.includes(s)), schemes, label);
+    const files = [...build(sheet, 'gtk', schemes).files, ...build(sheet, 'cinnamon', schemes).files];
+    const written = new Set(files.map((f) => f.path));
+    const refs = references(files);
+    assert.ok(refs.length > 20, `${label}: the themes name files`);
+    for (const r of refs) assert.ok(written.has(r.path), `${label}: ${r.from} names ${r.ref}, which the build does not write`);
+    // A build writes the folder of each scheme it builds, and no other; a folder holds a dark variant only
+    // when the dark scheme is built.
+    const folders = [...new Set(files.map((f) => f.path.split('/')[0]))].sort();
+    assert.deepEqual(folders, schemes.map((s) => (s === 'dark' ? 'Halon-Dark' : 'Halon')).sort(), label);
+    const dark = [...written].filter((p) => /dark/.test(p.slice(p.indexOf('/'))));
+    if (!schemes.includes('dark')) assert.deepEqual(dark, [], `${label}: no dark file`);
+  }
+});
+
+test('a style name with a space makes file and folder names with a hyphen', () => {
+  const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
+  for (const name of ['qt', 'lmms', 'tilix', 'base16', 'trilium', 'cinnamon', 'gtk']) {
+    const paths = build(sheet, name).files.map((f) => f.path);
+    assert.ok(paths.every((p) => !p.includes(' ')), `${name}: ${paths.find((p) => p.includes(' '))}`);
+    assert.ok(paths.some((p) => p.includes('White-Blue')), name);
+  }
+  const gtk = build(sheet, 'gtk');
+  assert.equal(gtk.file('White-Blue-Dark/index.theme').match(/^GtkTheme=(.*)$/m)[1], 'White-Blue-Dark');
+  assert.equal(gtk.file('White-Blue/index.theme').match(/^Name=(.*)$/m)[1], 'White Blue');
 });
 
 test('gtk and cinnamon write one theme folder between them, with no file in common', () => {
@@ -556,7 +611,7 @@ test('gtk and cinnamon write one theme folder between them, with no file in comm
 test('white-blue: gtk leaves out the shell and syntax colours it has no roles for, and takes the rest from fallbacks and defaults', () => {
   const sheet = loadSheet(join(fixtures, 'schema-examples', 'white-blue.otheme.json'));
   const gtk = build(sheet, 'gtk');
-  const tokens = gtk.file(join('White Blue', 'shared', '_tokens-light.css'));
+  const tokens = gtk.file(join('White-Blue', 'shared', '_tokens-light.css'));
   for (const path of ['shell.default', 'shell.hover', 'shell.card', 'syntax.type', 'syntax.string', 'syntax.number']) {
     assert.equal(sources(gtk.used)[path], 'absent, its line left out', path);
     assert.doesNotMatch(tokens, new RegExp(`theme-${path.replace('.', '-')} `), path);
@@ -564,5 +619,5 @@ test('white-blue: gtk leaves out the shell and syntax colours it has no roles fo
   assert.equal(sources(gtk.used)['surface.selected'], 'fallback surface.navigation-hover');
   assert.equal(sources(gtk.used)['accent.visited'], 'fallback accent.default');
   for (const path of ['metrics.radius.small', 'metrics.focus-ring.width', 'font.size.control']) assert.equal(sources(gtk.used)[path], 'default', path);
-  assert.match(gtk.file(join('White Blue-Dark', 'gtk-3.0', 'gtk.css')), /url\("\.\.\/\.\.\/White Blue\/shared\/base\/adwaita3-dark\.css"\)/);
+  assert.match(gtk.file(join('White-Blue-Dark', 'gtk-3.0', 'gtk.css')), /url\("\.\.\/shared\/base\/adwaita3-dark\.css"\)/);
 });

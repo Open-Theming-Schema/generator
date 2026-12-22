@@ -2,8 +2,8 @@
  * desktop asks for a dark theme. Written by the Open Theming Schema generator from the style's token sheet; do
  * not edit, rebuild it. The same layers as gtk.css, in the dark scheme.
  */
-@import url("../../White Blue/shared/base/adwaita3-dark.css");
-@import url("../../White Blue/shared/_tokens-dark.css");
-@import url("../../White Blue/shared/_gtk3-metrics.css");
-@import url("../../White Blue/shared/_icons-dark.css");
-@import url("../../White Blue/shared/_components.css");
+@import url("../shared/base/adwaita3-dark.css");
+@import url("../shared/_tokens-dark.css");
+@import url("../shared/_gtk3-metrics.css");
+@import url("../shared/_icons-dark.css");
+@import url("../shared/_components.css");

@@ -51,7 +51,15 @@ for Cinnamon (a comment made from the style's name and no icon theme, cursor the
 colour names, which are `theme-` and the role path (`@theme-accent-default` for Halon's `@accent`,
 `@theme-accent-visited` for `@badge-experimental`, `@theme-surface-selected` for `@row-selected`), in the token
 files, which write each colour's value where Halon's alias another colour and add `theme-status-info`, and in
-each base sheet's banner. The rules, the colour values and the imports are Halon's. Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
+each base sheet's banner. The rules, the colour values and the imports are Halon's. When each theme folder was made to stand alone (generator issue #24), the `gtk` and `cinnamon` output was
+compared again with every file Halon commits for GTK and Cinnamon at the same Halon commit `f05e1ed`. Of the
+58 files written that Halon also has, 52 are unchanged from the earlier snapshots, so they differ from Halon's
+only as said above. The four entry files of `Halon-Dark/` import `../shared/` where Halon's import
+`../../Halon/shared/`; with that and the comments set aside they equal Halon's. Both `cinnamon.css` no longer
+set `background-image: url("corner-ripple.png")` on `.ripple-box`, an image no build writes. `Halon-Dark/`
+also holds its own `shared/` (eleven files, each equal to the same file in `Halon/shared/`), which Halon does
+not have.
+Halon has no base16 port, so the `base16` snapshots were not compared against a Halon build: they are the
 generator's own output for this sheet, built from the sheet at the commit named above.
 `halon.release.json` is a release file for the Halon style, used to build the targets that read release values
 into `expected-release/`. Its Firefox add-on id and version are those of Halon's `firefox/manifest.json`, and

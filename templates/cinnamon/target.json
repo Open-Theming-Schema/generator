@@ -10,63 +10,63 @@
         "stock/cinnamon-6.8.6.css",
         "style.css"
       ],
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/cinnamon.css"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/cinnamon.css"
     },
     {
       "template": "assets/checkbox.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/checkbox.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/checkbox.svg"
     },
     {
       "template": "assets/checkbox-off.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/checkbox-off.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/checkbox-off.svg"
     },
     {
       "template": "assets/radio.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/radio.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/radio.svg"
     },
     {
       "template": "assets/radio-off.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/radio-off.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/radio-off.svg"
     },
     {
       "template": "assets/toggle-on.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/toggle-on.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/toggle-on.svg"
     },
     {
       "template": "assets/toggle-off.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/toggle-off.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/toggle-off.svg"
     },
     {
       "template": "assets/calendar-arrow-left.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-left.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-left.svg"
     },
     {
       "template": "assets/calendar-arrow-left-hover.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-left-hover.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-left-hover.svg"
     },
     {
       "template": "assets/calendar-arrow-right.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-right.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-right.svg"
     },
     {
       "template": "assets/calendar-arrow-right-hover.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-right-hover.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/calendar-arrow-right-hover.svg"
     },
     {
       "template": "assets/close.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/close.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/close.svg"
     },
     {
       "template": "assets/add-workspace.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/add-workspace.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/add-workspace.svg"
     },
     {
       "template": "assets/add-workspace-hover.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/add-workspace-hover.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/add-workspace-hover.svg"
     },
     {
       "template": "assets/trash-icon.svg",
-      "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/trash-icon.svg"
+      "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}/cinnamon/trash-icon.svg"
     }
   ]
 }

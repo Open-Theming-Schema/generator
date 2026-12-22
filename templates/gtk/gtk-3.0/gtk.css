@@ -7,8 +7,8 @@
  * and gradients taken out (shared/base/), so every widget keeps GTK's geometry and no stock colour, then adds
  * the scheme's colours, the GTK 3 metrics, the indicator glyphs and the widget rules.
  */
-@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/base/adwaita3-{{ $scheme }}.css");
-@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_tokens-{{ $scheme }}.css");
-@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_gtk3-metrics.css");
-@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_icons-{{ $scheme }}.css");
-@import url("../{{#scheme dark}}../{{ $style }}/{{/scheme}}shared/_components.css");
+@import url("../shared/base/adwaita3-{{ $scheme }}.css");
+@import url("../shared/_tokens-{{ $scheme }}.css");
+@import url("../shared/_gtk3-metrics.css");
+@import url("../shared/_icons-{{ $scheme }}.css");
+@import url("../shared/_components.css");

@@ -4,6 +4,6 @@
   "outputLicense": "MIT",
   "needs": [],
   "files": [
-    { "template": "theme.css", "output": "{{ $style }}.css", "per": "build" }
+    { "template": "theme.css", "output": "{{ $style | dashed }}.css", "per": "build" }
   ]
 }

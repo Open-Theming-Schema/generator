@@ -4,6 +4,6 @@
   "outputLicense": "MIT",
   "needs": [],
   "files": [
-    { "template": "scheme.json", "output": "{{ $style }}{{#scheme dark}}-Dark{{/scheme}}.json" }
+    { "template": "scheme.json", "output": "{{ $style | dashed }}{{#scheme dark}}-Dark{{/scheme}}.json" }
   ]
 }
