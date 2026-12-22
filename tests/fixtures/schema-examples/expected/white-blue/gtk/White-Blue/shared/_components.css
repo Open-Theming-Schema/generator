@@ -1,0 +1,1451 @@
+/* The widget rules. No literal colours: every colour is one the token file defines.
+   Loaded by both gtk.css and gtk-dark.css; the scheme is decided entirely by which token
+   file was imported before this one. */
+
+/* ==========================================================================
+   GTK's own named colours, each set from a role once. Applications that read
+   these instead of styling themselves follow the theme for free.
+   ========================================================================== */
+
+@define-color theme_bg_color            @theme-surface-default;
+@define-color theme_base_color          @theme-surface-default;
+@define-color theme_fg_color            @theme-text-body;
+@define-color theme_text_color          @theme-text-body;
+@define-color theme_selected_bg_color   @theme-accent-default;
+@define-color theme_selected_fg_color   @theme-text-on-fill;
+@define-color theme_unfocused_bg_color  @theme-surface-default;
+@define-color theme_unfocused_base_color @theme-surface-default;
+@define-color theme_unfocused_fg_color  @theme-text-body;
+@define-color theme_unfocused_text_color @theme-text-body;
+@define-color theme_unfocused_selected_bg_color @theme-accent-default;
+@define-color theme_unfocused_selected_fg_color @theme-text-on-fill;
+@define-color insensitive_bg_color      @theme-surface-secondary;
+@define-color insensitive_fg_color      @theme-text-tertiary;
+@define-color insensitive_base_color    @theme-surface-secondary;
+@define-color borders                   @theme-border-default;
+@define-color unfocused_borders         @theme-border-default;
+@define-color warning_color             @theme-status-warning-text;
+@define-color error_color               @theme-status-danger;
+@define-color success_color             @theme-status-success;
+@define-color content_view_bg           @theme-surface-default;
+@define-color theme_tooltip_bg_color    @theme-surface-navigation;
+@define-color theme_tooltip_fg_color    @theme-text-heading;
+/* Legacy GTK2-era names. Plenty of applications still read these directly, and a
+   theme that omits them gets the stock grey for its main surfaces no matter what
+   the modern names say. */
+@define-color bg_color                  @theme-surface-default;
+@define-color fg_color                  @theme-text-body;
+@define-color base_color                @theme-surface-default;
+@define-color text_color                @theme-text-body;
+@define-color selected_bg_color         @theme-accent-default;
+@define-color selected_fg_color         @theme-text-on-fill;
+@define-color placeholder_text_color    @theme-text-tertiary;
+
+/* Window manager decorations. Under a desktop that draws server-side decorations
+   these — not the GTK rules — are what colour the titlebar and its
+   buttons, so an incomplete set here leaves the frame looking untouched. */
+@define-color wm_bg                     @theme-surface-secondary;
+@define-color wm_bg_unfocused           @theme-surface-secondary;
+@define-color wm_border                 @theme-border-default;
+@define-color wm_border_unfocused       @theme-border-default;
+@define-color wm_title                  @theme-text-heading;
+@define-color wm_unfocused_title        @theme-text-heading;
+@define-color wm_title_unfocused        @theme-text-heading;
+@define-color wm_highlight              @theme-surface-default;
+@define-color wm_shadow                 @theme-shadow-floating;
+
+@define-color wm_button_hover_bg        @theme-border-default;
+@define-color wm_button_active_bg       @theme-accent-default;
+@define-color wm_button_close_bg        @theme-surface-secondary;
+@define-color wm_button_close_hover_bg  @theme-status-danger;
+@define-color wm_button_close_active_bg @theme-status-danger;
+
+@define-color wm_icon_bg                @theme-text-secondary;
+@define-color wm_icon_hover_bg          @theme-text-heading;
+@define-color wm_icon_active_bg         @theme-text-on-fill;
+@define-color wm_icon_unfocused_bg      @theme-text-secondary;
+@define-color wm_icon_close_bg          @theme-text-heading;
+
+
+/* ==========================================================================
+   Widget metrics — GTK style properties, not CSS box properties.
+   Row spacing, expander size and handle sizes are set through -Gtk* properties
+   that no amount of padding can reach; omitting them leaves widgets using
+   whatever the fallback stylesheet chose, which is how a themed application
+   ends up with cramped tree rows and invisible expanders.
+   ========================================================================== */
+
+/* Arrows need both a source and a size, or they render at whatever the
+   fallback picked — frequently nothing at all. */
+combobox arrow,
+menubutton arrow,
+expander arrow,
+popover modelbutton arrow {
+    min-width: 16px;
+    min-height: 16px;
+}
+
+expander arrow {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+    color: @theme-text-secondary;
+}
+
+expander arrow:checked,
+expander arrow:hover:checked {
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+expander arrow:hover {
+    color: @theme-text-heading;
+}
+
+/* Sizes GTK will not infer. */
+switch {
+    min-width: 40px;
+    min-height: 24px;
+}
+
+switch slider {
+    min-width: 16px;
+    min-height: 16px;
+}
+
+levelbar block {
+    min-width: 32px;
+    min-height: 6px;
+}
+
+levelbar.vertical block {
+    min-width: 6px;
+    min-height: 32px;
+}
+
+spinbutton button {
+    min-width: 24px;
+    padding: 4px;
+}
+
+notebook > header > tabs > tab {
+    min-width: 32px;
+}
+
+placessidebar row,
+.sidebar list row {
+    min-height: 35px;
+}
+
+treeview.view header button {
+    min-height: 16px;
+}
+
+scale {
+    min-height: 16px;
+}
+
+scale marks {
+    color: @theme-text-tertiary;
+}
+
+progressbar {
+    min-height: 6px;
+}
+
+separator {
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* ==========================================================================
+   Window shape — client-side decorations only. A server-side-decorated
+   window is rounded by the window manager, not by this file.
+   ========================================================================== */
+
+decoration {
+    border-radius: 8px;
+    box-shadow: 0 3px 14px @theme-shadow-floating,
+                0 0 0 1px @theme-border-default;
+}
+
+/* The transparent shadow keeps the focused extents, or the frame border shrinks on focus loss. */
+decoration:backdrop {
+    box-shadow: 0 3px 14px transparent,
+                0 2px 8px @theme-shadow-card,
+                0 0 0 1px @theme-border-default;
+}
+
+/* The compositor shadows a server-side frame, so only the hairline is painted here. */
+.ssd decoration {
+    box-shadow: 0 0 0 1px @theme-border-default;
+}
+
+/* Nothing is rounded when there is no gap for the corner to sit in. */
+.maximized decoration,
+.fullscreen decoration,
+.tiled decoration,
+.tiled-top decoration,
+.tiled-bottom decoration,
+.tiled-left decoration,
+.tiled-right decoration,
+.solid-csd decoration {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* The frame has to follow the window, or its corners overhang the rounding. */
+window.csd headerbar:first-child,
+window.csd .titlebar:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+window.csd.maximized headerbar:first-child,
+window.csd.fullscreen headerbar:first-child,
+window.csd.tiled headerbar:first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+/* And the last child rounds the bottom, so content does not square off the corner. */
+window.csd > box > *:last-child,
+window.csd stack:last-child,
+window.csd statusbar:last-child {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+popover.background {
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+/* The focus ring: a ring in the focus-ring colour, drawn around the
+   control. The width is set per toolkit: GTK 3 in _gtk3-metrics.css, GTK 4 in
+   _gtk4-focus.css. */
+* {
+    outline-color: @theme-accent-focus-ring;
+    outline-style: solid;
+    outline-offset: 0;
+}
+
+window,
+.background {
+    /* Content is the default surface. */
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+}
+
+/* Losing focus is not a state change: only the window shadow lightens. */
+window:backdrop,
+.background:backdrop {
+    color: @theme-text-body;
+}
+
+label:disabled {
+    color: @theme-text-tertiary;
+}
+
+/* A disabled control fades as a whole, so its own label keeps the
+   control's colour rather than fading twice. */
+button:disabled label,
+checkbutton:disabled label,
+radiobutton:disabled label {
+    color: inherit;
+}
+
+.dim-label {
+    color: @theme-text-secondary;
+    opacity: 1;
+}
+
+.title,
+.large-title {
+    color: @theme-text-heading;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: @theme-text-secondary;
+}
+
+link,
+*:link {
+    color: @theme-accent-default;
+}
+
+selection {
+    background-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+}
+
+/* A selected row of data is tinted: the selected surface with heading
+   text, never the accent fill. Text selection is a different thing and stays
+   translucent, so it reads as the same system as focus. */
+*:selected:focus,
+*:selected {
+    background-color: @theme-surface-selected;
+    color: @theme-text-heading;
+}
+
+textview text selection,
+entry selection {
+    background-color: @theme-accent-focus-ring;
+    color: @theme-text-heading;
+}
+
+separator {
+    background-color: @theme-border-default;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* ==========================================================================
+   Navigation frame — headerbar. The secondary surface in both schemes.
+   ========================================================================== */
+
+headerbar,
+.titlebar,
+headerbar.default-decoration {
+    /* One control with 1px above and below. */
+    min-height: 32px;
+    padding: 1px 8px;
+    /* App chrome sits on the secondary surface. A hairline below separates
+       chrome from content. */
+    background-color: @theme-surface-secondary;
+    background-image: none;
+    color: @theme-text-body;
+    border-bottom: 1px solid @theme-border-default;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-body;
+}
+
+headerbar:backdrop .title,
+.titlebar:backdrop .title {
+    color: @theme-text-heading;
+    filter: none;
+}
+
+headerbar .title {
+    color: @theme-text-heading;
+    font-weight: bold;
+}
+
+headerbar .subtitle {
+    color: @theme-text-secondary;
+}
+
+button {
+    background-color: transparent;
+    background-image: none;
+    /* The card hairline, not the control border: buttons sit quiet at rest and
+       gain the accent boundary on interaction. */
+    border: 1px solid @theme-border-default;
+    border-radius: 4px;
+    color: @theme-text-body;
+    /* A line of text, padding and the border make the control height */
+    min-height: 16px;
+    min-width: 16px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    text-shadow: none;
+    box-shadow: none;
+    transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+/* Hover moves the border, never the background: a background swap can paint the
+   fill the same colour as an independently coloured icon glyph. */
+button:hover {
+    background-color: transparent;
+    border-color: @theme-accent-default;
+    color: @theme-text-body;
+}
+
+button:active,
+button:checked {
+    background-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+    border-color: @theme-accent-default;
+    opacity: 1;
+}
+
+/* A disabled control is the whole control at half opacity: text, icon,
+   border and fill fade together. */
+button:disabled {
+    opacity: 0.5;
+}
+
+/* A control that is on but locked keeps the accent fill, faded, so the state survives. */
+button:checked:disabled,
+button:active:disabled {
+    background-color: @theme-accent-default;
+    border-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+    opacity: 0.5;
+}
+
+/* Flat is the quietest weight: text only, gaining a border on hover. */
+button.flat,
+button.link,
+button.sidebar-button {
+    border-color: transparent;
+    color: @theme-text-secondary;
+}
+
+button.flat:hover,
+button.link:hover,
+button.sidebar-button:hover {
+    background-color: transparent;
+    border-color: @theme-border-default;
+    color: @theme-text-heading;
+}
+
+button.flat:checked {
+    background-color: @theme-accent-default;
+    border-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+}
+
+button.flat:disabled {
+    background-color: transparent;
+    border-color: transparent;
+    color: @theme-text-secondary;
+    opacity: 0.5;
+}
+
+button.suggested-action {
+    background-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+    border-color: @theme-accent-default;
+}
+
+button.destructive-action {
+    background-color: @theme-status-danger;
+    color: @theme-text-on-fill;
+    border-color: @theme-status-danger;
+}
+
+button.suggested-action:hover,
+button.destructive-action:hover {
+    opacity: 0.85;
+}
+
+button.circular {
+    border-radius: 9999px;
+    padding: 6px;
+    min-width: 18px;
+}
+
+/* ==========================================================================
+   Controls inside the navigation frame — rebuilt as one section so no generic
+   rule can strand a base-theme fill in it. Everything here has quiet
+   navigation colours at rest, the hover fill, and the active page raised onto
+   the content surface.
+   ========================================================================== */
+
+headerbar button,
+headerbar button:backdrop,
+.titlebar button,
+toolbar button,
+.primary-toolbar button {
+    background-color: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    color: @theme-text-secondary;
+    min-height: 16px;
+    padding: 4px 10px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar button:hover,
+.titlebar button:hover,
+toolbar button:hover,
+.primary-toolbar button:hover {
+    background-color: @theme-border-default;
+    border-color: transparent;
+    color: @theme-text-heading;
+}
+
+/* Checked in the chrome is selection: a raised default-surface card. */
+headerbar button:active,
+headerbar button:checked,
+.titlebar button:active,
+.titlebar button:checked,
+toolbar button:active,
+toolbar button:checked,
+.primary-toolbar button:checked {
+    background-color: @theme-surface-default;
+    border-color: transparent;
+    color: @theme-text-heading;
+    box-shadow: 0 1px 2px @theme-shadow-item;
+}
+
+headerbar button:disabled,
+.titlebar button:disabled,
+toolbar button:disabled {
+    background-color: transparent;
+    border-color: transparent;
+    color: @theme-text-secondary;
+    opacity: 0.5;
+}
+
+/* An icon button in the frame is square and sized to its glyph. */
+headerbar button.image-button,
+headerbar button.titlebutton,
+.titlebar button.image-button,
+toolbar button.image-button {
+    min-width: 16px;
+    min-height: 16px;
+    padding: 7px;
+    margin: 0 1px;
+    border-radius: 4px;
+}
+
+/* Titlebuttons are glyphs, not buttons: no border, ever — the hairline reads
+   as a ring floating in the frame. */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+    background-color: transparent;
+    border: none;
+    color: @theme-text-secondary;
+    padding: 4px;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+    background-color: @theme-border-default;
+    color: @theme-text-heading;
+}
+
+/* The close button is the one place the danger fill appears in the frame. */
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+    background-color: @theme-status-danger;
+    color: @theme-text-on-fill;
+}
+
+/* A switcher inside the frame is a tab bar — the active page is a
+   raised card on the frame, not a coloured block. */
+headerbar stackswitcher button,
+headerbar stackswitcher button:backdrop,
+.titlebar stackswitcher button {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    color: @theme-text-secondary;
+    font-weight: normal;
+}
+
+headerbar stackswitcher button:hover,
+.titlebar stackswitcher button:hover {
+    background-color: @theme-border-default;
+    background-image: none;
+    border-color: transparent;
+    color: @theme-text-heading;
+}
+
+headerbar stackswitcher button:checked,
+headerbar stackswitcher button.toggle:checked,
+headerbar stackswitcher > button.toggle:checked,
+headerbar stackswitcher button:checked:backdrop,
+headerbar stackswitcher button.toggle:checked:backdrop,
+.titlebar stackswitcher button:checked {
+    background-color: @theme-surface-default;
+    background-image: none;
+    border-color: transparent;
+    color: @theme-text-heading;
+    box-shadow: 0 1px 3px @theme-shadow-tab;
+    font-weight: 500;
+}
+
+/* The one filled action a frame may carry keeps its fill. */
+headerbar button.suggested-action,
+.titlebar button.suggested-action {
+    background-color: @theme-accent-default;
+    border-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+}
+
+headerbar entry,
+.titlebar entry {
+    background-color: @theme-surface-default;
+    border: 1px solid @theme-border-default;
+    color: @theme-text-body;
+    min-height: 14px;
+    padding: 4px 8px;
+}
+
+headerbar separator,
+.titlebar separator {
+    background-color: @theme-border-default;
+}
+
+button.image-button,
+button.flat.image-button {
+    border-radius: 4px;
+    padding: 7px;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+/* Linked groups read as one control: square inner corners, a single shared seam,
+   and the outer radius only on the ends. Entries and combo boxes are members of the
+   group too — styling only `button` here leaves them with their own rounded corners
+   and a doubled border down the middle. */
+.linked > button,
+.linked > entry,
+.linked > spinbutton,
+.linked > combobox > box > button,
+.linked > combobox > button,
+.linked > menubutton > button,
+.linked > .select-button {
+    border-radius: 0;
+}
+
+/* Overlap by a pixel so two 1px borders meet as one seam, not a 2px rule. */
+.linked:not(.vertical) > *:not(:first-child) {
+    margin-left: -1px;
+}
+
+.linked.vertical > *:not(:first-child) {
+    margin-top: -1px;
+}
+
+.linked:not(.vertical) > *:first-child,
+.linked:not(.vertical) > *:first-child > button {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.linked:not(.vertical) > *:last-child,
+.linked:not(.vertical) > *:last-child > button {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.linked.vertical > *:first-child,
+.linked.vertical > *:first-child > button {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.linked.vertical > *:last-child,
+.linked.vertical > *:last-child > button {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* GTK has no z-index, so a hovered member's accent border would always lose
+   its shared edge to whichever sibling paints later, so linked members hover by
+   text and fill, not by border. */
+.linked > button:hover {
+    border-color: @theme-border-default;
+    background-color: @theme-surface-secondary;
+    color: @theme-text-heading;
+}
+
+.linked > combobox:hover > box > button,
+.linked > combobox > box > button:hover {
+    border-color: @theme-border-default;
+    background-color: @theme-surface-secondary;
+}
+
+/* ==========================================================================
+   Entries — always visibly bordered. The fill never changes.
+   ========================================================================== */
+
+entry,
+spinbutton,
+entry.search {
+    /* The entry draws its own ring below, on focus. */
+    outline-style: none;
+    background-color: @theme-surface-default;
+    background-image: none;
+    color: @theme-text-body;
+    border: 1px solid @theme-border-default;
+    border-radius: 4px;
+    /* Same arithmetic as button, so a toolbar row aligns */
+    min-height: 16px;
+    padding: 7px 11px;
+    font-size: 13px;
+    box-shadow: none;
+    caret-color: @theme-accent-default;
+}
+
+entry:hover,
+spinbutton:hover {
+    border-color: @theme-border-focus;
+    background-color: @theme-surface-default;
+}
+
+entry:focus,
+entry:focus-within,
+spinbutton:focus-within {
+    border-color: @theme-border-focus;
+    background-color: @theme-surface-default;
+    box-shadow: 0 0 0 3px @theme-accent-focus-ring;
+}
+
+entry:disabled,
+spinbutton:disabled {
+    opacity: 0.5;
+}
+
+entry placeholder,
+entry text placeholder {
+    color: @theme-text-tertiary;
+}
+
+entry progress {
+    background-color: @theme-accent-default;
+}
+
+entry.error {
+    border-color: @theme-status-danger;
+}
+
+entry.warning {
+    border-color: @theme-status-warning-text;
+}
+
+/* ==========================================================================
+   Combo boxes and menu buttons — ghost, like buttons.
+   ========================================================================== */
+
+combobox button,
+menubutton button,
+.select-button.dropdown-toggle {
+    background-color: transparent;
+    border: 1px solid @theme-border-default;
+    color: @theme-accent-default;
+}
+
+combobox button:hover,
+menubutton button:hover {
+    background-color: transparent;
+    border-color: @theme-accent-default;
+    color: @theme-accent-default;
+}
+
+/* The open list reverts to a normal readable surface. */
+combobox window.popup,
+combobox popover {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+}
+
+combobox arrow {
+    color: @theme-accent-default;
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+/* ==========================================================================
+   Toggles
+   ========================================================================== */
+
+/* Toggles: the default surface at rest with the control border, the accent
+   when checked. background-image must go — Adwaita paints its own
+   lighter blue over background-color, which is why the fill looked washed. */
+checkbutton check,
+radiobutton radio,
+check,
+radio {
+    background-color: @theme-surface-default;
+    background-image: none;
+    border: 1px solid @theme-border-control;
+    border-radius: 4px;
+    color: @theme-text-on-fill;
+    min-width: 16px;
+    min-height: 16px;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* The shared rule above sets the checkbox square; a radio is always a circle. */
+radiobutton radio,
+radio {
+    border-radius: 9999px;
+}
+
+radio check {
+    border-radius: 9999px;
+}
+
+check:hover,
+radio:hover {
+    border-color: @theme-border-focus;
+}
+
+check:checked,
+check:indeterminate,
+radio:checked,
+radio:indeterminate,
+checkbutton check:checked,
+radiobutton radio:checked {
+    background-color: @theme-accent-default;
+    background-image: none;
+    border-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+}
+
+check:disabled,
+radio:disabled,
+checkbutton:disabled,
+radiobutton:disabled {
+    opacity: 0.5;
+}
+
+/* The indicator fades with its button, not a second time inside it. */
+checkbutton:disabled check,
+radiobutton:disabled radio {
+    opacity: 1;
+}
+
+/* Switches: a bordered pill, knob riding inside it, the
+   whole trough going accent when on. The base theme's ON/OFF glyph text and
+   image are suppressed — they read as clutter at this size. */
+switch {
+    background-color: @theme-surface-secondary;
+    background-image: none;
+    border: 1px solid @theme-border-control;
+    border-radius: 4px;
+    min-width: 40px;
+    min-height: 24px;
+    padding: 3px;
+    font-size: 0;
+    color: transparent;
+    box-shadow: none;
+}
+
+switch image {
+    -gtk-icon-transform: scale(0);
+}
+
+switch:checked {
+    background-color: @theme-accent-default;
+    border-color: @theme-accent-default;
+}
+
+switch slider {
+    background-color: @theme-text-tertiary;
+    background-image: none;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px @theme-shadow-item;
+    min-width: 16px;
+    min-height: 16px;
+    margin: 0;
+}
+
+switch:checked slider {
+    background-color: @theme-text-on-fill;
+}
+
+switch:hover slider {
+    background-color: @theme-text-secondary;
+}
+
+switch:checked:hover slider {
+    background-color: @theme-text-on-fill;
+}
+
+switch:disabled,
+scale:disabled {
+    opacity: 0.5;
+}
+
+/* ==========================================================================
+   Scales and progress
+   ========================================================================== */
+
+/* The hairline is what makes the trough perceivable — the secondary surface
+   alone can be too close to the card it sits on. */
+scale trough,
+progressbar trough {
+    background-color: @theme-surface-secondary;
+    border: 1px solid @theme-border-default;
+    border-radius: 3px;
+    min-height: 6px;
+    min-width: 6px;
+}
+
+scale highlight,
+progressbar progress {
+    background-color: @theme-accent-default;
+    border: 1px solid @theme-accent-default;
+    border-radius: 3px;
+    min-height: 6px;
+}
+
+/* Warning progress keeps the warning fill; the value belongs in the label beside it. */
+progressbar.warning progress {
+    background-color: @theme-status-warning;
+}
+
+progressbar.error progress {
+    background-color: @theme-status-danger;
+}
+
+progressbar text {
+    color: @theme-text-secondary;
+    font-size: 0.85em;
+}
+
+scale slider {
+    background-color: @theme-surface-default;
+    border: 1px solid @theme-border-control;
+    border-radius: 9999px;
+    box-shadow: 0 1px 2px @theme-shadow-item;
+    min-width: 16px;
+    min-height: 16px;
+}
+
+scale slider:hover {
+    border-color: @theme-accent-default;
+}
+
+levelbar block.filled { background-color: @theme-accent-default; border: 1px solid @theme-accent-default; }
+levelbar block.low    { background-color: @theme-status-warning; border: 1px solid @theme-status-warning; }
+levelbar block.high   { background-color: @theme-status-success; border: 1px solid @theme-status-success; }
+levelbar block.full   { background-color: @theme-status-success; border: 1px solid @theme-status-success; }
+levelbar block.empty  { background-color: @theme-surface-secondary; border: 1px solid @theme-border-default; }
+
+/* ==========================================================================
+   Notebook tabs — a tab bar, sitting in the frame.
+   ========================================================================== */
+
+/* Adwaita's own tab indicator is painted through header.top-qualified selectors
+   that outrank a bare `notebook > header` — and it draws in theme_selected_bg,
+   which this theme maps to the soft accent. Without matching that specificity,
+   every active tab wears a stray soft-blue underline and halo. */
+notebook > header,
+notebook > header.top,
+notebook > header.bottom,
+notebook > header.left,
+notebook > header.right {
+    background-color: @theme-surface-secondary;
+    border: none;
+    box-shadow: none;
+    padding: 2px;
+}
+
+notebook > header.top > tabs > tab,
+notebook > header.bottom > tabs > tab,
+notebook > header.left > tabs > tab,
+notebook > header.right > tabs > tab,
+notebook > header.top > tabs > tab:backdrop,
+notebook > header.bottom > tabs > tab:backdrop,
+notebook > header.left > tabs > tab:backdrop,
+notebook > header.right > tabs > tab:backdrop,
+notebook > header > tabs > tab {
+    background-color: transparent;
+    color: @theme-text-secondary;
+    border: none;
+    box-shadow: none;
+    background-image: none;
+    border-radius: 8px;
+    min-height: 16px;
+    padding: 6px 10px;
+    /* The tab bar breathes: gutter padding on the strip, a real gap
+       between pills. Flush tabs read as buttons jammed in a box. */
+    margin: 3px;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+notebook > header.top > tabs > tab:hover,
+notebook > header.bottom > tabs > tab:hover,
+notebook > header.left > tabs > tab:hover,
+notebook > header.right > tabs > tab:hover,
+notebook > header > tabs > tab:hover {
+    background-color: @theme-border-default;
+    color: @theme-text-heading;
+    border: none;
+    box-shadow: none;
+}
+
+/* The active tab is a raised card on the frame — and it must carry no
+   base-theme indicator, in or out of window focus. */
+notebook > header.top > tabs > tab:checked,
+notebook > header.bottom > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked,
+notebook > header.right > tabs > tab:checked,
+notebook > header.top > tabs > tab:checked:backdrop,
+notebook > header.bottom > tabs > tab:checked:backdrop,
+notebook > header.left > tabs > tab:checked:backdrop,
+notebook > header.right > tabs > tab:checked:backdrop,
+notebook > header > tabs > tab:checked {
+    background-color: @theme-surface-default;
+    background-image: none;
+    color: @theme-text-heading;
+    border: none;
+    box-shadow: 0 1px 3px @theme-shadow-tab;
+    font-weight: 500;
+}
+
+notebook > stack {
+    background-color: @theme-surface-default;
+}
+
+stackswitcher button {
+    border-color: transparent;
+    color: @theme-text-secondary;
+}
+
+stackswitcher button:checked {
+    background-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+}
+
+/* ==========================================================================
+   Sidebars and lists. Selection reads as elevation.
+   ========================================================================== */
+
+.sidebar,
+placessidebar,
+stacksidebar {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-body;
+    border: none;
+}
+
+.sidebar list,
+placessidebar list {
+    background-color: transparent;
+}
+
+list {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+}
+
+list row {
+    background-color: transparent;
+    color: @theme-text-body;
+    border-radius: 4px;
+    min-height: 18px;
+    padding: 5px 8px;
+}
+
+/* A row of data hovers with the secondary surface. */
+list row:hover {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-heading;
+}
+
+/* A row you navigate with hovers with the navigation hover. */
+.sidebar list row:hover,
+placessidebar list row:hover,
+stacksidebar list row:hover,
+.navigation-sidebar > row:hover {
+    background-color: @theme-surface-navigation-hover;
+}
+
+/* A row of data is tinted when selected. */
+list row:selected {
+    background-color: @theme-surface-selected;
+    color: @theme-text-heading;
+}
+
+/* A row you navigate with is raised when selected: a light card, not a tint. */
+.sidebar list row:selected,
+placessidebar list row:selected,
+stacksidebar list row:selected,
+.navigation-sidebar > row:selected {
+    background-color: @theme-surface-default;
+    color: @theme-text-heading;
+    box-shadow: 0 1px 2px @theme-shadow-item;
+    font-weight: 500;
+}
+
+list row image {
+    color: @theme-text-secondary;
+}
+
+list row:selected image {
+    color: @theme-text-heading;
+}
+
+/* ==========================================================================
+   Tree and column views
+   ========================================================================== */
+
+treeview.view {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+    border-left-color: @theme-border-default;
+    border-top-color: @theme-border-default;
+}
+
+treeview.view:hover {
+    background-color: @theme-surface-secondary;
+}
+
+.sidebar treeview.view:hover {
+    background-color: @theme-surface-navigation-hover;
+}
+
+treeview.view:selected {
+    background-color: @theme-surface-selected;
+    color: @theme-text-heading;
+}
+
+/* A tree in a sidebar is navigation, so its selected row is raised. */
+.sidebar treeview.view:selected {
+    background-color: @theme-surface-default;
+    color: @theme-text-heading;
+    box-shadow: 0 1px 2px @theme-shadow-item;
+}
+
+treeview.view header button {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-secondary;
+    border: none;
+    border-bottom: 1px solid @theme-border-default;
+    border-radius: 0;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+
+treeview.view header button:hover {
+    background-color: @theme-border-default;
+    color: @theme-text-heading;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Popovers, menus, tooltips.
+   ========================================================================== */
+
+popover,
+popover.background,
+menu,
+.menu {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+    border: 1px solid @theme-border-default;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px @theme-shadow-floating;
+    padding: 5px;
+}
+
+popover > arrow {
+    background-color: @theme-surface-default;
+    border-color: @theme-border-default;
+}
+
+/* The Adwaita base bakes its blue in as literals, so selection inside menus
+   must be overridden explicitly or the stock colour shows through. Selection
+   here is the navigation hover fill and heading text, never an accent bar. */
+menu menuitem:hover,
+menu menuitem:selected,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+    background-color: @theme-surface-navigation-hover;
+    color: @theme-text-heading;
+}
+
+menu menuitem:hover > label,
+menu menuitem:selected > label {
+    color: @theme-text-heading;
+}
+
+menuitem,
+popover modelbutton {
+    border-radius: 4px;
+    color: @theme-text-body;
+    padding: 5px 9px;
+    min-height: 18px;
+    font-size: 13px;
+}
+
+menuitem:hover,
+popover modelbutton:hover {
+    background-color: @theme-surface-navigation-hover;
+    color: @theme-text-heading;
+}
+
+menuitem:disabled,
+popover modelbutton:disabled {
+    color: @theme-text-body;
+    opacity: 0.5;
+}
+
+menuitem accelerator,
+popover modelbutton accelerator {
+    color: @theme-text-tertiary;
+}
+
+menu separator,
+popover separator {
+    background-color: @theme-border-default;
+    margin: 4px 2px;
+}
+
+menu arrow,
+popover modelbutton arrow {
+    color: @theme-text-secondary;
+}
+
+tooltip,
+tooltip.background {
+    background-color: @theme-surface-navigation;
+    color: @theme-text-heading;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px @theme-shadow-floating;
+}
+
+tooltip label {
+    color: @theme-text-heading;
+    padding: 2px 4px;
+}
+
+/* ==========================================================================
+   Dialogs and info bars
+   ========================================================================== */
+
+messagedialog,
+dialog {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+}
+
+messagedialog .titlebar,
+dialog .titlebar {
+    background-color: @theme-surface-default;
+    color: @theme-text-heading;
+    border-bottom: 1px solid @theme-border-default;
+}
+
+messagedialog .dialog-action-area {
+    background-color: @theme-surface-secondary;
+    border-top: 1px solid @theme-border-default;
+}
+
+/* Regions are tinted, fills are solid. */
+infobar,
+infobar.info {
+    background-color: alpha(@theme-accent-default, 0.15);
+    color: @theme-text-body;
+    border: none;
+}
+
+infobar.warning {
+    background-color: alpha(@theme-status-warning, 0.15);
+    color: @theme-text-body;
+}
+
+infobar.error {
+    background-color: alpha(@theme-status-danger, 0.15);
+    color: @theme-text-body;
+}
+
+infobar.question {
+    background-color: alpha(@theme-accent-default, 0.15);
+}
+
+/* ==========================================================================
+   Scrollbars. Invisible track, thumb only.
+   ========================================================================== */
+
+scrollbar {
+    background-color: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background-color: @theme-border-hover;
+    border: 3px solid transparent;
+    border-radius: 3px;
+    background-clip: padding-box;
+    min-width: 8px;
+    min-height: 8px;
+}
+
+scrollbar slider:hover {
+    background-color: @theme-text-tertiary;
+}
+
+scrollbar slider:active {
+    background-color: @theme-accent-default;
+}
+
+scrollbar trough {
+    background-color: transparent;
+    border: none;
+}
+
+/* ==========================================================================
+   Panes, frames, status bars
+   ========================================================================== */
+
+paned > separator {
+    background-color: transparent;
+    min-width: 5px;
+    min-height: 5px;
+}
+
+paned > separator:hover,
+paned > separator:selected {
+    background-color: @theme-accent-default;
+}
+
+frame,
+frame border,
+.frame {
+    border: 1px solid @theme-border-default;
+    border-radius: 8px;
+}
+
+statusbar {
+    /* Chrome, like the toolbar above it. */
+    background-color: @theme-surface-secondary;
+    color: @theme-text-secondary;
+    border-top: 1px solid @theme-border-default;
+    padding: 2px 8px;
+}
+
+.card,
+.view.card {
+    background-color: @theme-surface-default;
+    border: 1px solid @theme-border-default;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px @theme-shadow-card;
+}
+
+.osd {
+    background-color: @theme-surface-navigation;
+    color: @theme-text-heading;
+    border-radius: 8px;
+}
+
+/* Application toolbars are part of the navigation frame, not content.
+   Only an in-document toolbar stays on a light surface. */
+toolbar,
+.toolbar,
+toolbar.primary-toolbar,
+.primary-toolbar {
+    min-height: 32px;
+    padding: 1px 8px;
+    background-color: @theme-surface-secondary;
+    color: @theme-text-body;
+    border-bottom: 1px solid @theme-border-default;
+}
+
+/* A classic menu bar is part of the frame — otherwise applications show a strip
+   of another colour between the titlebar and the toolbar. */
+menubar,
+.menubar {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-body;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+menubar > menuitem,
+.menubar > menuitem {
+    background-color: transparent;
+    /* Adwaita underlines the open menubar item with an inset accent shadow —
+       a coloured lower border under every dropdown. The open item is marked
+       by fill alone. */
+    box-shadow: none;
+    color: @theme-text-body;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin: 2px 1px;
+    min-height: 16px;
+}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover,
+menubar > menuitem:selected,
+.menubar > menuitem:selected {
+    background-color: @theme-surface-navigation-hover;
+    box-shadow: none;
+    color: @theme-text-heading;
+}
+
+menubar > menuitem:disabled {
+    color: @theme-text-tertiary;
+    opacity: 0.6;
+}
+
+.inline-toolbar {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-body;
+    border: 1px solid @theme-border-default;
+    border-radius: 8px;
+}
+
+searchbar > revealer > box {
+    background-color: @theme-surface-secondary;
+    border-bottom: 1px solid @theme-border-default;
+}
+
+actionbar > revealer > box {
+    background-color: @theme-surface-secondary;
+    border-top: 1px solid @theme-border-default;
+}
+
+/* ==========================================================================
+   Text and source views
+   ========================================================================== */
+
+textview,
+textview text {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+    caret-color: @theme-accent-default;
+}
+
+textview border {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-tertiary;
+}
+
+/* ==========================================================================
+   Spinner and calendar
+   ========================================================================== */
+
+spinner {
+    color: @theme-accent-default;
+}
+
+calendar {
+    background-color: @theme-surface-default;
+    color: @theme-text-body;
+    border: 1px solid @theme-border-default;
+    border-radius: 8px;
+}
+
+calendar:selected {
+    background-color: @theme-accent-default;
+    color: @theme-text-on-fill;
+    border-radius: 4px;
+}
+
+calendar.header {
+    background-color: @theme-surface-secondary;
+    color: @theme-text-heading;
+    border-bottom: 1px solid @theme-border-default;
+}
+
+calendar.button {
+    color: @theme-text-secondary;
+}
+
+calendar.highlight {
+    color: @theme-text-secondary;
+    font-weight: bold;
+}

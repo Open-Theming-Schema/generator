@@ -133,6 +133,8 @@ Each entry of `files` has:
 | `template` | The template's path inside the target folder, or a list of paths. A list is joined as is, with nothing between the parts, so a part carries its own trailing blank line where one is wanted. |
 | `output` | The output path, relative to `--out`. It is itself a template, so it can hold `{{ $style }}`, `{{ $scheme }}`, filters and scheme blocks. |
 | `per` | `"scheme"` (the default): the file is written once for each scheme being built. `"build"`: the file is written once, whatever schemes are being built. PROVISIONAL. |
+| `schemes` | For a file written per scheme, the schemes it is written for, such as `["dark"]`; the others being built write nothing. Optional. PROVISIONAL. |
+| `with` | Schemes that must all be being built for the file to be written, such as `["light"]`. Optional. PROVISIONAL. |
 
 In a `"build"` file there is no current scheme: a plain token placeholder reads the sheet's default scheme, and
 the `light-dark` filter reads both.
@@ -152,7 +154,7 @@ Template files start with their licence in comment placeholders, which write not
 | `{{ path \| filter \| filter ... }}` | The token passed through filters, left to right. |
 | `{{ $style }}` | The sheet's `name`. PROVISIONAL. |
 | `{{ $scheme }}` | The scheme being written: `light` or `dark`. An error in a `"build"` file. PROVISIONAL. |
-| `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
+| `{{#scheme dark}} ... {{/scheme}}` | The text between, only when writing that scheme. A block for a scheme the sheet does not have is left out. Blocks do not nest. An error in a `"build"` file. PROVISIONAL. |
 | `{{! text }}` | Nothing. A line that holds only comments is dropped with its line break. PROVISIONAL. |
 | `{{ path? }}`, `{{ path? \| filter ... }}` | The token, as above. When the sheet has no value for it (after fallbacks and defaults), the whole output line that holds it is left out. Only a token path or a release value can be optional. PROVISIONAL. |
 | `{{ $release.<key> }}`, `{{ $release.target.<key> }}` | A value of the release file's general part, or of the current target's part, or else the target's generic value. The target's manifest must declare the key. With `?`, as `{{ $release.target.id? }}`, the line is left out when there is no value; without it, no value is an error. PROVISIONAL. |
@@ -184,6 +186,7 @@ Colour channels are written as whole bytes, rounded from the sheet's `components
 | `in <scheme>` | anything | The token read in the named scheme, such as `in dark`, whatever scheme is being written, so one file can hold both schemes without CSS `light-dark()`. It must be the first filter, and cannot be used with `light-dark`. PROVISIONAL. |
 | `alpha` | colour | The colour's alpha to two places, such as `0.20`. PROVISIONAL. |
 | `upper` | anything | The value's text in upper case, such as `#2563EB` from `hex \| upper`. PROVISIONAL. |
+| `dashed` | anything | The value's text with each run of white space made one hyphen, for a file or folder name, such as `White-Blue` from `White Blue`. PROVISIONAL. |
 | `uri` | anything | The value's text, percent-encoded for use inside a URL, such as `%232563eb` from `hex \| uri` in a `data:` URI. PROVISIONAL. |
 | `json` | anything | The value's text escaped for use inside a JSON string, such as `Say \"Hi\"` from a style named `Say "Hi"`. The same text is valid inside a YAML double-quoted string. PROVISIONAL. |
 | `light-dark` | anything | The value in the light scheme and in the dark one, as CSS `light-dark(light, dark)`, or the value alone when both are the same. It must be the last filter: the filters before it run once per scheme. PROVISIONAL. |
@@ -207,9 +210,14 @@ errors. Each names the template, the line and the placeholder, such as
 | [`vscode`](templates/vscode/) | A colour theme extension for [VS Code](https://code.visualstudio.com): `package.json`, the extension's manifest, and per scheme `themes/<scheme>-color-theme.json`, with the workbench, syntax and integrated terminal colours. |
 | [`tilix`](templates/tilix/) | A colour scheme for the [Tilix](https://github.com/gnunn1/tilix) terminal: per scheme, `<style name>.json` (`<style name>-Dark.json` for the dark scheme), to put in `~/.config/tilix/schemes/`. |
 | [`base16`](templates/base16/) | A [base16](https://github.com/tinted-theming/home) colour scheme, for [Stylix](https://github.com/nix-community/stylix) and the other tools that build themes from one: per scheme, `<style name>.yaml` (`<style name>-Dark.yaml` for the dark scheme). |
-| [`cinnamon`](templates/cinnamon/) | A theme for the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop: per scheme, `cinnamon/` in a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), with `cinnamon.css` and the fourteen images it names, to put in `~/.themes/`. The folder's `index.theme` is the `gtk` target's. Its output is under GPL-2.0-or-later: see below. |
-| [`gtk`](templates/gtk/) | A theme for [GTK](https://gitlab.gnome.org/GNOME/gtk) 3, GTK 4 and libadwaita: per scheme, a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), holding `index.theme`, `gtk-3.0/` and `gtk-4.0/` (each with `gtk.css` and `gtk-dark.css`), and in the light scheme's folder `shared/`, which the entry files of both folders import. To put in `~/.themes/`, beside the `cinnamon` target's output. Its output is under LGPL-2.1-or-later: see below. |
+| [`cinnamon`](templates/cinnamon/) | A theme for the [Cinnamon](https://github.com/linuxmint/cinnamon) desktop, made from Cinnamon 6.8.6's sheet: per scheme, `cinnamon/` in a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), with `cinnamon.css` and the fourteen images it names, to put in `~/.themes/`. The folder's `index.theme` is the `gtk` target's. Its output is under GPL-2.0-or-later: see below. |
+| [`gtk`](templates/gtk/) | A theme for [GTK](https://gitlab.gnome.org/GNOME/gtk) 3, GTK 4 and libadwaita, made from the theme sheets of GTK 3.24.52 and GTK 4.22.4: per scheme, a theme folder, `<style name>/` (`<style name>-Dark/` for the dark scheme), holding `index.theme`, `gtk-3.0/` and `gtk-4.0/` (each with `gtk.css`, and `gtk-dark.css` where there is a dark scheme), and `shared/`, the files they import. Each folder stands alone. To put in `~/.themes/`, beside the `cinnamon` target's output. Its output is under LGPL-2.1-or-later: see below. |
 | [`trilium`](templates/trilium/) | A theme for [Trilium Notes](https://github.com/TriliumNext/Trilium) on its `next` theme base: one style sheet, `<style name>.css`, holding both schemes, to paste into a CSS code note labelled `#appThemeBase=next` and `#appTheme=<style name>`. |
+
+Where a target makes a file or folder name from the style's name, the name goes through the `dashed` filter,
+so each run of white space becomes a hyphen: a style named `White Blue` gives `White-Blue.qss` and the theme
+folders `White-Blue/` and `White-Blue-Dark/`. Inside the files the name keeps its spaces, except in
+`index.theme`'s `GtkTheme` and `MetacityTheme`, which name the folder.
 
 Every target but `base16` started as the build of the Halon style: its templates are Halon's build for that program, with
 every value Halon took from its sheet turned into a placeholder. Their comments have since been rewritten to say
@@ -336,9 +344,11 @@ named colours, one per role, named `theme-` and the role path with dashes, such 
 which the rules and the libadwaita map read; GTK's own named colours (`theme_bg_color`, `wm_title` and so
 on) are set from them in `_components.css`. GTK 3 CSS cannot look up a size, so the sizes that are roles are
 written into the rules as values. `gtk-dark.css`, which GTK loads when an application or the desktop asks
-for a dark theme, imports the dark scheme's files. The shared files are written once, into the light
-scheme's folder, and the dark folder's entry files import them from there, so the dark theme needs the light
-theme's folder beside it. The optional `shell` and `syntax` colours are left out when the sheet has none; no
+for a dark theme, imports the dark scheme's files. Each theme folder stands alone: it holds its own copy of
+every file its entry files import, and imports nothing from another folder. The dark folder holds the dark
+scheme's files only. The light folder holds `gtk-dark.css` and the dark scheme's files only when the dark
+scheme is being built, so a build of the light scheme alone, or of a sheet with no dark scheme, is a whole
+theme that names no file it does not hold. The optional `shell` and `syntax` colours are left out when the sheet has none; no
 rule reads them. The sizes particular to one widget (scroll bar, progress bar, switch and slider handles,
 paddings, shadow offsets), the opacities of disabled and dimmed widgets and the alpha of tinted fills and of
 libadwaita's shades are literals in the templates.

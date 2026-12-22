@@ -121,6 +121,11 @@ test('scheme blocks', () => {
   const src = 'a{{#scheme light}}L{{/scheme}}{{#scheme dark}}D{{ surface.default }}{{/scheme}}b';
   assert.equal(r(src, 'light'), 'aLb');
   assert.equal(r(src, 'dark'), 'aD#16213ab');
+  // A block for a scheme the sheet does not have is left out.
+  assert.equal(r('a{{#scheme sepia}}S{{/scheme}}b', 'light'), 'ab');
+  const doc = makeSheet({ light: { a: { $type: 'color', b: { $value: rgb('#000000') } } } });
+  delete doc.modifiers.scheme.contexts.dark;
+  assert.equal(r('x{{#scheme dark}}-Dark{{/scheme}}', 'light', readSheet(doc)), 'x');
 });
 
 test('comments write nothing, and a line of only comments is dropped', () => {
@@ -160,7 +165,6 @@ test('errors name the template, the line and the placeholder', () => {
   fails('{{#scheme dark}}{{#scheme light}}{{/scheme}}{{/scheme}}', /do not nest/);
   fails('{{#scheme}}x{{/scheme}}', /needs a scheme name/);
   fails('{{#each x}}{{/each}}', /unknown block/);
-  fails('{{#scheme sepia}}x{{/scheme}}', /the sheet has no sepia scheme/);
   fails('{{#scheme dark}}x{{/scheme}}', /a scheme block needs a file written per scheme/, null);
 });
 

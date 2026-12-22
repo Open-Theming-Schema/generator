@@ -121,6 +121,13 @@ Where a target declares CSS variables of its own, they are named `--theme-<role 
 example `--theme-surface-default`. Where the program dictates the variable names a theme must set, the target
 keeps the program's names and sets them from roles.
 
+## A theme folder stands alone
+
+Where a target writes a theme folder per scheme, as `gtk` and `cinnamon` do, each folder holds its own copy of
+the files it uses and imports nothing from another folder. A dark variant, the dark folder and files such as
+`gtk-dark.css` that import dark files, is written only when the dark scheme is being built, so a build of one
+scheme is a whole theme.
+
 ## Licences
 
 The engine is under MPL-2.0. The templates are under MIT, because their text ends up inside the themes the

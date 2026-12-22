@@ -455,9 +455,9 @@ stage {
 .ripple-box {
   width: 104px;
   height: 104px;
-  background-image: url("corner-ripple.png"); }
+   }
   .ripple-box:rtl {
-    background-image: url("corner-ripple.png"); }
+     }
 
 StScrollView.vfade {
   -st-vfade-offset: 68px; }
